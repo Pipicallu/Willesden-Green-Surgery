@@ -11,7 +11,7 @@ export default function HealthCentreTimeline() {
     Z
   `;
 
-  // Keep the exercise coordinates until we measure the rendered data-dot elements.
+  // Dot centres measured relative to the SVG.
   const [points, setPoints] = useState<{ id: string; x: number; y: number }[]>(
     [],
   );
@@ -46,23 +46,31 @@ export default function HealthCentreTimeline() {
 
     if (!svg || !firstDot || !secondDot || !thirdDot) return;
 
-    const svgBounds = svg.getBoundingClientRect();
-    if (!svgBounds.width || !svgBounds.height) return;
-    setViewBox(`0 0 ${svgBounds.width} ${svgBounds.height}`);
-
     const dots = [firstDot, secondDot, thirdDot];
 
-    const measuredPoints = dots.map((dot, index) => {
-      const dotBounds = dot.getBoundingClientRect();
+    const measureDots = () => {
+      const svgBounds = svg.getBoundingClientRect();
+      if (!svgBounds.width || !svgBounds.height) return;
+      setViewBox(`0 0 ${svgBounds.width} ${svgBounds.height}`);
 
-      return {
-        id: String(index + 1).padStart(2, "0"),
-        x: dotBounds.left - svgBounds.left + dotBounds.width / 2,
-        y: dotBounds.top - svgBounds.top + dotBounds.height / 2,
-      };
-    });
+      const measuredPoints = dots.map((dot, index) => {
+        const dotBounds = dot.getBoundingClientRect();
 
-    setPoints(measuredPoints);
+        return {
+          id: String(index + 1).padStart(2, "0"),
+          x: dotBounds.left - svgBounds.left + dotBounds.width / 2,
+          y: dotBounds.top - svgBounds.top + dotBounds.height / 2,
+        };
+      });
+
+      setPoints(measuredPoints);
+    };
+
+    measureDots();
+    const observer = new ResizeObserver(measureDots);
+    observer.observe(svg);
+
+    return () => observer.disconnect();
   }, []);
 
   console.log("Timeline points:", points);

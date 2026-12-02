@@ -26,7 +26,7 @@ export default function TimelineStep({
     <section
       className={`timeline-step mt-5 grid grid-cols-1 ${reverse ? "md:grid-cols-[1.5fr_1fr]" : "md:grid-cols-[1fr_1.5fr]"} space-between md:gap-10 items-center`}
     >
-      <div className={`timeline-copy ${reverse ? "md:order-2" : ""}`}>
+      <div className={`timeline-copy pl-12 md:pl-0 ${reverse ? "md:order-2" : ""}`}>
         {eyebrow && (
           <p className="small-label mb-5 uppercase tracking-[0.16em] text-icon">
             {eyebrow}

@@ -80,21 +80,13 @@
   --destructive: #b91c1c;
 }
 
-.page-gradient {
-  position: relative;
-  isolation: isolate;
-}
-
-.page-gradient::before {
+/* One shared background for every page, behind its content. */
+body::before {
   content: "";
   position: absolute;
   z-index: -1;
   pointer-events: none;
-  top: -5rem;
-  bottom: 0;
-  left: 50%;
-  width: 100vw;
-  transform: translateX(-50%);
+  inset: 0;
   background:
     radial-gradient(
       ellipse at 88% 30%,
@@ -142,6 +134,8 @@
     font-weight: 400;
   }
   body {
+    position: relative;
+    isolation: isolate;
     font-size: var(--type-body-size);
     line-height: 1.65;
   }
