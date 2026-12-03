@@ -6,6 +6,7 @@ interface SvgBlobBgProps {
   children: ReactNode;
   viewBox?: string;
   className?: string;
+  backgroundClassName?: string;
 }
 
 const defaultBackgroundPath = `
@@ -22,6 +23,7 @@ export default function SvgBlobBg({
   children,
   viewBox = "0 0 100 100",
   className,
+  backgroundClassName,
 }: SvgBlobBgProps) {
   return (
     <div
@@ -32,7 +34,10 @@ export default function SvgBlobBg({
         preserveAspectRatio="none"
         aria-hidden="true"
         focusable="false"
-        className="pointer-events-none absolute inset-0 size-full text-icon-background"
+        className={cn(
+          "pointer-events-none absolute inset-0 z-0 size-full text-icon-background",
+          backgroundClassName,
+        )}
       >
         <path d={d} fill="currentColor" />
       </svg>

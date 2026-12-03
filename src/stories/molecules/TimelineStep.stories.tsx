@@ -45,3 +45,14 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+export const WithoutImage: Story = {
+  args: {
+    stepNumber: "09",
+    eyebrow: "Your questions",
+    title: "Let’s make things clear.",
+    description: "Start with the questions that matter to you.",
+    img: undefined,
+    blobPath: undefined,
+  },
+};

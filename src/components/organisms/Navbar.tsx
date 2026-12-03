@@ -9,14 +9,35 @@ type NavbarProps = {
   pages?: sortedLinksProps[];
 };
 
+const navigationOrder = ["team", "new-patients", "manage-my-care", "patient-corner"];
+
 export default function Navbar({ pages = [] }: NavbarProps) {
+  const navigationPages: sortedLinksProps[] = [
+    ...pages
+      .filter((page) => page.slug !== "health-centre")
+      .sort((a, b) => {
+        const rank = (slug: string) => {
+          const index = navigationOrder.indexOf(slug);
+          return index === -1 ? navigationOrder.length : index;
+        };
+        return rank(a.slug) - rank(b.slug);
+      }),
+    {
+      id: -1,
+      uuid: "local-health-centre",
+      slug: "health-centre",
+      name: "New Health Centre",
+      parent_id: null,
+      childLinks: null,
+    },
+  ];
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [displayedMenu, setDisplayedMenu] = useState<string | null>(null);
   const [isInformationExpanded, setIsInformationExpanded] = useState(false);
   const informationId = useId();
 
   useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 768px)");
+    const desktop = window.matchMedia("(min-width: 1280px)");
     const syncInformationVisibility = () => {
       setIsInformationExpanded(desktop.matches);
     };
@@ -26,7 +47,7 @@ export default function Navbar({ pages = [] }: NavbarProps) {
     return () => desktop.removeEventListener("change", syncInformationVisibility);
   }, []);
 
-  const activePage = pages.find((page) => page.slug === displayedMenu);
+  const activePage = navigationPages.find((page) => page.slug === displayedMenu);
 
   const openMenu = (slug: string) => {
     setDisplayedMenu(slug);
@@ -34,9 +55,9 @@ export default function Navbar({ pages = [] }: NavbarProps) {
   };
 
   return (
-    <div className="pointer-events-none relative mx-auto flex w-full flex-col items-center justify-center max-md:rounded-b-2xl max-md:bg-white max-md:shadow-md max-md:shadow-primary/20 md:w-auto">
+    <div className="pointer-events-none relative mx-auto flex w-full flex-col items-center justify-center max-xl:rounded-b-2xl max-xl:bg-white max-xl:shadow-md max-xl:shadow-primary/20 xl:w-auto">
       {/* Contact details drop below the mobile nav and sit above it on desktop. */}
-      <div className="pointer-events-auto order-2 w-full md:order-1">
+      <div className="pointer-events-auto order-2 w-full xl:order-1">
         <div
           id={informationId}
           aria-hidden={!isInformationExpanded}
@@ -51,10 +72,10 @@ export default function Navbar({ pages = [] }: NavbarProps) {
             <div
               className="
                 pointer-events-auto
-                max-md:[contain:inline-size]
-                flex flex-col md:flex-row w-full md:items-center justify-between
-                gap-2 md:gap-6 rounded-b-2xl md:rounded-b-none md:rounded-t-2xl
-                bg-white px-6 pb-6 pt-3 md:bg-muted md:py-2
+                max-xl:[contain:inline-size]
+                flex flex-col xl:flex-row w-full xl:items-center justify-between
+                gap-2 xl:gap-6 rounded-b-2xl xl:rounded-b-none xl:rounded-t-2xl
+                bg-white px-6 pb-6 pt-3 xl:bg-muted xl:py-2
                 small-label backdrop-blur-md
               "
             >
@@ -169,12 +190,12 @@ export default function Navbar({ pages = [] }: NavbarProps) {
           }
         }}
         className={`
-           group/nav relative isolate order-1 md:order-2
+           group/nav relative isolate order-1 xl:order-2
     pointer-events-auto
-    w-full md:w-fit md:max-w-[calc(100vw-2rem)]
-    rounded-b-2xl ${isInformationExpanded ? "" : "md:rounded-t-2xl"}
+    w-full xl:w-fit xl:max-w-[calc(100vw-2rem)]
+    rounded-b-2xl ${isInformationExpanded ? "" : "xl:rounded-t-2xl"}
     bg-card
-    md:shadow-md md:shadow-primary/20
+    xl:shadow-md xl:shadow-primary/20
     backdrop-blur-md
         `}
       >
@@ -196,8 +217,8 @@ export default function Navbar({ pages = [] }: NavbarProps) {
           }}
         />
         {/* MAIN NAVIGATION ROW */}
-        <div className="mx-auto w-full px-4 sm:px-6 md:w-fit">
-          <div className="flex h-18 items-center justify-between gap-6 md:justify-start">
+        <div className="mx-auto w-full px-4 sm:px-6 xl:w-fit">
+          <div className="flex h-18 items-center justify-between gap-6 xl:justify-start">
             {/* Logo */}
             <a
               href="/"
@@ -216,8 +237,8 @@ export default function Navbar({ pages = [] }: NavbarProps) {
             </a>
 
             {/* DESKTOP NAVIGATION */}
-            <ul className="hidden items-center gap-8 md:flex">
-              {pages.map((page) => (
+            <ul className="hidden items-center gap-8 xl:flex">
+              {navigationPages.map((page) => (
                 <li key={page.slug}>
                   {page.childLinks?.length ? (
                     <button
@@ -263,7 +284,7 @@ export default function Navbar({ pages = [] }: NavbarProps) {
             </ul>
 
             {/* DESKTOP ACTIONS */}
-            <div className="hidden items-center gap-2 md:flex">
+            <div className="hidden items-center gap-2 xl:flex">
               <Button
                 size="lg"
                 onClick={() => {
@@ -275,7 +296,7 @@ export default function Navbar({ pages = [] }: NavbarProps) {
             </div>
 
             {/* MOBILE ACTIONS */}
-            <MobileNavigation pages={pages} />
+            <MobileNavigation pages={navigationPages} />
           </div>
         </div>
 
@@ -283,7 +304,7 @@ export default function Navbar({ pages = [] }: NavbarProps) {
         <div
           id="nav-expanded-menu"
           aria-hidden={!activeMenu}
-          className={activeMenu ? "hidden md:block" : "hidden"}
+          className={activeMenu ? "hidden xl:block" : "hidden"}
         >
           <div className="min-h-0 overflow-hidden">
             <div className="px-8 py-8">
@@ -317,7 +338,7 @@ export default function Navbar({ pages = [] }: NavbarProps) {
         aria-expanded={isInformationExpanded}
         aria-controls={informationId}
         onClick={() => setIsInformationExpanded((expanded) => !expanded)}
-        className="pointer-events-auto absolute -bottom-4 left-1/2 z-20 flex size-8 -translate-x-1/2 cursor-pointer items-center justify-center rounded-full bg-white text-icon focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:hidden"
+        className="pointer-events-auto absolute -bottom-4 left-1/2 z-20 flex size-8 -translate-x-1/2 cursor-pointer items-center justify-center rounded-full bg-white text-icon focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring xl:hidden"
       >
         {!isInformationExpanded && (
           <span

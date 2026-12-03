@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "A wrapper component that animates its children into view when scrolled into viewport. Uses Intersection Observer API.",
+          "Fades content from fully transparent and slides it into view once it enters the viewport. Supports transition duration and delay, and honours reduced motion. animateSelf=false exposes visibility through data-appear-visible for staggered child animations.",
       },
     },
   },
@@ -50,6 +50,18 @@ export const SlowTransition: Story = {
       <div className="p-8 bg-accent text-accent-foreground rounded-lg">
         <h2 className="text-2xl font-bold">Slow Animation</h2>
         <p>Appears slowly (1000ms)</p>
+      </div>
+    ),
+  },
+};
+
+export const DelayedTransition: Story = {
+  args: {
+    transitionDelay: 300,
+    children: (
+      <div className="rounded-lg bg-primary p-8 text-primary-foreground">
+        <h2 className="text-2xl font-bold">Delayed appearance</h2>
+        <p>Fades in after a 300ms delay.</p>
       </div>
     ),
   },

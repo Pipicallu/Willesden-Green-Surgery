@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Three timeline steps with the second reversed. The background SVG retains sample coordinates while dot measurement is developed.",
+          "Nine connected steps with photos, a location map, tabbed plans, acknowledgements, a project email link and searchable FAQs. A single smooth curve connects each pair of dots and follows them as the layout changes.",
       },
     },
   },

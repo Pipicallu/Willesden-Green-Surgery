@@ -1,14 +1,23 @@
 import type { ReactNode } from "react";
 
 interface SvgBlobMaskProps {
-  d: string;
+  d?: string;
   children: ReactNode;
   viewBox?: string;
   className?: string;
 }
 
+const defaultBlobPath = `
+  M 38 6
+  C 62 6, 94 13, 94 37
+  C 94 61, 86 91, 62 91
+  C 38 91, 5 90, 5 66
+  C 5 42, 14 6, 38 6
+  Z
+`;
+
 export default function SvgBlobMask({
-  d,
+  d = defaultBlobPath,
   children,
   viewBox = "0 0 100 100",
   className,

@@ -4,13 +4,14 @@ import { Button } from "@/components/atoms/button";
 import SvgBlobBg from "@/components/atoms/SvgBlobBg";
 import SvgBlobMask from "@/components/atoms/SvgBlobMask";
 import HealthCentreTimeline from "@/components/organisms/HealthCentreTimeline";
+import AppearOnScrollWrapper from "@/components/atoms/AppearOnScrollWrapper";
 
 const heroBlobPath = `
-  M 48 5
-  C 75 3, 97 24, 96 48
-  C 95 74, 68 96, 40 94
-  C 16 93, 1 74, 4 47
-  C 7 23, 24 7, 48 5
+  M 41 7
+  C 65 7, 96 23, 96 47
+  C 96 71, 82 90, 58 90
+  C 34 90, 8 87, 8 63
+  C 8 39, 17 7, 41 7
   Z
 `;
 
@@ -34,54 +35,67 @@ const proposalHighlights = [
             id="proposal-title"
             class="max-w-xl text-4xl leading-[1.1] tracking-hero sm:text-5xl lg:text-6xl"
           >
-            A new home<br />for local care.
+            A new home
+            <br />
+            for local care.
           </h1>
           <p class="mt-6 max-w-xl text-lg leading-relaxed text-primary/80 sm:text-xl">
             From a surgery short of space to a hub for the whole community.
           </p>
-          <Button
-            href="#health-centre-story"
-            size="lg"
-            className="mt-8 h-auto min-h-14 px-8 py-4"
-          >
-            Explore the story
-          </Button>
+          <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <Button
+              href="#health-centre-story"
+              size="lg"
+              className="h-auto min-h-14 px-8 py-4"
+            >
+              Explore the story
+            </Button>
+            <a href="#health-centre-questions" class="text-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
+              Jump to questions
+            </a>
+          </div>
         </div>
 
-        <figure class="min-w-0">
-          <SvgBlobBg>
-            <SvgBlobMask d={heroBlobPath} className="timeline-photo">
-              <img
-                src="/health-center-3d.png"
-                alt="Artist's impression of the proposed health and wellbeing hub"
-                width="1714"
-                height="878"
-                loading="eager"
-                fetchpriority="high"
-              />
-            </SvgBlobMask>
-          </SvgBlobBg>
-          <figcaption class="mt-3 text-center text-primary/80">
-            The proposed health &amp; wellbeing hub
-          </figcaption>
-        </figure>
+        <AppearOnScrollWrapper className="min-w-0" client:load>
+          <figure class="lg:-ml-12 lg:w-[calc(100%+6rem)] lg:max-w-[calc(50vw+1.5rem)]">
+            <SvgBlobBg>
+              <SvgBlobMask d={heroBlobPath} className="timeline-photo">
+                <img
+                  src="/health-center-3d.png"
+                  alt="Artist's impression of the proposed health and wellbeing hub"
+                  width="1714"
+                  height="878"
+                  loading="eager"
+                  fetchpriority="high"
+                />
+              </SvgBlobMask>
+            </SvgBlobBg>
+            <figcaption class="mt-3 text-center text-primary/80">
+              The proposed health &amp; wellbeing hub
+            </figcaption>
+          </figure>
+        </AppearOnScrollWrapper>
       </div>
 
-      <dl class="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 border-b border-border pb-10 lg:mt-16 lg:grid-cols-4 lg:gap-8 lg:pb-12">
-        {proposalHighlights.map(({ value, label }) => (
-          <div class="flex min-w-0 flex-col gap-2">
-            <dt class="text-sm text-primary/80 sm:text-base lg:text-lg">{label}</dt>
-            <dd class="order-first font-serif text-3xl leading-tight text-primary sm:text-4xl lg:text-5xl">
-              {value}
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <AppearOnScrollWrapper animateSelf={false} client:load>
+        <dl class="proposal-highlights mt-12 grid grid-cols-2 gap-x-6 gap-y-8 border-b border-border pb-10 lg:mt-16 lg:grid-cols-4 lg:gap-8 lg:pb-12">
+          {proposalHighlights.map(({ value, label }, index) => (
+            <div class="flex min-w-0 flex-col gap-2" style={`--appear-delay: ${index * 150}ms`}>
+              <dt class="text-sm text-primary/80 sm:text-base lg:text-lg">
+                {label}
+              </dt>
+              <dd class="order-first font-serif text-3xl leading-tight text-primary sm:text-4xl lg:text-5xl">
+                {value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </AppearOnScrollWrapper>
     </section>
 
     <section
       id="health-centre-story"
-      class="scroll-mt-32 pt-10 md:scroll-mt-48 lg:pt-16"
+      class="-mx-4 overflow-x-clip px-4 scroll-mt-32 pt-10 md:scroll-mt-48 lg:pt-16"
       aria-label="The proposal story"
       tabindex="-1"
     >
@@ -89,3 +103,25 @@ const proposalHighlights = [
     </section>
   </main>
 </Layout>
+
+<style>
+  .proposal-highlights > div {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 500ms ease-in-out, transform 500ms ease-in-out;
+    transition-delay: var(--appear-delay);
+  }
+
+  :global([data-appear-visible="true"]) .proposal-highlights > div {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .proposal-highlights > div {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+</style>

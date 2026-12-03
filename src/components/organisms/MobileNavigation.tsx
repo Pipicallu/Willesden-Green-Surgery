@@ -13,7 +13,7 @@ export default function MobileNavigation({ pages }: MobileNavigationProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 768px)");
+    const desktop = window.matchMedia("(min-width: 1280px)");
     const closeOnDesktop = () => {
       if (desktop.matches) setIsOpen(false);
     };
@@ -31,7 +31,7 @@ export default function MobileNavigation({ pages }: MobileNavigationProps) {
           type="button"
           aria-label="Open menu"
           className="
-            shrink-0 rounded-full bg-icon-background p-2 text-icon md:hidden
+            shrink-0 rounded-full bg-icon-background p-2 text-icon xl:hidden
             transition-colors hover:bg-icon-background/80
             focus-visible:outline-none focus-visible:ring-2
             focus-visible:ring-ring focus-visible:ring-offset-2
@@ -44,7 +44,7 @@ export default function MobileNavigation({ pages }: MobileNavigationProps) {
       <Dialog.Portal>
         <Dialog.Overlay
           className="
-            fixed inset-0 z-[60] bg-primary/35 backdrop-blur-sm md:hidden
+            fixed inset-0 z-[60] bg-primary/35 backdrop-blur-sm xl:hidden
             duration-200
             data-[state=open]:animate-in data-[state=open]:fade-in-0
             data-[state=closed]:animate-out data-[state=closed]:fade-out-0
@@ -55,7 +55,7 @@ export default function MobileNavigation({ pages }: MobileNavigationProps) {
           aria-describedby={undefined}
           className="
             fixed inset-y-0 left-0 z-[70] flex h-dvh w-80 max-w-[calc(100vw-3rem)]
-            flex-col rounded-r-3xl bg-card text-foreground shadow-2xl outline-none md:hidden
+            flex-col rounded-r-3xl bg-card text-foreground shadow-2xl outline-none xl:hidden
             data-[state=open]:animate-in data-[state=open]:slide-in-from-left
             data-[state=open]:duration-300
             data-[state=closed]:animate-out data-[state=closed]:slide-out-to-left
