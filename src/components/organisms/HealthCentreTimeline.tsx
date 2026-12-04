@@ -20,10 +20,15 @@ const steps: TimelineStepProps[] = [
     title: "First, we need\nroom to grow.",
     description:
       "Our surgery serves 15,000 people. Its clinical space can no longer meet the need.",
-    img: "/health-centre/gladstone-site.jpeg",
-    imgAlt: "Existing buildings at the proposed Gladstone Centre site on Anson Road",
-    imageClassName: "brightness-90",
-    children: <HealthCentreWhyNewHome />,
+    alternateDescription:
+      "That's where the disused Gladstone Centre comes in: a pre-war building in disrepair, located on Metropolitan Open Land. The proposal is to demolish the existing structures and create a modern health and community hub.",
+    img: "/health-centre/willesden-green-plus-team.png",
+    alternateImg: "/health-centre/gladstone-site.jpeg",
+    imgAlt: "The Willesden Green Plus team outside their current surgery",
+    alternateImgAlt: "The proposed Gladstone Centre site on Anson Road",
+    imageClassName: " brightness-90",
+    animationClassName: "animate-image",
+    // children: <HealthCentreWhyNewHome />,
   },
   {
     stepNumber: "02",
@@ -120,21 +125,9 @@ function curveBetween(from: Point, to: Point) {
 }
 
 export default function HealthCentreTimeline() {
-  // Dot centres measured relative to the SVG.
-  const [points, setPoints] = useState<Point[]>([]);
   const [textAreas, setTextAreas] = useState<TextArea[]>([]);
   const [viewBox, setViewBox] = useState("0 0 600 400");
   const lineMaskId = useId();
-  const path = points
-    .map((point, index) => {
-      // Start the path at the first dot.
-      if (index === 0) {
-        return `M ${point.x} ${point.y}`;
-      }
-
-      return curveBetween(points[index - 1], point);
-    })
-    .join(" ");
   const SVGref = useRef<SVGSVGElement>(null);
   const dotRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
@@ -160,33 +153,51 @@ export default function HealthCentreTimeline() {
         };
       });
 
-      setPoints(measuredPoints);
+      const path = measuredPoints
+        .map((point, index) =>
+          index === 0
+            ? `M ${point.x} ${point.y}`
+            : curveBetween(measuredPoints[index - 1], point),
+        )
+        .join(" ");
+
+      svg.querySelectorAll("path").forEach((element) => {
+        element.setAttribute("d", path);
+      });
       // Hide the line beneath text and controls without adding bends around them.
       const fullWidthCopy = dots.flatMap((dot) => {
         const step = dot.closest<HTMLElement>(".timeline-step");
-        if (!step || !["full", "wide"].includes(step.dataset.timelineLayout ?? "")) return [];
+        if (
+          !step ||
+          !["full", "wide"].includes(step.dataset.timelineLayout ?? "")
+        )
+          return [];
         const copy = step.querySelector<HTMLElement>(".timeline-copy");
         return copy ? [copy] : [];
       });
-      const graphicText = svg.parentElement?.querySelectorAll<HTMLElement>(
-        ".timeline-graphic figcaption, .timeline-graphic a",
-      ) ?? [];
+      const graphicText =
+        svg.parentElement?.querySelectorAll<HTMLElement>(
+          ".timeline-graphic figcaption, .timeline-graphic a",
+        ) ?? [];
       setTextAreas(
         [...fullWidthCopy, ...graphicText].flatMap((element) => {
           const bounds = element.getBoundingClientRect();
           if (!bounds.width || !bounds.height) return [];
           const paddingLeft = parseFloat(getComputedStyle(element).paddingLeft);
-          return [{
-            x: bounds.left - svgBounds.left + paddingLeft - 8,
-            y: bounds.top - svgBounds.top - 8,
-            width: bounds.width - paddingLeft + 16,
-            height: bounds.height + 16,
-          }];
+          return [
+            {
+              x: bounds.left - svgBounds.left + paddingLeft - 8,
+              y: bounds.top - svgBounds.top - 8,
+              width: bounds.width - paddingLeft + 16,
+              height: bounds.height + 16,
+            },
+          ];
         }),
       );
     };
 
     measureDots();
+    window.addEventListener("scroll", measureDots, { passive: true });
     const observer = new ResizeObserver(measureDots);
     observer.observe(svg);
     // Individual steps can reflow even when the overall height stays the same.
@@ -199,6 +210,7 @@ export default function HealthCentreTimeline() {
     return () => {
       active = false;
       observer.disconnect();
+      window.removeEventListener("scroll", measureDots);
     };
   }, []);
 
@@ -226,9 +238,9 @@ export default function HealthCentreTimeline() {
           strokeLinecap="round"
           strokeLinejoin="round"
         >
-          <path d={path} stroke="var(--pale-teal)" strokeWidth={16} />
+          <path d="" stroke="var(--pale-teal)" strokeWidth={16} />
 
-          <path d={path} stroke="var(--deep-teal)" strokeWidth={2} />
+          <path d="" stroke="var(--deep-teal)" strokeWidth={2} />
         </g>
       </svg>
 

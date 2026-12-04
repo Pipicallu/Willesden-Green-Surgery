@@ -1,4 +1,6 @@
-import { useId, type ReactNode, type Ref } from "react";
+import { useEffect, useId, useRef, type ReactNode, type Ref } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SvgBlobMask from "@/components/atoms/SvgBlobMask";
 import SvgBlobBg from "@/components/atoms/SvgBlobBg";
 import AppearOnScrollWrapper from "@/components/atoms/AppearOnScrollWrapper";
@@ -10,9 +12,14 @@ export type TimelineStepProps = {
   eyebrow?: string;
   title: string;
   description: string;
+  alternateDescription?: string;
   img?: string;
   imgAlt?: string;
+  alternateImg?: string;
+  alternateImgAlt?: string;
+  alternateImgClassName?: string;
   imageClassName?: string;
+  animationClassName?: string;
   imageFit?: "cover" | "contain";
   wide?: boolean;
   graphic?: ReactNode;
@@ -23,15 +30,22 @@ export type TimelineStepProps = {
   children?: ReactNode;
 };
 
+gsap.registerPlugin(ScrollTrigger);
+
 export default function TimelineStep({
   id,
   stepNumber,
   eyebrow,
   title,
   description,
+  alternateDescription,
   img,
   imgAlt,
   imageClassName,
+  alternateImg,
+  alternateImgAlt,
+  alternateImgClassName,
+  animationClassName,
   imageFit = "cover",
   wide = false,
   graphic,
@@ -41,15 +55,46 @@ export default function TimelineStep({
   dotRef,
   children,
 }: TimelineStepProps) {
+  const sectionRef = useRef<HTMLElement>(null);
   const titleId = useId();
   const hasGraphic = Boolean(graphic || img);
+
+  useEffect(() => {
+    const image = sectionRef.current?.querySelector(".animate-image");
+    const currentText = sectionRef.current?.querySelector(
+      ".current-description",
+    );
+
+    const alternateText = sectionRef.current?.querySelector(
+      ".alternate-description",
+    );
+    if (!image || !animationClassName) return;
+
+    const context = gsap.context(() => {
+      gsap.to([image, currentText, alternateText], {
+        opacity: (index: number) => (index === 2 ? 1 : 0),
+        ease: "none",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 20%",
+          end: "+=600",
+          pin: true,
+          pinType: "transform",
+          scrub: true,
+        },
+      });
+    }, sectionRef);
+
+    return () => context.revert();
+  }, []);
+
   const dot = (
     <span
       className={`timeline-dot step-${stepNumber} absolute z-20 flex size-12 -translate-x-1/2 items-center justify-center rounded-full border-2 border-solid font-bold ${
         hasGraphic
           ? `left-0 top-1/2 -translate-y-1/2 border-primary bg-primary text-white ${reverse ? "md:left-auto md:right-0 md:translate-x-1/2" : ""}`
           : "left-4 top-0 border-icon bg-background text-icon"
-      }`}
+      } `}
       ref={dotRef}
       data-dot
       aria-hidden="true"
@@ -60,10 +105,13 @@ export default function TimelineStep({
 
   return (
     <section
+      ref={sectionRef}
       id={id}
       aria-labelledby={titleId}
-      data-timeline-layout={wide ? "wide" : graphic ? "panel" : img ? "split" : "full"}
-      className={`timeline-step relative mt-5 grid scroll-mt-32 grid-cols-1 items-center md:scroll-mt-48 ${hasGraphic && !wide ? `${reverse ? "md:grid-cols-[1.5fr_1fr]" : "md:grid-cols-[1fr_1.5fr]"} md:gap-10` : ""}`}
+      data-timeline-layout={
+        wide ? "wide" : graphic ? "panel" : img ? "split" : "full"
+      }
+      className={`timeline-step relative mt-5 grid scroll-mt-32 grid-cols-1 items-center md:scroll-mt-48 ${hasGraphic && !wide ? `${reverse ? "md:grid-cols-[1.5fr_1fr]" : "md:grid-cols-[1fr_1.5fr]"} md:gap-10` : ""} ${animationClassName ? "z-20" : ""}`}
     >
       {!hasGraphic && dot}
       <div
@@ -77,7 +125,15 @@ export default function TimelineStep({
         <h2 id={titleId} className="whitespace-pre-line">
           {title}
         </h2>
-        <p className="mt-4">{description}</p>
+        <div className="mt-4 grid">
+          <p className="current-description col-start-1 row-start-1">
+            {description}
+          </p>
+
+          <p className="alternate-description col-start-1 row-start-1 opacity-0">
+            {alternateDescription}
+          </p>
+        </div>
         {children && <div className="mt-6">{children}</div>}
       </div>
 
@@ -105,9 +161,22 @@ export default function TimelineStep({
                     alt={imgAlt ?? title.replace(/\s+/g, " ")}
                     loading="lazy"
                     decoding="async"
-                    className={cn(imageFit === "contain" && "p-[14%]", imageClassName)}
+                    className={cn(
+                      "relative z-10",
+                      imageFit === "contain" && "p-[14%]",
+                      imageClassName,
+                      animationClassName,
+                    )}
                     style={{ objectFit: imageFit }}
                   />
+                  {alternateImg && (
+                    <img
+                      src={alternateImg}
+                      alt={alternateImgAlt ?? ""}
+                      className={cn("absolute inset-0", alternateImgClassName)}
+                      style={{ objectFit: imageFit }}
+                    />
+                  )}
                 </SvgBlobMask>
               </AppearOnScrollWrapper>
               {dot}
