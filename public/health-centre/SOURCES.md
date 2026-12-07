@@ -15,6 +15,10 @@ the drawings retain their original resolution and can be opened from the page.
 | indicative-programme.png | https://static.wixstatic.com/media/a03920_2f71c4969f4b4b00a96101e4f1c30a9f~mv2.png |
 | community-meeting.jpg | https://static.wixstatic.com/media/a03920_875ee5a640e54489995605137c2d2bf5~mv2.jpg |
 | gladstone-park-winter.jpeg | https://static.wixstatic.com/media/a03920_fb293f6f12164715a3a82f49c01bd8d8~mv2.jpeg |
+| padel-court.webp | https://static.wixstatic.com/media/a03920_31b771c224ba45459082b7667c044f04~mv2.webp |
+
+The padel photograph was added on 7 December 2026 from the same consultation page,
+matching the supplied reference image.
 
 The location step embeds a Google map of the proposed Gladstone Centre site at
 162 Anson Road. Its 226 bus route caption follows the consultation page's

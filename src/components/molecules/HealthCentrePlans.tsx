@@ -1,12 +1,14 @@
-import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SvgBlobBg from "@/components/atoms/SvgBlobBg";
-import AppearOnScrollWrapper from "@/components/atoms/AppearOnScrollWrapper";
+import SvgBlobMask from "@/components/atoms/SvgBlobMask";
+import { cn } from "@/lib/utils";
 
 const plans = [
   {
     id: "site",
-    label: "Site",
-    caption: "Proposed site plan",
+    label: "Site plan",
     src: "/health-centre/site-plan.png",
     width: 1542,
     height: 1180,
@@ -15,7 +17,6 @@ const plans = [
   {
     id: "ground-floor",
     label: "Ground floor",
-    caption: "Proposed ground floor",
     src: "/health-centre/ground-floor-plan.png",
     width: 2374,
     height: 1544,
@@ -24,7 +25,6 @@ const plans = [
   {
     id: "first-floor",
     label: "First floor",
-    caption: "Proposed first floor",
     src: "/health-centre/first-floor-plan.png",
     width: 2276,
     height: 1426,
@@ -32,101 +32,106 @@ const plans = [
   },
 ];
 
-export default function HealthCentrePlans() {
-  const instanceId = useId();
-  const [selected, setSelected] = useState(0);
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+gsap.registerPlugin(ScrollTrigger);
 
-  const handleKeyDown = (
-    event: KeyboardEvent<HTMLButtonElement>,
-    index: number,
-  ) => {
-    let next: number;
-    switch (event.key) {
-      case "ArrowRight":
-        next = (index + 1) % plans.length;
-        break;
-      case "ArrowLeft":
-        next = (index - 1 + plans.length) % plans.length;
-        break;
-      case "Home":
-        next = 0;
-        break;
-      case "End":
-        next = plans.length - 1;
-        break;
-      default:
-        return;
-    }
-    event.preventDefault();
-    setSelected(next);
-    tabRefs.current[next]?.focus();
-  };
+export default function HealthCentrePlans({ className }: { className?: string }) {
+  const plansRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const root = plansRef.current;
+    if (
+      !root ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) return;
+
+    const context = gsap.context(() => {
+      const section = root.closest(".timeline-step") ?? root;
+      // Keep the pinned step's dot above the incoming connector.
+      gsap.set(section, { zIndex: 20 });
+      const titles = root.querySelectorAll(".plan-title");
+      const images = root.querySelectorAll(".plan-image");
+      const links = root.querySelectorAll(".plan-link");
+      const story = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: section,
+          start: "top 20%",
+          end: "+=1200",
+          pin: true,
+          pinType: "fixed",
+          scrub: 0.3,
+        },
+      });
+
+      for (let index = 1; index < plans.length; index++) {
+        const start = index - 1;
+        story.to(images[index - 1], { autoAlpha: 0, duration: 1 }, start);
+        story.to(images[index], { autoAlpha: 1, duration: 1 }, start);
+        story.to(
+          titles[index - 1],
+          { autoAlpha: 0, y: -24, duration: 0.5 },
+          start,
+        );
+        story.fromTo(
+          titles[index],
+          { autoAlpha: 0, y: 24 },
+          { autoAlpha: 1, y: 0, duration: 0.5, immediateRender: false },
+          start + 0.5,
+        );
+        story.set(links[index - 1], { autoAlpha: 0 }, start + 0.5);
+        story.set(links[index], { autoAlpha: 1 }, start + 0.5);
+      }
+    }, root);
+
+    return () => context.revert();
+  }, []);
 
   return (
-    <SvgBlobBg>
-      <div
-        role="tablist"
-        aria-label="Hub plans"
-        className="relative z-20 mb-5 flex gap-1 sm:gap-2"
-      >
-        {plans.map((plan, index) => (
-          <button
+    <div ref={plansRef} className={cn("grid motion-reduce:gap-8", className)}>
+      {plans.map((plan, index) => {
+        const visibility = index === 0
+          ? ""
+          : "invisible opacity-0 motion-reduce:visible motion-reduce:opacity-100";
+        return (
+          <figure
             key={plan.id}
-            id={`${instanceId}-tab-${plan.id}`}
-            type="button"
-            role="tab"
-            aria-selected={selected === index}
-            aria-controls={`${instanceId}-panel-${plan.id}`}
-            tabIndex={selected === index ? 0 : -1}
-            ref={(tab) => {
-              tabRefs.current[index] = tab;
-            }}
-            onClick={() => setSelected(index)}
-            onKeyDown={(event) => handleKeyDown(event, index)}
-            className={`min-h-11 min-w-0 flex-1 cursor-pointer rounded-full border px-1 py-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:px-3 sm:text-base ${selected === index ? "border-primary bg-primary text-primary-foreground shadow-sm" : "border-primary/20 bg-muted text-primary hover:border-primary/40 hover:bg-accent"}`}
+            className="col-start-1 row-start-1 min-w-0 motion-reduce:col-auto motion-reduce:row-auto"
           >
-            {plan.label}
-          </button>
-        ))}
-      </div>
-
-      {plans.map((plan, index) => (
-        <div
-          key={plan.id}
-          id={`${instanceId}-panel-${plan.id}`}
-          role="tabpanel"
-          aria-labelledby={`${instanceId}-tab-${plan.id}`}
-          hidden={selected !== index}
-          tabIndex={0}
-          className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-        >
-          <figure>
-            <AppearOnScrollWrapper className="relative z-20">
-              <img
-                src={plan.src}
-                alt={plan.alt}
-                width={plan.width}
-                height={plan.height}
-                loading="lazy"
-                decoding="async"
-                className="block h-auto w-full rounded-lg"
-              />
-            </AppearOnScrollWrapper>
-            <figcaption className="relative z-20 mt-4 w-fit max-w-full text-primary/80">
-              {plan.caption}
+            <figcaption className="relative z-20 mx-8 grid w-fit max-w-full overflow-hidden sm:mx-12">
+              <h3 className={cn("plan-title py-1 text-primary", visibility)}>
+                {plan.label}
+              </h3>
             </figcaption>
+            <SvgBlobBg>
+              <SvgBlobMask
+                className={cn("plan-image timeline-photo relative z-20", visibility)}
+              >
+                <img
+                  src={plan.src}
+                  alt={plan.alt}
+                  width={plan.width}
+                  height={plan.height}
+                  loading="lazy"
+                  decoding="async"
+                  className="block size-full object-cover"
+                />
+              </SvgBlobMask>
+            </SvgBlobBg>
+            <a
+              href={plan.src}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${plan.label.toLowerCase()} drawing in a new tab`}
+              className={cn(
+                "plan-link relative z-20 mx-8 inline-block text-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:mx-12",
+                visibility,
+              )}
+            >
+              Open drawing in a new tab
+            </a>
           </figure>
-          <a
-            href={plan.src}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="relative z-20 mt-4 inline-block text-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          >
-            Open drawing in a new tab
-          </a>
-        </div>
-      ))}
-    </SvgBlobBg>
+        );
+      })}
+    </div>
   );
 }

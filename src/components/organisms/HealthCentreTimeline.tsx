@@ -1,13 +1,13 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { createRef, useRef } from "react";
 import TimelineStep, {
   type TimelineStepProps,
 } from "@/components/molecules/TimelineStep";
+import TimelineConnector from "@/components/molecules/TimelineConnector";
 import { Button } from "@/components/atoms/button";
 import HealthCentreFaq from "@/components/organisms/HealthCentreFaq";
 import HealthCentreLocationMap from "@/components/molecules/HealthCentreLocationMap";
 import HealthCentrePlans from "@/components/molecules/HealthCentrePlans";
 import HealthCentreThanks from "@/components/organisms/HealthCentreThanks";
-import HealthCentreWhyNewHome from "@/components/organisms/HealthCentreWhyNewHome";
 import HealthCentreOfferings from "@/components/organisms/HealthCentreOfferings";
 import HealthCentreProgramme from "@/components/molecules/HealthCentreProgramme";
 import HealthCentreTeamPhoto from "@/components/molecules/HealthCentreTeamPhoto";
@@ -28,26 +28,29 @@ const steps: TimelineStepProps[] = [
     alternateImgAlt: "The proposed Gladstone Centre site on Anson Road",
     imageClassName: " brightness-90",
     animationClassName: "animate-image",
-    // children: <HealthCentreWhyNewHome />,
   },
   {
     stepNumber: "02",
     eyebrow: "The vision",
     title: "More than a place\nto see your GP.",
     description:
-      "Bring healthcare, wellbeing and community life together, under one roof.",
+      "Our vision is to bring healthcare, wellbeing and community life together, under one roof.",
+    alternateDescription: <HealthCentreOfferings />,
     img: "/health-centre/proposed-hub.jpg",
     imgAlt:
       "Architectural visualisation of the proposed health and wellbeing hub",
+    alternateImg: "/health-centre/padel-court.webp",
+    alternateImgAlt: "Players with padel rackets on a court",
+    animationClassName: "animate-image",
     reverse: true,
-    children: <HealthCentreOfferings />,
   },
   {
     stepNumber: "03",
     eyebrow: "The location",
     title: "Right here,\nby Gladstone Park.",
     description: "The proposal would give a disused local site a new purpose.",
-    graphic: <HealthCentreLocationMap />,
+    slideInFromSides: true,
+    graphic: <HealthCentreLocationMap className="-m-4 w-auto sm:-m-6" />,
   },
   {
     stepNumber: "04",
@@ -55,7 +58,7 @@ const steps: TimelineStepProps[] = [
     title: "Here’s how it\ncomes together.",
     description:
       "Explore how care, shared spaces and outdoor life could fit into the site.",
-    graphic: <HealthCentrePlans />,
+    graphic: <HealthCentrePlans className="-m-4 w-auto sm:-m-6" />,
     reverse: true,
   },
   {
@@ -65,6 +68,7 @@ const steps: TimelineStepProps[] = [
     description:
       "The proposal sets out an indicative programme. Each next step depends on the process ahead.",
     wide: true,
+    appearOnMobile: true,
     graphic: <HealthCentreProgramme />,
   },
   {
@@ -116,145 +120,26 @@ const steps: TimelineStepProps[] = [
   },
 ];
 
-type Point = { x: number; y: number };
-type TextArea = Point & { width: number; height: number };
-
-function curveBetween(from: Point, to: Point) {
-  const middleY = (from.y + to.y) / 2;
-  return `C ${from.x} ${middleY}, ${to.x} ${middleY}, ${to.x} ${to.y}`;
-}
-
 export default function HealthCentreTimeline() {
-  const [textAreas, setTextAreas] = useState<TextArea[]>([]);
-  const [viewBox, setViewBox] = useState("0 0 600 400");
-  const lineMaskId = useId();
-  const SVGref = useRef<SVGSVGElement>(null);
-  const dotRefs = useRef<(HTMLSpanElement | null)[]>([]);
-
-  useEffect(() => {
-    const svg = SVGref.current;
-    const dots = dotRefs.current.filter(
-      (dot): dot is HTMLSpanElement => dot !== null,
-    );
-    if (!svg || dots.length !== steps.length) return;
-    let active = true;
-
-    const measureDots = () => {
-      if (!active) return;
-      const svgBounds = svg.getBoundingClientRect();
-      if (!svgBounds.width || !svgBounds.height) return;
-      setViewBox(`0 0 ${svgBounds.width} ${svgBounds.height}`);
-
-      const measuredPoints = dots.map((dot) => {
-        const dotBounds = dot.getBoundingClientRect();
-        return {
-          x: dotBounds.left - svgBounds.left + dotBounds.width / 2,
-          y: dotBounds.top - svgBounds.top + dotBounds.height / 2,
-        };
-      });
-
-      const path = measuredPoints
-        .map((point, index) =>
-          index === 0
-            ? `M ${point.x} ${point.y}`
-            : curveBetween(measuredPoints[index - 1], point),
-        )
-        .join(" ");
-
-      svg.querySelectorAll("path").forEach((element) => {
-        element.setAttribute("d", path);
-      });
-      // Hide the line beneath text and controls without adding bends around them.
-      const fullWidthCopy = dots.flatMap((dot) => {
-        const step = dot.closest<HTMLElement>(".timeline-step");
-        if (
-          !step ||
-          !["full", "wide"].includes(step.dataset.timelineLayout ?? "")
-        )
-          return [];
-        const copy = step.querySelector<HTMLElement>(".timeline-copy");
-        return copy ? [copy] : [];
-      });
-      const graphicText =
-        svg.parentElement?.querySelectorAll<HTMLElement>(
-          ".timeline-graphic figcaption, .timeline-graphic a",
-        ) ?? [];
-      setTextAreas(
-        [...fullWidthCopy, ...graphicText].flatMap((element) => {
-          const bounds = element.getBoundingClientRect();
-          if (!bounds.width || !bounds.height) return [];
-          const paddingLeft = parseFloat(getComputedStyle(element).paddingLeft);
-          return [
-            {
-              x: bounds.left - svgBounds.left + paddingLeft - 8,
-              y: bounds.top - svgBounds.top - 8,
-              width: bounds.width - paddingLeft + 16,
-              height: bounds.height + 16,
-            },
-          ];
-        }),
-      );
-    };
-
-    measureDots();
-    window.addEventListener("scroll", measureDots, { passive: true });
-    const observer = new ResizeObserver(measureDots);
-    observer.observe(svg);
-    // Individual steps can reflow even when the overall height stays the same.
-    dots.forEach((dot) => {
-      const step = dot.closest(".timeline-step");
-      if (step) observer.observe(step);
-    });
-    document.fonts.ready.then(measureDots);
-
-    return () => {
-      active = false;
-      observer.disconnect();
-      window.removeEventListener("scroll", measureDots);
-    };
-  }, []);
+  const dotRefs = useRef(steps.map(() => createRef<HTMLSpanElement>()));
 
   return (
-    <div className="relative isolate w-full" data-timeline>
-      <svg
-        ref={SVGref}
-        viewBox={viewBox}
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-0 z-10 size-full"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <defs>
-          <mask id={lineMaskId} maskUnits="userSpaceOnUse">
-            <rect width="100%" height="100%" fill="white" />
-            {textAreas.map((area, index) => (
-              <rect key={index} {...area} fill="black" />
-            ))}
-          </mask>
-        </defs>
-        <g
-          mask={`url(#${lineMaskId})`}
-          fill="none"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="" stroke="var(--pale-teal)" strokeWidth={16} />
-
-          <path d="" stroke="var(--deep-teal)" strokeWidth={2} />
-        </g>
-      </svg>
-
-      <div className="relative space-y-16">
-        {steps.map((step, index) => (
-          <TimelineStep
-            key={step.stepNumber}
-            {...step}
-            dotRef={(dot) => {
-              dotRefs.current[index] = dot;
-            }}
-          />
-        ))}
-      </div>
+    <div className="relative isolate w-full space-y-16" data-timeline>
+      {steps.map((step, index) => (
+        <TimelineStep
+          key={step.stepNumber}
+          {...step}
+          dotRef={dotRefs.current[index]}
+          connector={
+            index < steps.length - 1 ? (
+              <TimelineConnector
+                fromRef={dotRefs.current[index]}
+                toRef={dotRefs.current[index + 1]}
+              />
+            ) : undefined
+          }
+        />
+      ))}
     </div>
   );
 }

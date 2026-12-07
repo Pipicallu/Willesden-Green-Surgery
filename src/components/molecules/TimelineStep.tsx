@@ -12,7 +12,7 @@ export type TimelineStepProps = {
   eyebrow?: string;
   title: string;
   description: string;
-  alternateDescription?: string;
+  alternateDescription?: ReactNode;
   img?: string;
   imgAlt?: string;
   alternateImg?: string;
@@ -20,6 +20,8 @@ export type TimelineStepProps = {
   alternateImgClassName?: string;
   imageClassName?: string;
   animationClassName?: string;
+  slideInFromSides?: boolean;
+  appearOnMobile?: boolean;
   imageFit?: "cover" | "contain";
   wide?: boolean;
   graphic?: ReactNode;
@@ -27,6 +29,7 @@ export type TimelineStepProps = {
   backgroundBlobPath?: string;
   reverse?: boolean;
   dotRef?: Ref<HTMLSpanElement>;
+  connector?: ReactNode;
   children?: ReactNode;
 };
 
@@ -46,6 +49,8 @@ export default function TimelineStep({
   alternateImgAlt,
   alternateImgClassName,
   animationClassName,
+  slideInFromSides = false,
+  appearOnMobile = false,
   imageFit = "cover",
   wide = false,
   graphic,
@@ -53,11 +58,48 @@ export default function TimelineStep({
   backgroundBlobPath,
   reverse = false,
   dotRef,
+  connector,
   children,
 }: TimelineStepProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const titleId = useId();
   const hasGraphic = Boolean(graphic || img);
+
+  useEffect(() => {
+    if (
+      !slideInFromSides ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) return;
+
+    const context = gsap.context(() => {
+      const direction = reverse ? -1 : 1;
+      const entrance = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 85%",
+          end: "top 25%",
+          scrub: 0.3,
+        },
+      });
+
+      entrance.fromTo(
+        ".timeline-copy",
+        { x: -80 * direction, opacity: 0 },
+        { x: 0, opacity: 1 },
+        0,
+      );
+      // Move the visual layers together without moving the dot or connector.
+      entrance.fromTo(
+        ".timeline-graphic .timeline-slide-in",
+        { x: 80 * direction, opacity: 0 },
+        { x: 0, opacity: 1 },
+        0,
+      );
+    }, sectionRef);
+
+    return () => context.revert();
+  }, [slideInFromSides, reverse]);
 
   useEffect(() => {
     const image = sectionRef.current?.querySelector(".animate-image");
@@ -68,21 +110,30 @@ export default function TimelineStep({
     const alternateText = sectionRef.current?.querySelector(
       ".alternate-description",
     );
-    if (!image || !animationClassName) return;
+    if (!image || !currentText || !alternateText || !animationClassName) return;
 
     const context = gsap.context(() => {
-      gsap.to([image, currentText, alternateText], {
-        opacity: (index: number) => (index === 2 ? 1 : 0),
-        ease: "none",
+      const story = gsap.timeline({
+        defaults: { ease: "none" },
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top 20%",
           end: "+=600",
           pin: true,
-          pinType: "transform",
-          scrub: true,
+          pinType: "fixed",
+          scrub: 0.3,
         },
       });
+
+      // The image crossfades throughout; each description gets half the scroll.
+      story.to(image, { opacity: 0, duration: 1 }, 0);
+      story.to(currentText, { opacity: 0, y: -24, duration: 0.5 }, 0);
+      story.fromTo(
+        alternateText,
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 0.5 },
+        0.5,
+      );
     }, sectionRef);
 
     return () => context.revert();
@@ -103,7 +154,7 @@ export default function TimelineStep({
     </span>
   );
 
-  return (
+  const content = (
     <section
       ref={sectionRef}
       id={id}
@@ -113,6 +164,7 @@ export default function TimelineStep({
       }
       className={`timeline-step relative mt-5 grid scroll-mt-32 grid-cols-1 items-center md:scroll-mt-48 ${hasGraphic && !wide ? `${reverse ? "md:grid-cols-[1.5fr_1fr]" : "md:grid-cols-[1fr_1.5fr]"} md:gap-10` : ""} ${animationClassName ? "z-20" : ""}`}
     >
+      {connector}
       {!hasGraphic && dot}
       <div
         className={`timeline-copy relative z-20 min-w-0 pl-12 ${hasGraphic ? `md:pl-0 ${reverse ? "md:order-2" : ""}` : "md:pl-20"}`}
@@ -125,14 +177,14 @@ export default function TimelineStep({
         <h2 id={titleId} className="whitespace-pre-line">
           {title}
         </h2>
-        <div className="mt-4 grid">
+        <div className="mt-4 grid overflow-hidden">
           <p className="current-description col-start-1 row-start-1">
             {description}
           </p>
 
-          <p className="alternate-description col-start-1 row-start-1 opacity-0">
+          <div className="alternate-description col-start-1 row-start-1 opacity-0">
             {alternateDescription}
-          </p>
+          </div>
         </div>
         {children && <div className="mt-6">{children}</div>}
       </div>
@@ -186,4 +238,10 @@ export default function TimelineStep({
       )}
     </section>
   );
+
+  return appearOnMobile ? (
+    <AppearOnScrollWrapper className="transform-none! md:opacity-100!">
+      {content}
+    </AppearOnScrollWrapper>
+  ) : content;
 }

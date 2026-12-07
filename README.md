@@ -16,9 +16,11 @@ Inside of your Astro project, you'll see the following folders and files:
 │   └── favicon.svg
 ├── src
 │   ├── assets
-│   │   └── astro.svg
+│   │   └── logo.tsx
 │   ├── components
-│   │   └── Welcome.astro
+│   │   ├── atoms/
+│   │   ├── molecules/
+│   │   └── organisms/
 │   ├── layouts
 │   │   └── Layout.astro
 │   └── pages
