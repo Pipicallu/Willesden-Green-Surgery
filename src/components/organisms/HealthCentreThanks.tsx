@@ -1,5 +1,3 @@
-import InlineDisclosure from "@/components/molecules/InlineDisclosure";
-
 const acknowledgements = [
   {
     organisation: "Brent Council",
@@ -24,19 +22,17 @@ const acknowledgements = [
 
 export default function HealthCentreThanks() {
   return (
-    <InlineDisclosure title="Read our special thanks">
-      <p>
-        Thank you to the council and NHS colleagues whose support helped secure
-        a future for the practice and make this proposal possible.
-      </p>
+    <div className="space-y-3">
       {acknowledgements.map(({ organisation, people }) => (
         <section key={organisation} className="space-y-1">
           <h3 className="font-sans text-base font-semibold tracking-normal text-primary">
             {organisation}
           </h3>
-          <p>{people.join(", ")}.</p>
+          <p className="text-base leading-5 md:text-body md:leading-snug">
+            {people.join(", ")}.
+          </p>
         </section>
       ))}
-    </InlineDisclosure>
+    </div>
   );
 }

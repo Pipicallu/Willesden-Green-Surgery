@@ -64,6 +64,7 @@ export default function TimelineStep({
   const sectionRef = useRef<HTMLElement>(null);
   const titleId = useId();
   const hasGraphic = Boolean(graphic || img);
+  const hasAlternateDescription = Boolean(alternateDescription);
 
   useEffect(() => {
     if (
@@ -103,6 +104,7 @@ export default function TimelineStep({
 
   useEffect(() => {
     const image = sectionRef.current?.querySelector(".animate-image");
+    const alternateImage = sectionRef.current?.querySelector(".alternate-image");
     const currentText = sectionRef.current?.querySelector(
       ".current-description",
     );
@@ -110,7 +112,7 @@ export default function TimelineStep({
     const alternateText = sectionRef.current?.querySelector(
       ".alternate-description",
     );
-    if (!image || !currentText || !alternateText || !animationClassName) return;
+    if (!currentText || !alternateText || !hasAlternateDescription) return;
 
     const context = gsap.context(() => {
       const story = gsap.timeline({
@@ -125,8 +127,9 @@ export default function TimelineStep({
         },
       });
 
-      // The image crossfades throughout; each description gets half the scroll.
-      story.to(image, { opacity: 0, duration: 1 }, 0);
+      // Each description gets half the scroll; an optional image crossfades throughout.
+      if (image) story.to(image, { opacity: 0, duration: 1 }, 0);
+      if (alternateImage) story.to(alternateImage, { autoAlpha: 1, duration: 1 }, 0);
       story.to(currentText, { opacity: 0, y: -24, duration: 0.5 }, 0);
       story.fromTo(
         alternateText,
@@ -137,7 +140,7 @@ export default function TimelineStep({
     }, sectionRef);
 
     return () => context.revert();
-  }, []);
+  }, [hasAlternateDescription, animationClassName]);
 
   const dot = (
     <span
@@ -162,7 +165,7 @@ export default function TimelineStep({
       data-timeline-layout={
         wide ? "wide" : graphic ? "panel" : img ? "split" : "full"
       }
-      className={`timeline-step relative mt-5 grid scroll-mt-32 grid-cols-1 items-center md:scroll-mt-48 ${hasGraphic && !wide ? `${reverse ? "md:grid-cols-[1.5fr_1fr]" : "md:grid-cols-[1fr_1.5fr]"} md:gap-10` : ""} ${animationClassName ? "z-20" : ""}`}
+      className={`timeline-step relative mt-5 grid scroll-mt-32 grid-cols-1 items-center md:scroll-mt-48 ${hasGraphic && !wide ? `${reverse ? "md:grid-cols-[1.5fr_1fr]" : "md:grid-cols-[1fr_1.5fr]"} md:gap-10` : ""} ${animationClassName || hasAlternateDescription ? "z-20" : ""}`}
     >
       {connector}
       {!hasGraphic && dot}

@@ -87,9 +87,9 @@ const steps: TimelineStepProps[] = [
     eyebrow: "Special thanks",
     title: "Moving forward\ntakes a shared effort.",
     description:
-      "Council and NHS colleagues have helped secure a future for the practice.",
+      "Colleagues at Brent Council and NHS North West London have helped us turn the need for more clinical space into this proposal. We are grateful for their commitment to the future of the surgery and to better health and wellbeing services for our community.",
+    alternateDescription: <HealthCentreThanks />,
     graphic: <HealthCentreTeamPhoto />,
-    children: <HealthCentreThanks />,
   },
   {
     stepNumber: "08",

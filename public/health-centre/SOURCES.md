@@ -23,3 +23,14 @@ matching the supplied reference image.
 The location step embeds a Google map of the proposed Gladstone Centre site at
 162 Anson Road. Its 226 bus route caption follows the consultation page's
 Transport section. Special Thanks uses the acknowledgements supplied for the page.
+
+Partner visuals added 7 December 2026:
+
+| Local file | Source and credit |
+| --- | --- |
+| brent-civic-centre.jpg | [Brent Civic Centre and Wembley Library](https://commons.wikimedia.org/wiki/File:Brent_Civic_Centre_and_Wembley_Library.jpg), photograph by xiquinhosilva, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Downloaded the 1280 px version; displayed cropped within the split blob mask. |
+| nhs-north-west-london-logo.png | Official NHS North West London logo from the [ICB website](https://www.nwlondonicb.nhs.uk/about-us/who-are-we/ICB): https://www.nwlondonicb.nhs.uk/application/files/6016/5660/4716/North_West_London_logo.png. Original proportions and colours retained. |
+
+The partner image pairs the Civic Centre photograph with the organisation's logo;
+the NHS panel does not depict an office building. The building photograph's credit
+and licence link appear beneath the partner image on the page.
