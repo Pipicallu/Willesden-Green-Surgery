@@ -21,6 +21,7 @@ export type TimelineStepProps = {
   imageClassName?: string;
   animationClassName?: string;
   slideInFromSides?: boolean;
+  staggerReveal?: boolean;
   appearOnMobile?: boolean;
   imageFit?: "cover" | "contain";
   wide?: boolean;
@@ -50,6 +51,7 @@ export default function TimelineStep({
   alternateImgClassName,
   animationClassName,
   slideInFromSides = false,
+  staggerReveal = false,
   appearOnMobile = false,
   imageFit = "cover",
   wide = false,
@@ -68,11 +70,36 @@ export default function TimelineStep({
 
   useEffect(() => {
     if (
-      !slideInFromSides ||
+      (!slideInFromSides && !staggerReveal) ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) return;
 
     const context = gsap.context(() => {
+      if (staggerReveal) {
+        gsap.timeline({
+          defaults: { duration: 0.5, ease: "power2.out" },
+          scrollTrigger: {
+            trigger: sectionRef.current?.querySelector(".timeline-photo"),
+            start: "top 60%",
+            once: true,
+          },
+        })
+          .fromTo(".timeline-photo", { autoAlpha: 0 }, { autoAlpha: 1 }, 0)
+          .fromTo(
+            ".timeline-copy > .small-label, .timeline-copy > h2",
+            { autoAlpha: 0, y: 16 },
+            { autoAlpha: 1, y: 0 },
+            0.15,
+          )
+          .fromTo(
+            ".current-description",
+            { autoAlpha: 0, y: 16 },
+            { autoAlpha: 1, y: 0 },
+            0.3,
+          );
+        return;
+      }
+
       const direction = reverse ? -1 : 1;
       const entrance = gsap.timeline({
         defaults: { ease: "none" },
@@ -100,7 +127,7 @@ export default function TimelineStep({
     }, sectionRef);
 
     return () => context.revert();
-  }, [slideInFromSides, reverse]);
+  }, [slideInFromSides, staggerReveal, reverse]);
 
   useEffect(() => {
     const image = sectionRef.current?.querySelector(".animate-image");
@@ -204,12 +231,18 @@ export default function TimelineStep({
               </div>
             </div>
           ) : (
-            <SvgBlobBg d={backgroundBlobPath}>
-              <AppearOnScrollWrapper className="relative z-20">
+            <SvgBlobBg
+              d={backgroundBlobPath}
+              backgroundClassName={slideInFromSides ? "timeline-slide-in" : undefined}
+            >
+              <AppearOnScrollWrapper
+                className="relative z-20"
+                animateSelf={!slideInFromSides && !staggerReveal}
+              >
                 <SvgBlobMask
                   d={blobPath}
                   viewBox="0 0 100 100"
-                  className={`timeline-photo relative z-20 ${imageFit === "contain" ? "bg-card" : ""}`}
+                  className={`timeline-photo relative z-20 ${slideInFromSides ? "timeline-slide-in" : ""} ${imageFit === "contain" ? "bg-card" : ""}`}
                 >
                   <img
                     src={img}

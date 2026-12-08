@@ -1,4 +1,5 @@
-import { createRef, useRef } from "react";
+import { createRef, useEffect, useRef } from "react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import TimelineStep, {
   type TimelineStepProps,
 } from "@/components/molecules/TimelineStep";
@@ -34,7 +35,7 @@ const steps: TimelineStepProps[] = [
     eyebrow: "The vision",
     title: "More than a place\nto see your GP.",
     description:
-      "Our vision is to bring healthcare, wellbeing and community life together, under one roof.",
+      "We saw an opportunity to give the Gladstone Centre site a new purpose: a place where healthcare, wellbeing and community life could come together under one roof.",
     alternateDescription: <HealthCentreOfferings />,
     img: "/health-centre/proposed-hub.jpg",
     imgAlt:
@@ -48,7 +49,8 @@ const steps: TimelineStepProps[] = [
     stepNumber: "03",
     eyebrow: "The location",
     title: "Right here,\nby Gladstone Park.",
-    description: "The proposal would give a disused local site a new purpose.",
+    description:
+      "The setting is part of that vision. Beside Gladstone Park on Anson Road, the disused site could bring local care closer to green space and opportunities to be active.",
     slideInFromSides: true,
     graphic: <HealthCentreLocationMap className="-m-4 w-auto sm:-m-6" />,
   },
@@ -57,7 +59,7 @@ const steps: TimelineStepProps[] = [
     eyebrow: "The plans",
     title: "Here’s how it\ncomes together.",
     description:
-      "Explore how care, shared spaces and outdoor life could fit into the site.",
+      "With that setting in mind, the plans show how clinical care, community spaces and outdoor life could come together across the site.",
     graphic: <HealthCentrePlans className="-m-4 w-auto sm:-m-6" />,
     reverse: true,
   },
@@ -66,7 +68,9 @@ const steps: TimelineStepProps[] = [
     eyebrow: "The timeline",
     title: "A path from\nproposal to delivery.",
     description:
-      "The proposal sets out an indicative programme. Each next step depends on the process ahead.",
+      "These plans have grown from a vision that began in 2023: a new home for Willesden Green Surgery where healthcare, wellbeing and community life could come together. Each milestone brings that idea closer to delivery.",
+    alternateDescription:
+      "Following that path, the aim is to make the vision a reality by 2028: a new home for local GP care, wellbeing services and community life. The proposed completion date depends on planning approval and the delivery programme.",
     wide: true,
     appearOnMobile: true,
     graphic: <HealthCentreProgramme />,
@@ -76,10 +80,11 @@ const steps: TimelineStepProps[] = [
     eyebrow: "Community engagement",
     title: "Shaped with\nlocal voices.",
     description:
-      "Patients and community organisations have been helping shape the space.",
+      "Local voices are part of that journey. Patients and community organisations have been helping shape the space, bringing the needs of the people who will use the hub into the conversation.",
     img: "/health-centre/community-meeting.jpg",
     imgAlt:
       "Patients and local residents attending a meeting about the proposed hub",
+    staggerReveal: true,
     reverse: true,
   },
   {
@@ -87,7 +92,7 @@ const steps: TimelineStepProps[] = [
     eyebrow: "Special thanks",
     title: "Moving forward\ntakes a shared effort.",
     description:
-      "Colleagues at Brent Council and NHS North West London have helped us turn the need for more clinical space into this proposal. We are grateful for their commitment to the future of the surgery and to better health and wellbeing services for our community.",
+      "Alongside those local voices, colleagues at Brent Council and NHS North West London have helped turn the need for more clinical space into this proposal. We are grateful for their commitment to the future of the surgery and to better health and wellbeing services for our community.",
     alternateDescription: <HealthCentreThanks />,
     graphic: <HealthCentreTeamPhoto />,
   },
@@ -96,9 +101,10 @@ const steps: TimelineStepProps[] = [
     eyebrow: "Your voice",
     title: "Your views belong\nin this story, too.",
     description:
-      "Have a question, an idea or a concern? Contact the project team.",
+      "Now we want to hear your part of the story. Whether you have a question, an idea or a concern, your perspective can help shape what comes next. Get in touch with the project team.",
     img: "/health-centre/gladstone-park.jpg",
     imgAlt: "A tree-lined path through Gladstone Park",
+    slideInFromSides: true,
     reverse: true,
     children: (
       <Button
@@ -115,13 +121,25 @@ const steps: TimelineStepProps[] = [
     stepNumber: "09",
     eyebrow: "Your questions",
     title: "Let’s make things clear.",
-    description: "Start with the questions that matter to you.",
+    description:
+      "To help you take part, the answers below explain the proposal and the steps ahead. If your question is not covered, the project team would like to hear from you.",
     children: <HealthCentreFaq />,
   },
 ];
 
 export default function HealthCentreTimeline() {
   const dotRefs = useRef(steps.map(() => createRef<HTMLSpanElement>()));
+
+  useEffect(() => {
+    if (ScrollTrigger.normalizeScroll()) return;
+    // Keep scrolling connectors and fixed dots in the same paint update.
+    const normalizer = ScrollTrigger.normalizeScroll({ allowNestedScroll: true });
+    return () => {
+      if (ScrollTrigger.normalizeScroll() === normalizer) {
+        ScrollTrigger.normalizeScroll(false);
+      }
+    };
+  }, []);
 
   return (
     <div className="relative isolate w-full space-y-16" data-timeline>
