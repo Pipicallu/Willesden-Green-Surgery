@@ -73,6 +73,7 @@ const steps: TimelineStepProps[] = [
       "Following that path, the aim is to make the vision a reality by 2028: a new home for local GP care, wellbeing services and community life. The proposed completion date depends on planning approval and the delivery programme.",
     wide: true,
     appearOnMobile: true,
+    mobilePinDistance: 300,
     graphic: <HealthCentreProgramme />,
   },
   {

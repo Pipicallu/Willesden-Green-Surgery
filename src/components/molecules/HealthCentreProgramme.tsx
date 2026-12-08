@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import AppearOnScrollWrapper from "@/components/atoms/AppearOnScrollWrapper";
 
 export default function HealthCentreProgramme() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -45,7 +46,7 @@ export default function HealthCentreProgramme() {
   }, []);
 
   return (
-    <div className="min-w-0 pl-8 md:pl-0">
+    <AppearOnScrollWrapper className="relative z-20 min-w-0 pl-8 transform-none! md:pl-0 md:opacity-100!">
       <video
         ref={videoRef}
         width={1920}
@@ -65,6 +66,6 @@ export default function HealthCentreProgramme() {
         View the full project timeline
         <span className="sr-only"> (opens in a new tab)</span>
       </a>
-    </div>
+    </AppearOnScrollWrapper>
   );
 }

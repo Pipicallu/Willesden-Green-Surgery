@@ -23,6 +23,7 @@ export type TimelineStepProps = {
   slideInFromSides?: boolean;
   staggerReveal?: boolean;
   appearOnMobile?: boolean;
+  mobilePinDistance?: number;
   imageFit?: "cover" | "contain";
   wide?: boolean;
   graphic?: ReactNode;
@@ -53,6 +54,7 @@ export default function TimelineStep({
   slideInFromSides = false,
   staggerReveal = false,
   appearOnMobile = false,
+  mobilePinDistance = 600,
   imageFit = "cover",
   wide = false,
   graphic,
@@ -67,6 +69,7 @@ export default function TimelineStep({
   const titleId = useId();
   const hasGraphic = Boolean(graphic || img);
   const hasAlternateDescription = Boolean(alternateDescription);
+  const CopyWrapper = appearOnMobile ? AppearOnScrollWrapper : "div";
 
   useEffect(() => {
     if (
@@ -76,27 +79,29 @@ export default function TimelineStep({
 
     const context = gsap.context(() => {
       if (staggerReveal) {
-        gsap.timeline({
-          defaults: { duration: 0.5, ease: "power2.out" },
-          scrollTrigger: {
-            trigger: sectionRef.current?.querySelector(".timeline-photo"),
-            start: "top 60%",
-            once: true,
-          },
-        })
-          .fromTo(".timeline-photo", { autoAlpha: 0 }, { autoAlpha: 1 }, 0)
-          .fromTo(
-            ".timeline-copy > .small-label, .timeline-copy > h2",
-            { autoAlpha: 0, y: 16 },
-            { autoAlpha: 1, y: 0 },
-            0.15,
-          )
-          .fromTo(
-            ".current-description",
-            { autoAlpha: 0, y: 16 },
-            { autoAlpha: 1, y: 0 },
-            0.3,
-          );
+        gsap.matchMedia().add("(min-width: 768px) and (hover: hover) and (pointer: fine)", () => {
+          gsap.timeline({
+            defaults: { duration: 0.5, ease: "power2.out" },
+            scrollTrigger: {
+              trigger: sectionRef.current?.querySelector(".timeline-photo"),
+              start: "top 60%",
+              once: true,
+            },
+          })
+            .fromTo(".timeline-photo", { autoAlpha: 0 }, { autoAlpha: 1 }, 0)
+            .fromTo(
+              ".timeline-copy > .small-label, .timeline-copy > h2",
+              { autoAlpha: 0, y: 16 },
+              { autoAlpha: 1, y: 0 },
+              0.15,
+            )
+            .fromTo(
+              ".current-description",
+              { autoAlpha: 0, y: 16 },
+              { autoAlpha: 1, y: 0 },
+              0.3,
+            );
+        });
         return;
       }
 
@@ -147,7 +152,7 @@ export default function TimelineStep({
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top 20%",
-          end: "+=600",
+          end: () => `+=${window.innerWidth < 768 ? mobilePinDistance : 600}`,
           pin: true,
           pinType: "fixed",
           scrub: 0.3,
@@ -167,7 +172,7 @@ export default function TimelineStep({
     }, sectionRef);
 
     return () => context.revert();
-  }, [hasAlternateDescription, animationClassName]);
+  }, [hasAlternateDescription, animationClassName, mobilePinDistance]);
 
   const dot = (
     <span
@@ -184,7 +189,7 @@ export default function TimelineStep({
     </span>
   );
 
-  const content = (
+  return (
     <section
       ref={sectionRef}
       id={id}
@@ -196,8 +201,11 @@ export default function TimelineStep({
     >
       {connector}
       {!hasGraphic && dot}
-      <div
-        className={`timeline-copy relative z-20 min-w-0 pl-12 ${hasGraphic ? `md:pl-0 ${reverse ? "md:order-2" : ""}` : "md:pl-20"}`}
+      <CopyWrapper
+        className={cn(
+          `timeline-copy relative z-20 min-w-0 pl-12 ${hasGraphic ? `md:pl-0 ${reverse ? "md:order-2" : ""}` : "md:pl-20"}`,
+          appearOnMobile && "transform-none! md:opacity-100!",
+        )}
       >
         {eyebrow && (
           <p className="small-label mb-5 uppercase tracking-[0.16em] text-icon">
@@ -217,7 +225,7 @@ export default function TimelineStep({
           </div>
         </div>
         {children && <div className="mt-6">{children}</div>}
-      </div>
+      </CopyWrapper>
 
       {hasGraphic && (
         <div
@@ -274,10 +282,4 @@ export default function TimelineStep({
       )}
     </section>
   );
-
-  return appearOnMobile ? (
-    <AppearOnScrollWrapper className="transform-none! md:opacity-100!">
-      {content}
-    </AppearOnScrollWrapper>
-  ) : content;
 }
