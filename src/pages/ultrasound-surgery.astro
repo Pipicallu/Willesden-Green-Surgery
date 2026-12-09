@@ -1,0 +1,151 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { Check } from "lucide-react";
+import SvgBlobBg from "@/components/atoms/SvgBlobBg";
+import SvgBlobMask from "@/components/atoms/SvgBlobMask";
+import AppearOnScrollWrapper from "@/components/atoms/AppearOnScrollWrapper";
+
+const heroBlobPath = `
+  M 52 8
+  C 76 8, 93 28, 93 52
+  C 93 76, 60 84, 36 84
+  C 12 84, 7 62, 7 38
+  C 7 14, 28 8, 52 8
+  Z
+`;
+
+const procedureHighlights: { title: string; description: string }[] = [
+  {
+    title: "A minimally invasive approach",
+    description: "Precise treatment without a large incision.",
+  },
+  {
+    title: "Less scarring. Faster recovery.",
+    description: "Reduced risk compared with traditional open surgery.",
+  },
+  {
+    title: "Performed under local anaesthetic",
+    description: "Specialist surgical care in a community setting.",
+  },
+
+  {
+    title: "Two local operating locations",
+    description: "Appointments in the Queen’s Park area.",
+  },
+];
+---
+
+<Layout>
+  <main class="pb-12">
+    <section
+      class="hero-section pt-10 sm:pt-14 md:pt-20"
+      aria-labelledby="Ultrasound surgery title"
+    >
+      <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
+        <div>
+          <p class="small-label mb-6 uppercase tracking-[0.16em] text-icon">
+            NHS community surgery
+          </p>
+          <h1 class="max-w-xl text-4xl leading-[1.1] tracking-hero sm:text-5xl lg:text-6xl">
+            Brent Ultrasound <br /> Surgery Centre
+          </h1>
+          <p class="mt-6 max-w-xl text-icon text-lg leading-relaxed sm:text-xl">
+            Specialist surgery, closer to home.
+          </p>
+          <p class="mt-6 max-w-xl text-md leading-relaxed text-primary/80 sm:text-lg">
+            The first NHS ultrasound-guided community surgery service in primary
+            care.
+          </p>
+        </div>
+        <AppearOnScrollWrapper className="min-w-0" client:load>
+          <figure>
+            <SvgBlobBg>
+              <SvgBlobMask d={heroBlobPath}>
+                <img
+                  src="/public/ultrasound-surgery/surgeon-hero.jpeg"
+                  alt="An image of the 3 main surgeons working on the procedure"
+                  width="1714"
+                  height="878"
+                  loading="eager"
+                  fetchpriority="high"
+                  class="object-fit"
+                />
+              </SvgBlobMask>
+            </SvgBlobBg>
+          </figure>
+        </AppearOnScrollWrapper>
+      </div>
+    </section>
+    <section class="index-section bg-white border-radius rounded-t-md border-solid border-b border-cloud">
+      <div class="w-full">
+        <ul class="flex flex-row flex-wrap justify-between text-md font-medium sm:text-lg small-label">
+          <li class="px-8 py-8 text-icon">
+            <a href="#about-the-procedure">About the procedure</a>
+          </li>
+          <li class="px-8 py-8 text-icon">
+            <a href="#conditions">Conditions</a>
+          </li>
+          <li class="px-8 py-8 text-icon">
+            <a href="#our-team">Our team</a>
+          </li>
+          <li class="px-8 py-8 text-icon">
+            <a href="#referrals">Referrals</a>
+          </li>
+          <li class="px-8 py-8 text-icon">
+            <a href="#patient-resources">Patient resources</a>
+          </li>
+          <li class="px-8 py-8 text-icon">
+            <a href="#locations">Locations</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bg-white px-8 py-16">
+      <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
+        <div>
+          <p class="small-label mb-6 uppercase tracking-[0.16em] text-icon">
+            About the procedure
+          </p>
+          <h1 class="max-w-xl text-4xl leading-[1.1] tracking-hero sm:text-5xl lg:text-6xl">
+            Small incisions <br /> precise treatment.
+          </h1>
+          <p class="mt-6 max-w-xl text-icon text-lg leading-relaxed sm:text-xl">
+            Specialist surgery, closer to home.
+          </p>
+          <p class="mt-6 max-w-xl text-md leading-relaxed text-primary/80 sm:text-lg">
+            Ultrasound-guided surgery uses real-time imaging to guide surgical
+            instruments precisely, without the need for large incisions.
+          </p>
+          <p class="mt-6 max-w-xl text-md leading-relaxed text-primary/80 sm:text-lg">
+            This minimally invasive approach means less scarring, faster
+            recovery and a reduced risk of complications compared with
+            traditional open surgery.
+          </p>
+        </div>
+        <AppearOnScrollWrapper className="min-w-0" client:load>
+          {procedureHighlights.map(({ title, description }) => (
+            <>
+              <div class="flex flex-row gap-4">
+                <Check
+                  className="size-6 text-icon"
+                  strokeWidth={2.5}
+                  aria-hidden="true"
+                />
+                <div class="flex flex-col gap-2">
+                  <p class="text-md text-bold card-title text-foreground leading-relaxed text-primary/80 sm:text-lg">
+                    {title}
+                  </p>
+                  <p class="text-md leading-relaxed text-primary/80 sm:text-lg">
+                    {description}
+                  </p>
+                </div>
+              </div>
+              <hr class="my-4" />
+            </>
+          ))}
+        </AppearOnScrollWrapper>
+      </div>
+    </section>
+  </main>
+</Layout>
