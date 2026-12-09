@@ -2,6 +2,7 @@
 import { storyblokEditable } from "@storyblok/astro";
 import AppearOnScrollWrapper from "@/components/atoms/AppearOnScrollWrapper";
 import { TeamMemberCard as TeamMemberCardComponent } from "@/components/organisms/TeamMemberCard";
+import { getStaffPhoto } from "@/data/staffPhotos";
 
 const { blok } = Astro.props;
 ---
@@ -17,6 +18,6 @@ const { blok } = Astro.props;
     role={blok.role}
     speciality={blok.speciality}
     bio={blok.bio}
-    photo={blok.photo?.filename}
+    photo={blok.photo?.filename || getStaffPhoto(blok.name ?? "")}
   />
 </AppearOnScrollWrapper>

@@ -11,6 +11,7 @@
  */
 import { storyblokEditable } from "@storyblok/astro";
 import TeamDirectory from "@/components/organisms/TeamDirectory";
+import { getStaffPhoto } from "@/data/staffPhotos";
 
 const { blok } = Astro.props;
 
@@ -23,7 +24,7 @@ const categories = (blok.categories ?? []).map((cat: any, categoryIndex: number)
     role: m.role ?? "",
     speciality: m.speciality || undefined,
     bio: m.bio || undefined,
-    photo: m.photo?.filename || undefined,
+    photo: m.photo?.filename || getStaffPhoto(m.name ?? ""),
   })),
 }));
 ---
