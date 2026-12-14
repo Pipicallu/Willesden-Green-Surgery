@@ -1,6 +1,15 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import { Check, Dot, MapPin, Minus, Plus, Sparkles } from "lucide-react";
+import {
+  Check,
+  Clock4,
+  Dot,
+  FileText,
+  MapPin,
+  Minus,
+  Plus,
+  Sparkles,
+} from "lucide-react";
 import { ImageCard } from "@/components/atoms/ImageCard";
 import SvgBlobBg from "@/components/atoms/SvgBlobBg";
 import SvgBlobMask from "@/components/atoms/SvgBlobMask";
@@ -337,6 +346,147 @@ const conditionsWeTreat: {
         >
           About Brent Beacon PCN
         </a>
+      </div>
+    </section>
+    <!--NHS Referrals -->
+    <section class="bg-primary text-white mb-8 md:mb-0 rounded-md md:rounded-none px-8 py-16">
+      <div class="grid gap-10 lg:grid-cols-2 lg:gap-12">
+        <div>
+          <p class="small-label text-accent mb-6 uppercase tracking-[0.16em]">
+            NHS REFERRALS
+          </p>
+          <h2 class="max-w-xl text-2xl leading-[1.1] tracking-hero sm:text-3xl lg:text-5xl">
+            Start with your GP.
+          </h2>
+
+          <p class="mt-6 max-w-xl text-md leading-relaxed text-white sm:text-lg">
+            This service is currently available to patients registered with the
+            listed GP practices in the Kilburn Neighbourhood.
+          </p>
+          <p class="mt-6 max-w-xl text-md leading-relaxed text-white sm:text-lg">
+            If you are registered with an eligible practice, ask your GP to
+            refer you to the service..
+          </p>
+          <p class="mt-6 max-w-xl text-md leading-relaxed text-white sm:text-lg">
+            <Clock4 className="size-5 text-accent inline-block mr-2" /> Patients
+            are seen within 4 weeks of referral.
+          </p>
+          <hr class="mt-4 border-white border-t-[0.5px]" />
+          <div class="mt-6 rounded-md text-md leading-relaxed text-white sm:text-lg w-full">
+            <details name="conditions-we-treat" class="group w-full min-w-0">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:text-xl [&::-webkit-details-marker]:hidden">
+                <p class="card-title text-body">Check eligible GP practices</p>
+                <Plus
+                  aria-hidden="true"
+                  className="size-5 shrink-0 text-white group-open:hidden"
+                />
+                <Minus
+                  aria-hidden="true"
+                  className="hidden size-5 shrink-0 text-white group-open:block"
+                />
+              </summary>
+              <div class="py-4">
+                <div class="mt-4 grid grid-cols-1 gap-4 md:mt-0 md:grid-cols-3">
+                  <p class="flex items-start gap-2 text-caption pb-2 md:pb-0 border-white border-b-[0.5px] md:border-none">
+                    <Check
+                      className="size-4 shrink-0 text-white"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    <span>Kilburn Park Medical Centre</span>
+                  </p>
+                  <p class="flex items-start gap-2 text-caption pb-2 md:pb-0 border-white border-b-[0.5px] md:border-none">
+                    <Check
+                      className="size-4 shrink-0 text-white"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    <span>Lonsdale Medical Centre</span>
+                  </p>
+                  <p class="flex items-start gap-2 text-caption pb-2 md:pb-0 border-white border-b-[0.5px] md:border-none">
+                    <Check
+                      className="size-4 shrink-0 text-white"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    <span>Law Medical Group</span>
+                  </p>
+                  <p class="flex items-start gap-2 text-caption pb-2 md:pb-0 border-white border-b-[0.5px] md:border-none">
+                    <Check
+                      className="size-4 shrink-0 text-white"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    <span>Staverton Surgery</span>
+                  </p>
+                  <p class="flex items-start gap-2 text-caption pb-2 md:pb-0 border-white border-b-[0.5px] md:border-none">
+                    <Check
+                      className="size-4 shrink-0 text-white"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    <span>Chichele Road Surgery</span>
+                  </p>
+                  <p class="flex items-start gap-2 text-caption pb-2 md:pb-0 border-white border-b-[0.5px] md:border-none">
+                    <Check
+                      className="size-4 shrink-0 text-white"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    <span>Willesden Green Surgery</span>
+                  </p>
+                  <p class="flex items-start gap-2 text-caption pb-2 md:pb-0 border-white border-b-[0.5px] md:border-none">
+                    <Check
+                      className="size-4 shrink-0 text-white"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    <span>Law Medical Group Practice</span>
+                  </p>
+                </div>
+              </div>
+            </details>
+            <hr class="mt-4 border-white border-t-[0.5px]" />
+          </div>
+        </div>
+        <AppearOnScrollWrapper className="min-w-0" client:load>
+          <div class="bg-white rounded-md p-8">
+            <p class="small-label text-icon mb-6 uppercase tracking-[0.16em]">
+              FOR REFERRING GPs
+            </p>
+            <h4 class="text-primary max-w-xl text-lg leading-[1.1] tracking-hero sm:text-xl lg:text-2xl">
+              Make an NHS referral.
+            </h4>
+
+            <p class="text-primary mt-6 max-w-xl text-md leading-relaxed sm:text-lg">
+              Complete the referral form and send it to the ultrasound surgery
+              team.
+            </p>
+            <div class="flex flex-row px-4 py-2 mt-4 gap-2 bg-icon rounded-full max-w-fit shadow-sm justify-center items-center">
+              <FileText className="text-white size-5" />
+              <a
+                class="text-caption text-white"
+                href="https://docs.google.com/document/d/1DflvSgj0h5Hpr3Nmu7ZbufBOkiMAeckH/preview?pli=1#heading=h.ro93abc1ndit"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open referral form
+              </a>
+            </div>
+            <hr class="mt-4 border-primary border-t-[0.5px]" />
+            <p class="text-primary mt-6 max-w-xl text-md leading-relaxed sm:text-lg">
+              Referral submissions and patient or GP queries.
+            </p>
+            <a
+              class="text-body text-icon underline underline-offset-4 underline-icon"
+              href="mailto:ultrasound.surgery@nhs.net"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              ultrasound.surgery@nhs.net
+            </a>
+          </div>
+        </AppearOnScrollWrapper>
       </div>
     </section>
   </main>
