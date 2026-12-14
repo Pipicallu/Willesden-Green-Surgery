@@ -9,9 +9,9 @@ import { Button } from "@/components/atoms/button";
 export type FaqProps = {
   question: string;
   answer: string;
-  showLink: boolean;
-  href: string;
-  linkCta: string;
+  showLink?: boolean;
+  href?: string;
+  linkCta?: string;
 };
 
 export default function Faq({ faqs }: { faqs: FaqProps[] }) {

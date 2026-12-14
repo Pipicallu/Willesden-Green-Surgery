@@ -3,11 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 /** CSS filter effects applied to the image itself. */
-export type ImageEffect =
-  | "none"
-  | "grayscale"
-  | "fade"
-  | "sepia";
+export type ImageEffect = "none" | "grayscale" | "fade" | "sepia";
 
 /** How the image fills its container */
 export type ImageFit = "cover" | "contain" | "fill";
@@ -125,7 +121,7 @@ export function ImageCard({
         style={imageEffectStyles[effect]}
       />
       {caption && (
-        <figcaption className="absolute bottom-0 left-0 right-0 px-4 py-2 bg-background/70 backdrop-blur-sm text-caption font-normal text-muted-foreground">
+        <figcaption className="absolute bottom-0 left-0 right-0 px-2 py-2 bg-background/70 backdrop-blur-sm text-caption font-normal text-muted-foreground">
           {caption}
         </figcaption>
       )}

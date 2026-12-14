@@ -1,6 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import { Check } from "lucide-react";
+import { Check, Dot, MapPin, Minus, Plus, Sparkles } from "lucide-react";
+import { ImageCard } from "@/components/atoms/ImageCard";
 import SvgBlobBg from "@/components/atoms/SvgBlobBg";
 import SvgBlobMask from "@/components/atoms/SvgBlobMask";
 import AppearOnScrollWrapper from "@/components/atoms/AppearOnScrollWrapper";
@@ -14,7 +15,11 @@ const heroBlobPath = `
   Z
 `;
 
-const procedureHighlights: { title: string; description: string }[] = [
+const procedureHighlights: {
+  title: string;
+  description: string;
+  location?: boolean;
+}[] = [
   {
     title: "A minimally invasive approach",
     description: "Precise treatment without a large incision.",
@@ -29,14 +34,37 @@ const procedureHighlights: { title: string; description: string }[] = [
   },
 
   {
+    location: true,
     title: "Two local operating locations",
     description: "Appointments in the Queen’s Park area.",
+  },
+];
+
+const conditionsWeTreat: {
+  title: string;
+  description: string;
+}[] = [
+  {
+    title: "Carpal tunnel syndrome",
+    description:
+      "Pressure on a nerve in the wrist can cause tingling, numbness or pain in the hand and fingers. You may also notice a weaker grip. NHS",
+  },
+  {
+    title: "Trigger finger",
+    description:
+      "Trigger finger can make a finger or thumb catch, click or lock when you move it. It may become stuck in a bent position and feel stiff or painful. NHS",
+  },
+  {
+    title: "De Quervain’s tenosynovitis",
+    description:
+      "This condition affects the tendons on the thumb side of the wrist. It can cause pain and swelling, particularly when moving your thumb, gripping or twisting",
   },
 ];
 ---
 
 <Layout>
   <main class="pb-12">
+    <!-- Hero section -->
     <section
       class="hero-section pt-10 sm:pt-14 md:pt-20"
       aria-labelledby="Ultrasound surgery title"
@@ -76,7 +104,7 @@ const procedureHighlights: { title: string; description: string }[] = [
         </AppearOnScrollWrapper>
       </div>
     </section>
-    <section class="index-section bg-white border-radius rounded-t-md border-solid border-b border-cloud">
+    <section class="hidden md:block index-section bg-white border-radius rounded-t-md border-solid border-b border-cloud">
       <div class="w-full">
         <ul class="flex flex-row flex-wrap justify-between text-md font-medium sm:text-lg small-label">
           <li class="px-8 py-8 text-icon">
@@ -100,19 +128,17 @@ const procedureHighlights: { title: string; description: string }[] = [
         </ul>
       </div>
     </section>
-
-    <section class="bg-white px-8 py-16">
-      <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
+    <!-- About the procedure section -->
+    <section class="mb-8 md:mb-0 rounded-md md:rounded-none bg-white px-8 py-16">
+      <div class="grid gap-10 lg:grid-cols-2 lg:gap-12">
         <div>
           <p class="small-label mb-6 uppercase tracking-[0.16em] text-icon">
-            About the procedure
+            ABOUT THE PROCEDURE
           </p>
-          <h1 class="max-w-xl text-4xl leading-[1.1] tracking-hero sm:text-5xl lg:text-6xl">
+          <h2 class="max-w-xl text-2xl leading-[1.1] tracking-hero sm:text-3xl lg:text-5xl">
             Small incisions <br /> precise treatment.
-          </h1>
-          <p class="mt-6 max-w-xl text-icon text-lg leading-relaxed sm:text-xl">
-            Specialist surgery, closer to home.
-          </p>
+          </h2>
+
           <p class="mt-6 max-w-xl text-md leading-relaxed text-primary/80 sm:text-lg">
             Ultrasound-guided surgery uses real-time imaging to guide surgical
             instruments precisely, without the need for large incisions.
@@ -122,29 +148,195 @@ const procedureHighlights: { title: string; description: string }[] = [
             recovery and a reduced risk of complications compared with
             traditional open surgery.
           </p>
+          <div class="bg-muted p-4 mt-6 rounded-md text-md leading-relaxed text-primary/80 sm:text-lg w-full">
+            <details class="group w-full min-w-0">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:text-xl [&::-webkit-details-marker]:hidden">
+                <p>View incision comparison</p>
+                <Plus
+                  aria-hidden="true"
+                  className="size-5 shrink-0 text-icon group-open:hidden"
+                />
+                <Minus
+                  aria-hidden="true"
+                  className="hidden size-5 shrink-0 text-icon group-open:block"
+                />
+              </summary>
+              <div class="mt-4 flex flex-col md:flex-row gap-4">
+                <div class="min-w-0 flex-1">
+                  <ImageCard
+                    src="/ultrasound-surgery/no-scar.png"
+                    alt="No scar"
+                  />
+                  <p class="text-caption">Ultrasound-guided surgery</p>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <ImageCard src="/ultrasound-surgery/scar.png" alt="Scar" />
+                  <p class="text-caption">Traditional surgery</p>
+                </div>
+              </div>
+            </details>
+          </div>
         </div>
         <AppearOnScrollWrapper className="min-w-0" client:load>
-          {procedureHighlights.map(({ title, description }) => (
+          {procedureHighlights.map(({ title, description, location }) => (
             <>
               <div class="flex flex-row gap-4">
-                <Check
-                  className="size-6 text-icon"
-                  strokeWidth={2.5}
-                  aria-hidden="true"
-                />
-                <div class="flex flex-col gap-2">
-                  <p class="text-md text-bold card-title text-foreground leading-relaxed text-primary/80 sm:text-lg">
+                {location ? (
+                  <MapPin
+                    className="size-6 text-icon"
+                    strokeWidth={2.5}
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <Check
+                    className="size-6 text-icon"
+                    strokeWidth={2.5}
+                    aria-hidden="true"
+                  />
+                )}
+                <div class="flex flex-col pb-4 md:pb-0 gap-2">
+                  <p class="text-md text-body md:text-bold card-title text-foreground leading-relaxed text-primary/80 sm:text-lg">
                     {title}
                   </p>
-                  <p class="text-md leading-relaxed text-primary/80 sm:text-lg">
+                  <p class="hidden md:block text-md leading-relaxed text-primary/80 sm:text-lg">
                     {description}
                   </p>
                 </div>
               </div>
-              <hr class="my-4" />
+              <hr class="hidden md:block my-4" />
             </>
           ))}
         </AppearOnScrollWrapper>
+      </div>
+    </section>
+    <!--conditions we treat -->
+    <section class="rounded-md md:rounded-none bg-accent px-8 py-16">
+      <div class="grid gap-10 lg:grid-cols-2 lg:gap-12">
+        <div>
+          <p class="small-label mb-6 uppercase tracking-[0.16em] text-icon">
+            CONDITIONS WE TREAT
+          </p>
+          <h2 class="max-w-xl text-2xl leading-[1.1] tracking-hero sm:text-3xl lg:text-5xl">
+            Focused care for hand conditions.
+          </h2>
+
+          <p class="mt-6 max-w-xl text-md leading-relaxed text-primary/80 sm:text-lg">
+            Explore the treatments currently available through the service. Your
+            GP can discuss a referral with you.
+          </p>
+        </div>
+        <AppearOnScrollWrapper className="min-w-0" client:load>
+          {conditionsWeTreat.map(({ title, description }) => (
+            <>
+              <div class="p-4 mt-6 rounded-md text-md leading-relaxed text-primary/80 sm:text-lg w-full">
+                <details
+                  name="conditions-we-treat"
+                  class="group w-full min-w-0"
+                >
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:text-xl [&::-webkit-details-marker]:hidden">
+                    <p class="card-title text-body">{title}</p>
+                    <Plus
+                      aria-hidden="true"
+                      className="size-5 shrink-0 text-icon group-open:hidden"
+                    />
+                    <Minus
+                      aria-hidden="true"
+                      className="hidden size-5 shrink-0 text-icon group-open:block"
+                    />
+                  </summary>
+                  <div class="mt-4 flex flex-col md:flex-row gap-4">
+                    <div class="min-w-0 flex-1">
+                      <p class="text-body">{description}</p>
+                    </div>
+                  </div>
+                </details>
+                <hr class="mt-4 border-primary border-t-[0.5px]" />
+              </div>
+            </>
+          ))}
+          <div class="p-4 md:gap-4 flex flex-col md:flex-row md:items-center">
+            <div class="flex flex-row px-4 py-2 gap-2 bg-icon rounded-full max-w-fit shadow-sm">
+              <p class="text-caption text-white">coming soon</p>
+              <Sparkles className="text-white size-4" />
+            </div>
+            <div class="flex flex-row gap-4 md:gap-0 mt-4 md:mt-0 items-center">
+              <p class="text-caption pb-2 md:pb-0 border-primary border-b-[0.5px] md:border-none">
+                Ganglion cysts
+              </p>
+              <Dot className="size-6" />
+              <p class="text-caption pb-2 md:pb-0 border-primary border-b-[0.5px] md:border-none">
+                Morton's neuroma
+              </p>
+              <Dot className="size-6" />
+              <p class="text-caption pb-2 md:pb-0 border-primary border-b-[0.5px] md:border-none">
+                Plantar fasciitis
+              </p>
+            </div>
+          </div>
+        </AppearOnScrollWrapper>
+      </div>
+    </section>
+    <!--Specialists -->
+    <section class="rounded-md md:rounded-none bg-white px-8 py-16">
+      <div class="gap-10 lg:gap-12">
+        <div>
+          <p class="small-label mb-6 uppercase tracking-[0.16em] text-icon">
+            MEET YOUR SPECIALISTS
+          </p>
+          <h2 class="max-w-xl text-2xl leading-[1.1] tracking-hero sm:text-3xl lg:text-5xl">
+            Experienced hands. <br /> Local care.
+          </h2>
+        </div>
+        <div class="flex flex-col md:flex-row md:gap-4 mt-8">
+          <div class="mb-4 md:mb-0 flex flex-col flex-1 items-center gap-2 items-start">
+            <ImageCard
+              aria-label="image of the specialist"
+              src="/ultrasound-surgery/matteo.png"
+              alt="image of the specialist"
+            />
+            <h3>Dr Matteo Bernardotto</h3>
+            <p class="text-body">
+              Consultant in Musculoskeletal, Sports & Exercise Medicine
+            </p>
+            <p class="text-icon text-caption">UCLH</p>
+          </div>
+          <div class="mb-4 md:mb-0 flex flex-col flex-1 items-center gap-2 items-start">
+            <ImageCard
+              aria-label="image of the specialist"
+              src="/ultrasound-surgery/david.png"
+              alt="image of the specialist"
+            />
+            <h3>Dr David Zargaran</h3>
+            <p class="text-body">Consultant in Plastic Hand Surgery</p>
+            <p class="text-icon text-caption">St George's Hospital</p>
+          </div>
+          <div class="mb-4 md:mb-0 flex flex-col flex-1 items-center gap-2 items-start">
+            <ImageCard
+              aria-label="image of the specialist"
+              src="/ultrasound-surgery/muhammad.png"
+              alt="image of the specialist"
+            />
+            <h3>Dr Muhammad Najim</h3>
+            <p class="text-body">GP with special interest in MSK</p>
+            <p class="text-icon text-caption">Willesden Green Surgery</p>
+          </div>
+        </div>
+      </div>
+      <hr class="hidden md:block my-8" />
+      <div class="flex flex-col md:flex-row justify-between">
+        <p class="text-body max-w-[70%]">
+          Brent Beacon PCN brings local GP practices together to deliver
+          joined-up care. Our vision is specialist-quality surgery close to
+          home, reducing the need for hospital attendance and long waiting
+          times.
+        </p>
+        <a
+          href="https://brentbeacon.co.uk/about"
+          target="_blank"
+          class="text-icon text-caption"
+        >
+          About Brent Beacon PCN
+        </a>
       </div>
     </section>
   </main>
