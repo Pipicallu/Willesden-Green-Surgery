@@ -9,7 +9,7 @@ type NavbarProps = {
   pages?: sortedLinksProps[];
 };
 
-const navigationOrder = ["team", "new-patients", "manage-my-care", "patient-corner"];
+const navigationOrder = ["new-patients", "team"];
 
 export default function Navbar({ pages = [] }: NavbarProps) {
   const navigationPages: sortedLinksProps[] = [
@@ -22,11 +22,20 @@ export default function Navbar({ pages = [] }: NavbarProps) {
         };
         return rank(a.slug) - rank(b.slug);
       }),
+
     {
-      id: -1,
+      id: -2,
       uuid: "local-health-centre",
       slug: "health-centre",
       name: "New Health Centre",
+      parent_id: null,
+      childLinks: null,
+    },
+    {
+      id: -1,
+      uuid: "ultrasound-surgery",
+      slug: "ultrasound-surgery",
+      name: "Ultrasound Guided Surgery",
       parent_id: null,
       childLinks: null,
     },
@@ -44,10 +53,13 @@ export default function Navbar({ pages = [] }: NavbarProps) {
 
     syncInformationVisibility();
     desktop.addEventListener("change", syncInformationVisibility);
-    return () => desktop.removeEventListener("change", syncInformationVisibility);
+    return () =>
+      desktop.removeEventListener("change", syncInformationVisibility);
   }, []);
 
-  const activePage = navigationPages.find((page) => page.slug === displayedMenu);
+  const activePage = navigationPages.find(
+    (page) => page.slug === displayedMenu,
+  );
 
   const openMenu = (slug: string) => {
     setDisplayedMenu(slug);
@@ -93,7 +105,8 @@ export default function Navbar({ pages = [] }: NavbarProps) {
                         href="https://www.google.com/maps/dir/?api=1&destination=59+Anson+Road,+London,+England+NW2+3UY"
                       >
                         {" "}
-                        Willesden Green | 59 Anson Road, London, England, NW2 3UY
+                        Willesden Green | 59 Anson Road, London, England, NW2
+                        3UY
                       </a>
                     </div>
 
@@ -117,7 +130,8 @@ export default function Navbar({ pages = [] }: NavbarProps) {
                         href="https://www.google.com/maps/dir/?api=1&destination=59+Anson+Road,+London,+England+NW2+3UY"
                       >
                         {" "}
-                        Willesden Green | 59 Anson Road, London, England, NW2 3UY
+                        Willesden Green | 59 Anson Road, London, England, NW2
+                        3UY
                       </a>
                     </div>
                   </div>

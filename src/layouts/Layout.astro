@@ -7,7 +7,7 @@ import FloatingActionButton from "@/components/organisms/FloatingActionButton";
 import { useStoryblokApi } from "@storyblok/astro";
 import { dynamicNavLinkSorter } from "@/lib/dynamicNavLinks/dynamicNavLinkSorter";
 
-// Fetch patient corner pages for the dropdown
+// Fetch navigation links.
 const storyblokApi = useStoryblokApi();
 const { data } = await storyblokApi.get("cdn/links/");
 const links = data.links;

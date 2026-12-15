@@ -2,6 +2,7 @@
 import Layout from "@/layouts/Layout.astro";
 import {
   Check,
+  CirclePlay,
   Clock4,
   Dot,
   FileText,
@@ -9,6 +10,7 @@ import {
   Minus,
   Plus,
   Sparkles,
+  SquareArrowUpRight,
 } from "lucide-react";
 import { ImageCard } from "@/components/atoms/ImageCard";
 import SvgBlobBg from "@/components/atoms/SvgBlobBg";
@@ -78,7 +80,7 @@ const conditionsWeTreat: {
       class="hero-section pt-10 sm:pt-14 md:pt-20"
       aria-labelledby="Ultrasound surgery title"
     >
-      <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
+      <div class="grid items-center gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-12">
         <div>
           <p class="small-label mb-6 uppercase tracking-[0.16em] text-icon">
             NHS community surgery
@@ -138,7 +140,10 @@ const conditionsWeTreat: {
       </div>
     </section>
     <!-- About the procedure section -->
-    <section class="mb-8 md:mb-0 rounded-md md:rounded-none bg-white px-8 py-16">
+    <section
+      id="about-the-procedure"
+      class="mb-8 md:mb-0 rounded-md md:rounded-none bg-white px-8 py-16"
+    >
       <div class="grid gap-10 lg:grid-cols-2 lg:gap-12">
         <div>
           <p class="small-label mb-6 uppercase tracking-[0.16em] text-icon">
@@ -219,7 +224,10 @@ const conditionsWeTreat: {
       </div>
     </section>
     <!--conditions we treat -->
-    <section class="rounded-md md:rounded-none bg-accent px-8 py-16">
+    <section
+      id="conditions"
+      class="rounded-md md:rounded-none bg-accent px-8 py-16"
+    >
       <div class="grid gap-10 lg:grid-cols-2 lg:gap-12">
         <div>
           <p class="small-label mb-6 uppercase tracking-[0.16em] text-icon">
@@ -286,7 +294,10 @@ const conditionsWeTreat: {
       </div>
     </section>
     <!--Specialists -->
-    <section class="rounded-md md:rounded-none bg-white px-8 py-16">
+    <section
+      id="our-team"
+      class="rounded-md md:rounded-none bg-white px-8 py-16"
+    >
       <div class="gap-10 lg:gap-12">
         <div>
           <p class="small-label mb-6 uppercase tracking-[0.16em] text-icon">
@@ -349,7 +360,10 @@ const conditionsWeTreat: {
       </div>
     </section>
     <!--NHS Referrals -->
-    <section class="bg-primary text-white mb-8 md:mb-0 rounded-md md:rounded-none px-8 py-16">
+    <section
+      id="referrals"
+      class="bg-primary text-white mb-8 md:mb-0 rounded-md md:rounded-none px-8 py-16"
+    >
       <div class="grid gap-10 lg:grid-cols-2 lg:gap-12">
         <div>
           <p class="small-label text-accent mb-6 uppercase tracking-[0.16em]">
@@ -487,6 +501,195 @@ const conditionsWeTreat: {
             </a>
           </div>
         </AppearOnScrollWrapper>
+      </div>
+    </section>
+    <!-- Patient Resources -->
+    <section
+      id="patient-resources"
+      class="bg-white text-primary mb-8 md:mb-0 rounded-md md:rounded-none px-8 py-16"
+    >
+      <div class="grid gap-10 lg:grid-cols-2 lg:gap-12">
+        <div>
+          <p class="small-label text-icon mb-6 uppercase tracking-[0.16em]">
+            PATIENT RESOURCES
+          </p>
+          <h2 class="text-2xl leading-[1.1] tracking-hero sm:text-3xl lg:text-5xl lg:text-nowrap">
+            A little more information.
+          </h2>
+          <h4 class="my-8 text-primary text-body text-lg leading-[1.1] tracking-hero sm:text-xl lg:text-2xl">
+            Patient information sheets
+          </h4>
+          <div class="mt-16 flex flex-row gap-6 items-center">
+            <FileText
+              className="size-6 text-icon"
+              strokeWidth={2.5}
+              aria-hidden="true"
+            />
+            <div class="flex flex-col gap-2">
+              <p class="text-md text-body md:text-bold card-title text-foreground leading-relaxed text-primary/80 sm:text-lg">
+                Carpal tunnel syndrome
+              </p>
+              <p class="hidden md:block text-caption leading-relaxed">
+                Open patient information sheet
+              </p>
+            </div>
+            <a
+              href="https://drive.google.com/file/d/1JdbAlxbcyicQ8fmlAHQlaUjbOoEcB6tG/preview"
+              class="ml-auto shrink-0 text-icon hover:text-icon/80"
+            >
+              <SquareArrowUpRight className="size-6" />
+            </a>
+          </div>
+          <hr class="my-4" />
+          <div class="mt-8 flex flex-row gap-6 items-center">
+            <FileText
+              className="size-6 text-icon"
+              strokeWidth={2.5}
+              aria-hidden="true"
+            />
+            <div class="flex flex-col gap-2">
+              <p class="text-md text-body md:text-bold card-title text-foreground leading-relaxed text-primary/80 sm:text-lg">
+                Trigger finger
+              </p>
+              <p class="hidden md:block text-caption leading-relaxed">
+                Open patient information sheet
+              </p>
+            </div>
+            <a
+              href="https://drive.google.com/file/d/1LFcmSJYwh6EdMQ1QEfgHV88N0JErNduw/preview"
+              class="ml-auto shrink-0 text-icon hover:text-icon/80"
+            >
+              <SquareArrowUpRight className="size-6" />
+            </a>
+          </div>
+          <hr class="my-4" />
+          <div class="mt-8 flex flex-row gap-6 items-center">
+            <FileText
+              className="size-6 text-icon"
+              strokeWidth={2.5}
+              aria-hidden="true"
+            />
+            <div class="flex flex-col gap-2">
+              <p class="text-md text-body md:text-bold card-title text-foreground leading-relaxed text-primary/80 sm:text-lg">
+                De Quervain's tenosynovitis
+              </p>
+              <p class="hidden md:block text-caption leading-relaxed">
+                Open patient information sheet
+              </p>
+            </div>
+            <a
+              href="https://drive.google.com/file/d/1851Eg89BR71N_w6yFzbdwvUhQrtyxAaL/preview"
+              class="ml-auto shrink-0 text-icon hover:text-icon/80"
+            >
+              <SquareArrowUpRight className="size-6" />
+            </a>
+          </div>
+          <hr class="my-4" />
+        </div>
+        <div>
+          <p
+            class="hidden md:block justify-self-end
+ text-caption mb-20 align-self-end"
+          >
+            Read about your procedure or watch the team <br /> demonstrate
+            ultrasound-guided treatment.
+          </p>
+          <h4 class="mb-8 text-primary text-body text-lg leading-[1.1] tracking-hero sm:text-xl lg:text-2xl">
+            Watch the procedures
+          </h4>
+          <div class="mt-8 flex flex-row gap-6 items-center bg-accent p-4 rounded-md">
+            <a
+              href="https://www.youtube.com/shorts/NZvpSKx7IOc"
+              class="flex items-center gap-6 rounded-md bg-accent hover:bg-accent/80 focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              <CirclePlay
+                className="size-10 text-icon"
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
+              <div class="flex flex-col gap-2">
+                <p class="text-md text-body md:text-bold card-title text-foreground leading-relaxed text-primary/80 sm:text-lg">
+                  Trigger finger before treatment
+                </p>
+                <p class="hidden md:block text-caption leading-relaxed">
+                  Watch on YouTube
+                </p>
+              </div>
+            </a>
+          </div>
+          <div class="mt-8 p-4 flex flex-row gap-6 items-center bg-accent rounded-md">
+            <a
+              href="https://www.youtube.com/shorts/0pgkDAxf2mo"
+              class="flex items-center gap-6 rounded-md bg-accent hover:bg-accent/80 focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              <CirclePlay
+                className="size-10 text-icon"
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
+              <div class="flex flex-col gap-2">
+                <p class="text-md text-body md:text-bold card-title text-foreground leading-relaxed text-primary/80 sm:text-lg">
+                  Ultrasound-guided trigger finger release
+                </p>
+                <p class="hidden md:block text-caption leading-relaxed">
+                  On the day of the procedure · Watch on YouTube
+                </p>
+              </div>
+            </a>
+          </div>
+          <p class="text-caption mt-4">
+            Videos include clinical procedures. Choose a video to watch.
+          </p>
+        </div>
+      </div>
+    </section>
+    <!--Where to find us -->
+    <section
+      id="locations"
+      class="bg-accent text-primary mb-8 md:mb-0 rounded-md md:rounded-none px-8 py-16"
+    >
+      <div class="grid gap-10 lg:grid-cols-3 divide-x-4 lg:gap-12">
+        <div class="md:border-primary border-r-[0.5px]">
+          <p class="small-label text-icon mb-6 uppercase tracking-[0.16em]">
+            WHERE TO FIND US
+          </p>
+          <h3 class="text-2xl leading-[1.1] tracking-hero sm:text-3xl">
+            Two local <br /> operating locations.
+          </h3>
+        </div>
+        <div class="md:border-primary border-r-[0.5px] flex flex-col gap-4">
+          <h4 class="text-2xl leading-[1.1] tracking-hero">
+            Lonsdale Medical Centre
+          </h4>
+          <p class="text-caption leading-relaxed">
+            24 Lonsdale Road London, <br /> NW6 6RR
+          </p>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Lonsdale+Medical+Centre+24+Lonsdale+Road+NW6+6RR"
+            target="_blank"
+            class="underline text-icon text-caption"
+            arial-label="link to google maps - Lonsdale Medical Centre"
+          >
+            View location{" "}
+          </a>
+        </div>
+        <div>
+          <h4 class="text-2xl leading-[1.1] tracking-hero">
+            Willesden Green Surgery <br />
+            Queen's Park branch
+          </h4>
+          <p class="text-caption leading-relaxed">
+            Albert Road <br /> London, NW6 5DE
+          </p>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Queens+Park+Surgery+Albert+Road+NW6+5DE"
+            target="_blank"
+            class="underline text-icon text-caption"
+            arial-label="link to google maps - Willesden Green Surgery"
+          >
+            View location{" "}
+          </a>
+        </div>
       </div>
     </section>
   </main>
