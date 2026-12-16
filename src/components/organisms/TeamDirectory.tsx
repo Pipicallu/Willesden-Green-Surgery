@@ -7,8 +7,16 @@ interface Category {
   members: (Member & { id: string })[];
 }
 
-export default function TeamDirectory({ categories }: { categories: Category[] }) {
-  const [expandedMemberId, setExpandedMemberId] = useState<string | null>(null);
+export default function TeamDirectory({
+  categories,
+}: {
+  categories: Category[];
+}) {
+  const [expandedMemberId, setExpandedMemberId] = useState<string | null>(
+    () =>
+      categories.find((category) => category.members.length > 0)?.members[0]
+        ?.id ?? null,
+  );
 
   const toggleMember = useCallback((memberId: string) => {
     setExpandedMemberId((currentId) =>
@@ -33,20 +41,24 @@ export default function TeamDirectory({ categories }: { categories: Category[] }
             <div className="h-px flex-1 bg-border" aria-hidden="true" />
           </div>
           <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {category.members.map((member) => (
-              <MemberCard
-                key={member.id}
-                member={member}
-                memberId={member.id}
-                isExpanded={expandedMemberId === member.id}
-                onToggle={toggleMember}
-                variant={
-                  ["admin", "back of house"].includes(category.label.trim().toLowerCase())
-                    ? "support"
-                    : "clinical"
-                }
-              />
-            ))}
+            {category.members.map((member) => {
+              return (
+                <MemberCard
+                  key={member.id}
+                  member={member}
+                  memberId={member.id}
+                  isExpanded={expandedMemberId === member.id}
+                  onToggle={toggleMember}
+                  variant={
+                    ["admin", "back of house"].includes(
+                      category.label.trim().toLowerCase(),
+                    )
+                      ? "support"
+                      : "clinical"
+                  }
+                />
+              );
+            })}
           </div>
         </section>
       ))}
