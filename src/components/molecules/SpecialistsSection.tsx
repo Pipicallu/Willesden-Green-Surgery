@@ -134,23 +134,23 @@ export default function SpecialistsSection() {
   return (
     <section
       id="services"
-      className="mx-auto w-full max-w-6xl rounded-2xl bg-muted px-4 py-3 text-left sm:py-6 md:p-6 lg:p-8"
+      className="mx-auto w-full max-w-6xl rounded-2xl bg-muted px-4 py-6 text-left sm:py-6 md:p-6 lg:p-8"
       aria-labelledby="services-title"
       style={
         { "--service-cycle-duration": serviceCycleDuration } as CSSProperties
       }
     >
       <div className="font-serif text-2xl font-normal tracking-section leading-[1.1] md:text-section">
-        <div className="min-w-0">
+        <div className="min-w-0 text-center sm:text-left">
           <h2
             id="services-title"
-            className="text-2xl leading-[1.1] md:text-section lg:mb-4"
+            className="text-2xl leading-[1.1] text-section md:text-5xl lg:mb-4"
           >
             Do you need
           </h2>
-          <div className="text-[var(--deep-teal)] [--service-row-height:2.6em] sm:[--service-row-height:1.5em]">
+          <div className="text-section leading-[1.2] text-[var(--deep-teal)] [--service-row-height:2.8em] sm:[--service-row-height:1.6em] md:text-5xl md:leading-[1.2] items-center md:items-start">
             <div className="relative overflow-hidden sm:h-[var(--service-row-height)]">
-              {/* Fit the mobile viewport to the title while keeping animation rows equal. */}
+              {/* Inherit the title's typography so the mobile viewport fits its text. */}
               <div
                 aria-hidden="true"
                 className="invisible py-[0.2em] [overflow-wrap:anywhere] sm:hidden"
@@ -171,7 +171,7 @@ export default function SpecialistsSection() {
                 {slides.map((service, index) => (
                   <div
                     key={`${service.id}-${index}`}
-                    className="flex h-[var(--service-row-height)] items-start py-[0.2em]"
+                    className="flex h-[var(--service-row-height)] py-[0.2em] justify-center md:justify-start"
                   >
                     <a
                       href={service.href}
@@ -191,15 +191,14 @@ export default function SpecialistsSection() {
           </div>
         </div>
       </div>
-      <div className="mt-2 flex flex-col items-start justify-between gap-4 sm:mt-6 sm:flex-row sm:items-center">
-        <p className="max-w-xl text-base leading-relaxed text-muted-foreground">
+      <div className="mt-2 flex flex-col items-center sm:items-start justify-between gap-4 sm:mt-6 sm:flex-row sm:items-center">
+        <p className="max-w-xl self-center text-center text-base leading-relaxed text-muted-foreground sm:self-auto sm:text-left">
           Select from our specialist NHS In-House Services below to view more
           information about each service.
         </p>
-        <Button
+        <button
           type="button"
-          size="lg"
-          className="h-12 gap-3 px-6"
+          className="flex flex-row bg-primary items-center rounded-full text-white text-caption px-3 py-2 gap-3 "
           aria-expanded={detailsOpen}
           aria-controls={detailsContainerId}
           onClick={() => setDetailsOpen((open) => !open)}
@@ -210,35 +209,33 @@ export default function SpecialistsSection() {
           ) : (
             <ChevronDown className="size-4" aria-hidden="true" />
           )}
-        </Button>
+        </button>
       </div>
       <nav
         aria-label="Our in-house services"
         className="mt-6 border-t border-primary/10 pt-4"
       >
-        <ul className="flex flex-wrap gap-2">
+        <ul className="grid grid-cols-3 gap-2 md:flex md:flex-wrap justify-center md:justify-start">
           {services.map((service) => {
             const isSelected = selectedService.id === service.id;
 
             return (
               <li key={service.id}>
-                <Button
+                <button
                   id={`services-${service.id}`}
                   type="button"
-                  variant={isSelected ? "default" : "ghost"}
-                  size="sm"
                   aria-pressed={isSelected}
                   aria-expanded={detailsOpen && isSelected}
                   aria-controls={detailsContainerId}
                   onClick={() => selectService(service.id)}
-                  className={`h-auto max-w-full scroll-mt-40 whitespace-normal rounded-full px-3 py-2 text-left text-sm ${
+                  className={`h-auto w-full h-full max-w-full text-center md:text-left scroll-mt-40 whitespace-normal  leading-[1.1] rounded-full px-3 py-2 text-sm ${
                     isSelected
-                      ? ""
+                      ? "bg-primary text-white"
                       : "bg-card text-[var(--deep-teal)] hover:bg-accent"
                   }`}
                 >
                   {service.label}
-                </Button>
+                </button>
               </li>
             );
           })}

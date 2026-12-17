@@ -20,6 +20,7 @@
   --tracking-button: 0.01em;
   --text-label: 0.8125rem;
   --text-label--line-height: 1.4;
+  --text-subtle: 0.875rem;
   --text-caption: 0.875rem;
   --text-caption--line-height: 1.5;
   --radius-sm: calc(var(--radius) - 4px);
