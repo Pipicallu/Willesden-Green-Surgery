@@ -1,6 +1,5 @@
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
-import { Button } from "@/components/atoms/button";
 import ServiceDetails from "@/components/molecules/ServiceDetails";
 import { DEFAULT_SERVICE_ID, services } from "@/data/services";
 

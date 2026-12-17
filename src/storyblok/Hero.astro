@@ -43,7 +43,7 @@ type Card = {
   <div class="mx-auto max-w-6xl space-y-6">
     <div class="grid grid-cols-1 items-center gap-8 md:min-h-[520px] md:grid-cols-2 md:gap-12">
       <div class="relative z-10 min-w-0 space-y-6 text-left">
-        <h1 class="text-4xl leading-[1.1] md:text-7xl">
+        <h1 class="text-center text-5xl leading-[1.1] sm:text-left md:text-7xl">
           {titleParts.map((part) =>
             part.toLowerCase() === "green" ? (
               <span class="hero-title-accent">{part}</span>
@@ -52,14 +52,16 @@ type Card = {
             ),
           )}
         </h1>
-        <p class="text-xl text-muted-foreground md:text-2xl">{blok.subtitle}</p>
+        <p class="text-center text-xl text-muted-foreground sm:text-left md:text-2xl">
+          {blok.subtitle}
+        </p>
         {blok.show_button && (
           <Button
             href="https://www.nhs.uk/nhs-app/"
             target="_blank"
             rel="noopener noreferrer"
             size="lg"
-            className="h-auto min-h-12 w-full max-w-[320px] justify-between gap-4 px-6 py-3 shadow-lg"
+            className="mx-auto flex h-auto min-h-12 w-full max-w-[320px] justify-around gap-2 md:gap4 px-6 py-3 shadow-lg sm:mx-0"
           >
             <span>Download the NHS App</span>
             <img
@@ -130,13 +132,18 @@ type Card = {
           <a
             href={card.link || "#"}
             data-slot="link"
-            class="group flex flex-col items-start gap-3 rounded-2xl border bg-card p-6 text-left shadow-lg transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            class="group flex flex-col items-start gap-3 rounded-2xl border bg-card p-4 md:p-6 text-left shadow-lg transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
           >
-            <Icon className="size-8 shrink-0 text-icon" aria-hidden="true" />
-            <h2 class="card-title">{card.heading}</h2>
+            <div class="flex flex-row gap-3 md:flex-col">
+              <Icon
+                className="size-6 md:size-8 shrink-0 text-icon"
+                aria-hidden="true"
+              />
+              <h2 class="card-title">{card.heading}</h2>
+            </div>
             <div class="flex w-full items-end gap-4">
               {description && (
-                <p class="min-w-0 flex-1 text-muted-foreground">
+                <p class="min-w-0 flex-1 leading-[1.5] md:leading-[2] text-muted-foreground">
                   {description}
                 </p>
               )}
