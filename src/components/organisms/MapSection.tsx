@@ -53,7 +53,7 @@ function MapSection() {
   const activeLocation = selectedLocation ?? hoveredLocation;
 
   return (
-    <section id="mapSection" className="scroll-mt-16 py-10 lg:py-20 px-4">
+    <section id="mapSection" className="scroll-mt-16 py-10 lg:py-20 ">
       <div className="max-w-6xl mx-auto">
         <div className="text-center sm:text-left md:text-center space-y-4 mb-12">
           <h2 className="text-section">Find Us</h2>
@@ -64,7 +64,7 @@ function MapSection() {
             {locations.map((location) => (
               <button
                 type="button"
-                className={`group inline-flex items-center gap-3  text-icon text-base relative z-10 px-3 py-2 md:px-6  rounded-full font-semibold leading-[1.2] tracking-button transition-all duration-300 font-sans text-center transition-transform duration-200 ${activeLocation === location ? "-translate-y-1" : "translate-y-none"}`}
+                className={`group inline-flex items-center gap-1 text-icon text-base relative z-10 px-2 py-2 md:px-6  rounded-full font-semibold leading-[1.2] tracking-button transition-all duration-300 font-sans text-center transition-transform duration-200 ${activeLocation === location ? "-translate-y-1" : "translate-y-none"}`}
                 onMouseEnter={() => {
                   if (window.matchMedia("(hover: hover)").matches) {
                     setSelectedLocation(null);
@@ -105,76 +105,82 @@ function MapSection() {
           </div>
           <APIProvider apiKey={GOOGLE_MAPS_API_KEY}>
             <div
-              className="relative rounded-lg border overflow-hidden h-96 w-full"
+              className="relative"
               onMouseLeave={() => setHoveredLocation(null)}
             >
-              <Map
-                mapId={GOOGLE_MAPS_MAP_ID}
-                defaultBounds={locationBounds}
-                gestureHandling="cooperative"
-                disableDefaultUI={false}
-                onClick={() => {
-                  setSelectedLocation(null);
-                  setHoveredLocation(null);
-                }}
-              >
-                {locations.map((location) => (
-                  <AdvancedMarker
-                    key={location.id}
-                    position={{ lat: location.lat, lng: location.lng }}
-                    title={location.name}
-                    className={`origin-bottom cursor-pointer transition-transform duration-200 hover:scale-[1.3] motion-reduce:transition-none ${activeLocation === location ? "scale-[1.3]" : "scale-none"}`}
-                    onMouseEnter={() => {
-                      if (window.matchMedia("(hover: hover)").matches) {
-                        setSelectedLocation(null);
-                        setHoveredLocation(location);
-                      }
-                    }}
-                    onMouseLeave={() => {
-                      setHoveredLocation(null);
-                    }}
-                    onClick={() => {
-                      if (
-                        window.matchMedia("(hover: none), (pointer: coarse)")
-                          .matches
-                      ) {
-                        setSelectedLocation(location);
+              <div className="relative rounded-lg border overflow-hidden h-96 w-full">
+                <Map
+                  mapId={GOOGLE_MAPS_MAP_ID}
+                  defaultBounds={locationBounds}
+                  gestureHandling="cooperative"
+                  disableDefaultUI={false}
+                  onClick={() => {
+                    setSelectedLocation(null);
+                    setHoveredLocation(null);
+                  }}
+                >
+                  {locations.map((location) => (
+                    <AdvancedMarker
+                      key={location.id}
+                      position={{ lat: location.lat, lng: location.lng }}
+                      title={location.name}
+                      className={`origin-bottom cursor-pointer transition-transform duration-200 hover:scale-[1.3] motion-reduce:transition-none ${activeLocation === location ? "scale-[1.3]" : "scale-none"}`}
+                      onMouseEnter={() => {
+                        if (window.matchMedia("(hover: hover)").matches) {
+                          setSelectedLocation(null);
+                          setHoveredLocation(location);
+                        }
+                      }}
+                      onMouseLeave={() => {
                         setHoveredLocation(null);
-                        return;
-                      }
-                      setSelectedLocation(null);
-                      setHoveredLocation(null);
-                      window.open(
-                        location.mapsUrl,
-                        "_blank",
-                        "noopener,noreferrer",
-                      );
-                    }}
-                  >
-                    <svg
-                      width="30"
-                      height="38"
-                      viewBox="-12 -30 24 30"
-                      className="block overflow-visible"
-                      aria-hidden="true"
-                      focusable="false"
+                      }}
+                      onClick={() => {
+                        if (
+                          window.matchMedia("(hover: none), (pointer: coarse)")
+                            .matches
+                        ) {
+                          setSelectedLocation(location);
+                          setHoveredLocation(null);
+                          return;
+                        }
+                        setSelectedLocation(null);
+                        setHoveredLocation(null);
+                        window.open(
+                          location.mapsUrl,
+                          "_blank",
+                          "noopener,noreferrer",
+                        );
+                      }}
                     >
-                      <path
-                        d="M0 0C-2-3-10-12-10-18a10 10 0 0 1 20 0C10-12 2-3 0 0Z"
-                        fill="var(--deep-teal)"
-                        stroke="var(--pale-teal)"
-                        strokeWidth="2"
-                      />
-                    </svg>
-                  </AdvancedMarker>
-                ))}
-              </Map>
+                      <svg
+                        width="30"
+                        height="38"
+                        viewBox="-12 -30 24 30"
+                        className={`block overflow-visible transition-transform duration-200  ${
+                          activeLocation?.id === location.id
+                            ? "text-icon"
+                            : "text-icon/90"
+                        }`}
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path
+                          d="M0 0C-2-3-10-12-10-18a10 10 0 0 1 20 0C10-12 2-3 0 0Z"
+                          fill="currentColor"
+                          stroke="var(--pale-teal)"
+                          strokeWidth="2"
+                        />
+                      </svg>
+                    </AdvancedMarker>
+                  ))}
+                </Map>
+              </div>
               {activeLocation && (
                 <div
                   role="region"
                   aria-label="Location details"
                   aria-live="polite"
-                  className="pointer-events-none absolute bottom-10 left-4 right-4 z-10 flex items-start gap-3 rounded-xl border border-border bg-card/95 p-4 text-foreground shadow-lg backdrop-blur-sm sm:right-auto sm:max-w-xs"
+                  className="mt-4 flex items-start gap-3 rounded-xl border border-border bg-card/95 p-4 text-foreground shadow-lg backdrop-blur-sm md:pointer-events-none md:absolute md:bottom-10 md:left-4 md:right-auto md:z-10 md:mt-0 md:max-w-xs"
                 >
                   <img
                     src={activeLocation.photo}
