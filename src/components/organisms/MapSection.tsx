@@ -10,7 +10,8 @@ const locations = [
     photo: "/branches/willesden-green.jpg",
     openingHours: "Mon-Fri 8am-6:30pm | Sat 10am-1pm",
     address: "59 Anson Road, London, England, NW2 3UY",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Willesden+Green+Surgery+59+Anson+Road+London+NW2+3UY",
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Willesden+Green+Surgery+59+Anson+Road+London+NW2+3UY",
     lat: 51.55381618972602,
     lng: -0.2168939614034659,
   },
@@ -21,7 +22,8 @@ const locations = [
     photo: "/branches/queens-park.png",
     openingHours: "Mon-Fri 9am-5pm | Sat Closed",
     address: "Albert Road, London, England, NW6 5DE",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Willesden+Green+Surgery+Queen%27s+Park+Branch+Site+Albert+Road+London+NW6+5DE",
+    mapsUrl:
+      "https://www.google.com/maps/place/Willesden+Green+Surgery+-+Queen's+Park+Branch+Site/@51.5332722,-0.2030736,17z/data=!4m6!3m5!1s0x48761195a2c6313b:0xe927adfdfaa89964!8m2!3d51.5332722!4d-0.2030736!16s%2Fg%2F11ys9pyxfh",
     lat: 51.534111758179867,
     lng: -0.2013367875283005,
   },
@@ -38,7 +40,7 @@ const locationBounds = {
 const GOOGLE_MAPS_API_KEY = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || "";
 // Inline map styling is replaced by the cloud style attached to this Map ID.
 // The previous palette is saved in src/data/googleMapsStyle.json.
-const GOOGLE_MAPS_MAP_ID = import.meta.env.PUBLIC_GOOGLE_MAPS_MAP_ID;
+const GOOGLE_MAPS_MAP_ID = import.meta.env.PUBLIC_GOOGLE_MAPS_MAP_ID || "";
 
 function MapSection() {
   const [hoveredLocation, setHoveredLocation] = useState<
