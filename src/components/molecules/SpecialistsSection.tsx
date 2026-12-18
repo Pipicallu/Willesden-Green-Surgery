@@ -29,7 +29,7 @@ const detailsContainerId = "service-details-container";
 export default function SpecialistsSection() {
   const [selectedServiceId, setSelectedServiceId] =
     useState(DEFAULT_SERVICE_ID);
-  const [detailsOpen, setDetailsOpen] = useState(true);
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const [isRotating, setIsRotating] = useState(true);
   const titleTrackRef = useRef<HTMLDivElement>(null);
   const rotationEnabledRef = useRef(true);
