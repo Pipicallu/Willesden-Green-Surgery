@@ -17,28 +17,7 @@ export type Service = {
   clinicians: ServiceClinician[];
 };
 
-export const DEFAULT_SERVICE_ID = "joint-injections";
-
 const serviceDefinitions: Omit<Service, "href">[] = [
-  {
-    id: "dermatology",
-    label: "Dermatology",
-    name: "Dermatology and dermatoscopy",
-    title: "dermatology advice?",
-    description:
-      "Meet the doctor providing dermatology and dermatoscopy consultations at the practice.",
-    sourceUrl: "https://www.willesdengreensurgery.nhs.uk/dermatology",
-    clinicians: [
-      {
-        name: "Dr Rana Najim",
-        role: "GP with a special interest in dermatology",
-        bio: "Dr Rana Najim sees patients with skin and hair concerns at Willesden Green Surgery. Her dermatology experience includes work at Central Middlesex Hospital, and she uses dermatoscopy to support the assessment of skin conditions.",
-        photo:
-          "https://static.wixstatic.com/media/a03920_cbd3ef8b02a844369f787503ff0ba73e~mv2_d_3024_4032_s_4_2.jpg",
-        sourceUrl: "https://www.willesdengreensurgery.nhs.uk/dermatology",
-      },
-    ],
-  },
   {
     id: "joint-injections",
     label: "Joint injections",
@@ -55,6 +34,25 @@ const serviceDefinitions: Omit<Service, "href">[] = [
         photo:
           "https://static.wixstatic.com/media/a03920_6019355aca794a29a0b7d748e66f2d24~mv2.png",
         sourceUrl: "https://www.willesdengreensurgery.nhs.uk/usg-injections",
+      },
+    ],
+  },
+  {
+    id: "dermatology",
+    label: "Dermatology",
+    name: "Dermatology and dermatoscopy",
+    title: "dermatology advice?",
+    description:
+      "Meet the doctor providing dermatology and dermatoscopy consultations at the practice.",
+    sourceUrl: "https://www.willesdengreensurgery.nhs.uk/dermatology",
+    clinicians: [
+      {
+        name: "Dr Rana Najim",
+        role: "GP with a special interest in dermatology",
+        bio: "Dr Rana Najim sees patients with skin and hair concerns at Willesden Green Surgery. Her dermatology experience includes work at Central Middlesex Hospital, and she uses dermatoscopy to support the assessment of skin conditions.",
+        photo:
+          "https://static.wixstatic.com/media/a03920_cbd3ef8b02a844369f787503ff0ba73e~mv2_d_3024_4032_s_4_2.jpg",
+        sourceUrl: "https://www.willesdengreensurgery.nhs.uk/dermatology",
       },
     ],
   },

@@ -1,50 +1,32 @@
-import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
+import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/all";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import ServiceDetails from "@/components/molecules/ServiceDetails";
-import { DEFAULT_SERVICE_ID, services } from "@/data/services";
+import { services } from "@/data/services";
 
-const SERVICE_INTERVAL_MS = 3000;
-const firstServiceIndex = Math.max(
-  0,
-  services.findIndex((service) => service.id === DEFAULT_SERVICE_ID),
-);
-const rotatingServices = [
-  ...services.slice(firstServiceIndex),
-  ...services.slice(0, firstServiceIndex),
-];
-const slides = [...rotatingServices, rotatingServices[0]];
-const serviceCycleDuration = `${rotatingServices.length * SERVICE_INTERVAL_MS}ms`;
-// Each service holds for 2.625s, then shifts to the next row over 0.375s.
-const serviceKeyframes = [
-  ...rotatingServices.map((_, index) => {
-    const start = (index / rotatingServices.length) * 100;
-    const hold = ((index + 0.875) / rotatingServices.length) * 100;
-    const position = (-index / slides.length) * 100;
-    return `${start}%, ${hold}% { transform: translateY(${position}%); }`;
-  }),
-  `100% { transform: translateY(${(-rotatingServices.length / slides.length) * 100}%); }`,
-].join("\n");
+gsap.registerPlugin(useGSAP);
+gsap.registerPlugin(ScrollTrigger);
+
+const SERVICE_INTERVAL_SECONDS = 3;
+const SLIDE_DURATION_SECONDS = 0.375;
+const slides = [...services, services[0]];
 const detailsContainerId = "service-details-container";
 
 export default function SpecialistsSection() {
-  const [selectedServiceId, setSelectedServiceId] =
-    useState(DEFAULT_SERVICE_ID);
+  const [selectedServiceId, setSelectedServiceId] = useState(services[0].id);
   const [detailsOpen, setDetailsOpen] = useState(true);
   const [isRotating, setIsRotating] = useState(true);
   const titleTrackRef = useRef<HTMLDivElement>(null);
-  const rotationEnabledRef = useRef(true);
   const selectedService =
     services.find((service) => service.id === selectedServiceId) ?? services[0];
   const selectedTriggerId = `services-${selectedService.id}`;
-  const selectedIndex = rotatingServices.findIndex(
+  const selectedIndex = services.findIndex(
     (service) => service.id === selectedService.id,
   );
-  const rotationStyle: CSSProperties = {
-    transform: `translateY(${(-(isRotating ? 0 : selectedIndex) / slides.length) * 100}%)`,
-  };
 
   function stopRotation(id: string) {
-    rotationEnabledRef.current = false;
     setIsRotating(false);
     setSelectedServiceId(id);
   }
@@ -63,61 +45,72 @@ export default function SpecialistsSection() {
     return () => window.removeEventListener("hashchange", selectFromHash);
   }, []);
 
-  useEffect(() => {
-    const track = titleTrackRef.current;
-    if (!track || !isRotating) return;
+  useGSAP(
+    () => {
+      const titleViewport = titleTrackRef.current?.parentElement;
+      if (!isRotating || !titleViewport) return;
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let frameId = 0;
+      const media = gsap.matchMedia();
+      media.add(
+        {
+          motion: "(prefers-reduced-motion: no-preference)",
+          reducedMotion: "(prefers-reduced-motion: reduce)",
+        },
+        ({ conditions }) => {
+          setSelectedServiceId(services[0].id);
+          gsap.set(titleTrackRef.current, { y: 0, yPercent: 0 });
+          if (conditions?.reducedMotion) return;
 
-    const followRotation = () => {
-      window.cancelAnimationFrame(frameId);
-      if (!rotationEnabledRef.current) return;
+          const timeline = gsap.timeline({
+            repeat: -1,
+            paused: true,
+            scrollTrigger: {
+              trigger: titleViewport,
+              start: "top bottom",
+              end: "bottom top",
+              toggleActions: "play pause resume pause",
+            },
+          });
+          services.forEach((_, index) => {
+            timeline.to(titleTrackRef.current, {
+              yPercent: (-(index + 1) / slides.length) * 100,
+              delay: SERVICE_INTERVAL_SECONDS - SLIDE_DURATION_SECONDS,
+              duration: SLIDE_DURATION_SECONDS,
+              ease: "power1.inOut",
+              onComplete: () =>
+                setSelectedServiceId(
+                  services[(index + 1) % services.length].id,
+                ),
+            });
+          });
+          timeline.set(titleTrackRef.current, { yPercent: 0 });
 
-      if (reducedMotion.matches) {
-        setSelectedServiceId(rotatingServices[0].id);
-        return;
+          const observer = new ResizeObserver(() => {
+            const trigger = timeline.scrollTrigger;
+            trigger?.refresh();
+            timeline.paused(!trigger?.isActive);
+          });
+          observer.observe(titleViewport);
+          return () => observer.disconnect();
+        },
+      );
+
+      return () => media.revert();
+    },
+    { dependencies: [isRotating], revertOnUpdate: true },
+  );
+
+  useGSAP(
+    () => {
+      if (!isRotating) {
+        gsap.set(titleTrackRef.current, {
+          y: 0,
+          yPercent: (-selectedIndex / slides.length) * 100,
+        });
       }
-
-      const animation = track
-        .getAnimations()
-        .find(
-          (animation) =>
-            animation instanceof CSSAnimation &&
-            animation.animationName === "slideServices",
-        );
-      if (!animation) return;
-
-      let previousIndex = -1;
-
-      const updateActiveService = () => {
-        if (!rotationEnabledRef.current) return;
-        const currentTime = animation.currentTime;
-
-        if (typeof currentTime === "number") {
-          const elapsed = Math.max(0, currentTime);
-          const index =
-            Math.floor(elapsed / SERVICE_INTERVAL_MS) % rotatingServices.length;
-
-          if (index !== previousIndex) {
-            previousIndex = index;
-            setSelectedServiceId(rotatingServices[index].id);
-          }
-        }
-
-        frameId = window.requestAnimationFrame(updateActiveService);
-      };
-
-      frameId = window.requestAnimationFrame(updateActiveService);
-    };
-
-    followRotation();
-    reducedMotion.addEventListener("change", followRotation);
-    return () => {
-      window.cancelAnimationFrame(frameId);
-      reducedMotion.removeEventListener("change", followRotation);
-    };
-  }, [isRotating]);
+    },
+    { dependencies: [isRotating, selectedIndex], revertOnUpdate: true },
+  );
 
   function selectService(id: string) {
     stopRotation(id);
@@ -135,9 +128,6 @@ export default function SpecialistsSection() {
       id="services"
       className="mx-auto w-full max-w-6xl rounded-2xl bg-muted px-4 py-6 text-left sm:py-6 md:p-6 lg:p-8"
       aria-labelledby="services-title"
-      style={
-        { "--service-cycle-duration": serviceCycleDuration } as CSSProperties
-      }
     >
       <div className="font-serif text-2xl font-normal tracking-section leading-[1.1] md:text-section">
         <div className="min-w-0 text-center sm:text-left">
@@ -160,12 +150,7 @@ export default function SpecialistsSection() {
                 ref={titleTrackRef}
                 aria-hidden="true"
                 data-service-track="titles"
-                className={`absolute inset-x-0 top-0 motion-reduce:animate-none sm:static ${
-                  isRotating
-                    ? "animate-[slideServices_var(--service-cycle-duration)_ease-in-out_infinite]"
-                    : ""
-                }`}
-                style={rotationStyle}
+                className="absolute inset-x-0 top-0 sm:static"
               >
                 {slides.map((service, index) => (
                   <div
@@ -254,7 +239,6 @@ export default function SpecialistsSection() {
           />
         )}
       </div>
-      <style>{`@keyframes slideServices {\n${serviceKeyframes}\n}`}</style>
     </section>
   );
 }
