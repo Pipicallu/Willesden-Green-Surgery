@@ -1,0 +1,88 @@
+import AppearOnScrollWrapper from "../atoms/AppearOnScrollWrapper";
+import SvgBlobBg from "../atoms/SvgBlobBg";
+import SvgBlobMask from "../atoms/SvgBlobMask";
+import { SquareArrowUpRight } from "lucide-react";
+
+export interface PageHeroProps {
+  eyebrow?: string;
+  title: string;
+  tagline?: string;
+  subtitle: string;
+  image?: {
+    src: string;
+    description: string;
+  };
+  action?: {
+    link: string;
+    label: string;
+  };
+}
+
+export default function PageHero({
+  eyebrow,
+  title,
+  tagline,
+  subtitle,
+  image,
+  action,
+}: PageHeroProps) {
+  return (
+    <section
+      className="hero-section pt-10 sm:pt-14 md:pt-20"
+      aria-labelledby={title}
+    >
+      <div
+        className={`grid items-center gap-10 ${image ? "lg:grid-cols-[1fr_1.25fr]" : "grid-cols-1 mx-auto max-w-3xl"} lg:gap-12`}
+      >
+        <div className="flex flex-col gap-6 text-center sm:text-left">
+          {eyebrow && (
+            <p className="small-label  uppercase tracking-[0.16em] text-icon">
+              {eyebrow}
+            </p>
+          )}
+          <h1 className="text-4xl leading-[1.1] tracking-hero sm:text-5xl lg:text-6xl">
+            {title}
+          </h1>
+          {tagline && (
+            <p className="text-icon text-lg leading-relaxed sm:text-xl">
+              {tagline}
+            </p>
+          )}
+          <p className="text-md leading-relaxed text-primary/80 sm:text-lg">
+            {subtitle}
+          </p>
+          {action && (
+            <a
+              href={action?.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex flex-row gap-2 items-center border rounded-full bg-primary max-w-fit text-white mx-auto px-6 py-3 shadow-lg sm:mx-0  transition-all duration-200 hover:bg-primary/90 hover:scale-[1.04]"
+            >
+              {action?.label}
+              <SquareArrowUpRight strokeWidth={1} />
+            </a>
+          )}
+        </div>
+        {image && (
+          <AppearOnScrollWrapper className="min-w-0">
+            <figure>
+              <SvgBlobBg>
+                <SvgBlobMask>
+                  <img
+                    src={image?.src}
+                    alt={image?.description}
+                    width="1714"
+                    height="878"
+                    loading="eager"
+                    fetchPriority="high"
+                    className="object-fit"
+                  />
+                </SvgBlobMask>
+              </SvgBlobBg>
+            </figure>
+          </AppearOnScrollWrapper>
+        )}
+      </div>
+    </section>
+  );
+}
