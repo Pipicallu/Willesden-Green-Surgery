@@ -9,6 +9,7 @@
     "astro": "astro",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
+    "storyblok:cleanup": "node scripts/storyblok/cleanup.mjs",
     "test": "vitest run --project unit",
     "test:watch": "vitest --project unit",
     "prepare": "husky"
@@ -22,7 +23,6 @@
     "@radix-ui/react-dropdown-menu": "^2.1.16",
     "@radix-ui/react-popover": "^1.1.15",
     "@radix-ui/react-slot": "^1.2.4",
-    "@radix-ui/react-switch": "^1.2.6",
     "@storyblok/astro": "^7.3.7",
     "@tailwindcss/vite": "^4.1.18",
     "@types/react": "^19.2.7",

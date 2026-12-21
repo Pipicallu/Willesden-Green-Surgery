@@ -25,3 +25,9 @@ pnpm-debug.log*
 
 *storybook.log
 storybook-static
+
+# local design references and exports
+/design/
+
+# local Storyblok schema backups
+/.storyblok/backups/
