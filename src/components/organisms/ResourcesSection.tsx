@@ -33,9 +33,9 @@ export default function ResourcesSection({
   const titleId = useId();
 
   return (
-    <section {...editorAttributes} className="px-6 py-10 sm:px-8 sm:py-16" aria-labelledby={titleId}>
-      <div className="mx-auto max-w-3xl">
-        <div className="mb-8 flex flex-col gap-4 text-center sm:text-left">
+    <section {...editorAttributes} className="px-6 py-8 sm:px-8 sm:py-10" aria-labelledby={titleId}>
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-6 flex flex-col gap-3 text-center sm:text-left">
           {eyebrow && (
             <p className="small-label uppercase tracking-[0.16em] text-icon">
               {eyebrow}
@@ -60,7 +60,7 @@ export default function ResourcesSection({
               <li {...item.editorAttributes} key={item.id} className="border-b">
                 <a
                   href={item.link}
-                  className="flex min-h-20 items-center gap-4 py-6 text-left transition-colors hover:bg-accent/40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:gap-6"
+                  className="flex min-h-16 items-center gap-4 py-5 text-left transition-colors hover:bg-accent/40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:gap-6"
                 >
                   <Icon
                     className="size-6 shrink-0 text-icon"

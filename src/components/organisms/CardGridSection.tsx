@@ -34,12 +34,12 @@ export default function CardGridSection({
   return (
     <section
       {...editorAttributes}
-      className="rounded-xl bg-accent px-6 py-10 sm:px-8 sm:py-16"
+      className="rounded-xl bg-accent px-6 py-8 sm:px-8 sm:py-10"
       aria-labelledby={title ? titleId : undefined}
     >
       <div className="mx-auto max-w-6xl">
         {(eyebrow || title || subtitle) && (
-          <div className="mb-8 flex max-w-3xl flex-col gap-4 text-center sm:text-left">
+          <div className="mb-6 flex flex-col gap-3 text-center sm:text-left">
             {eyebrow && (
               <p className="small-label uppercase tracking-[0.16em] text-icon">
                 {eyebrow}

@@ -34,13 +34,13 @@ export default function PageHero({
   return (
     <section
       {...editorAttributes}
-      className="hero-section pt-10 sm:pt-14 md:pt-20"
+      className="hero-section px-6 pb-6 pt-10 sm:px-8 sm:pb-8 sm:pt-14"
       aria-labelledby={titleId}
     >
       <div
-        className={`grid items-center gap-10 ${image ? "lg:grid-cols-[1fr_1.25fr]" : "grid-cols-1 mx-auto max-w-3xl"} lg:gap-12`}
+        className={`mx-auto grid max-w-6xl items-center gap-8 ${image ? "lg:grid-cols-[1fr_1.25fr]" : "grid-cols-1"} lg:gap-12`}
       >
-        <div className="flex flex-col gap-6 text-center sm:text-left">
+        <div className="flex min-w-0 flex-col gap-4 text-center sm:gap-5 sm:text-left">
           {eyebrow && (
             <p className="small-label  uppercase tracking-[0.16em] text-icon">
               {eyebrow}

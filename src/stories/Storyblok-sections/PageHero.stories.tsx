@@ -13,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Page introduction with a required title and subtitle, optional eyebrow, tagline, image and action link. Text and image stack on mobile and sit side by side on larger screens. Without an image, content uses a centred reading-width container. Text is centred on mobile and left-aligned from the small breakpoint upwards.",
+          "Page introduction with a required title and subtitle, optional eyebrow, tagline, image and action link. Text and image stack on mobile and sit side by side on larger screens. Without an image, content uses one column aligned to the same content width and gutters as the other sections. Text is centred on mobile and left-aligned from the small breakpoint upwards.",
       },
     },
   },
