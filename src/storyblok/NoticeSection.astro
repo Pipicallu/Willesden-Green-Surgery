@@ -1,0 +1,14 @@
+---
+import { storyblokEditable } from "@storyblok/astro";
+import NoticeSection from "@/components/organisms/NoticeSection";
+import { richTextContent } from "@/lib/storyblok-content";
+
+const { blok } = Astro.props;
+---
+
+<NoticeSection
+  editorAttributes={storyblokEditable(blok)}
+  title={blok.title}
+  body={richTextContent(blok.body)}
+  status={blok.status === "warning" ? "warning" : "information"}
+/>

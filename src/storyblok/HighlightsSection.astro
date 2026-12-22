@@ -1,0 +1,38 @@
+---
+import { storyblokEditable, type SbBlokData, type StoryblokRichTextNode } from "@storyblok/astro";
+import HighlightsSection from "@/components/organisms/HighlightsSection";
+import { imageProps, lucideIcon, richTextContent } from "@/lib/storyblok-content";
+
+interface HighlightBlok extends SbBlokData {
+  title: string;
+  description?: StoryblokRichTextNode;
+  icon?: string;
+}
+const { blok } = Astro.props;
+const highlights = (blok.highlights ?? []).map((item: HighlightBlok) => ({
+  id: item._uid,
+  title: item.title,
+  description: richTextContent(item.description),
+  icon: lucideIcon(item.icon),
+  editorAttributes: storyblokEditable(item),
+}));
+const comparisonBlok = blok.comparison?.[0];
+const firstImage = imageProps(comparisonBlok?.firstImage, comparisonBlok?.firstCaption);
+const secondImage = imageProps(comparisonBlok?.secondImage, comparisonBlok?.secondCaption);
+const comparison = comparisonBlok && firstImage && secondImage ? {
+  title: comparisonBlok.title,
+  firstImage,
+  secondImage,
+  editorAttributes: storyblokEditable(comparisonBlok),
+} : undefined;
+---
+
+<HighlightsSection
+  editorAttributes={storyblokEditable(blok)}
+  eyebrow={blok.eyebrow}
+  title={blok.title}
+  subtitle={blok.subtitle}
+  body={richTextContent(blok.body)}
+  highlights={highlights}
+  comparison={comparison}
+/>

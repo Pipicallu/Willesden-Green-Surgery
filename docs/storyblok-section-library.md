@@ -144,7 +144,8 @@ The trial page can be assembled as:
 1. Page introduction.
 2. Action cards for registration options.
 3. Expandable list for registration questions.
-4. Documents and links for the registration form and related information.
+4. Optionally, documents and links for additional resources. Omit this when it
+   repeats a destination already supplied by a registration card.
 
 Editors can reorder the body sections. The page introduction remains the single
 hero slot so that a page cannot accidentally contain several main headings.
@@ -202,29 +203,89 @@ local adapters are kept until publication so deploying before migration works.
 Run `pnpm test:storyblok` to check content mapping, previews, draft-only updates,
 backups, collisions, changed content, permissions and recovery from API failures.
 
-## Later sections: broader service pages
+## Service-page sections
 
-Build these as real page requirements arise, rather than creating every block
-before testing the first four.
+All eight remaining designs now have React presentation components, Astro
+adapters and Storybook stories. They use the same content width, gutters, h2
+styles and mobile heading alignment as the first four sections. Body and card
+text stay left-aligned. Compound sections own their responsive columns; editors
+cannot select widths, alignment, column counts or animation.
+Sections have rounded corners and separation on mobile. From the
+`md` breakpoint (768px), section edges are square and the page removes the gaps
+between sections, matching the custom ultrasound page. Internal cards, images
+and callouts retain their own corner styling.
+
+Section colours follow the finished ultrasound page: text, text/image,
+highlights, people, standalone accordions, resources and the notice container
+use white. Highlights' comparison disclosure uses cloud. Text/accordion,
+locations and action-card sections use pale teal. Referrals use navy with white
+text and a white resource card. Notices use a borderless pale-teal information
+panel or a light warning tint with a circular icon inside their white section.
+The hero shows the page background.
 
 | Block name | Editor label | Content fields and purpose |
 | --- | --- | --- |
-| `textSection` | Text | Heading, optional introduction and rich text in a fixed reading width. |
-| `textImageSection` | Text and image | Heading, rich text, image and optional caption/action; fixed text/media arrangement with mobile stacking. |
+| `textSection` | Text | Heading, optional introduction and rich text with inline links and lists, using the shared section content width. |
+| `textImageSection` | Text and image | Heading, rich text, optional image, caption and action; fixed text/media arrangement with mobile stacking and a single column when the image is absent. The full photo retains its natural aspect ratio. |
 | `highlightsSection` | Introduction and highlights | Heading, rich text, optional comparison disclosure, and repeatable benefits/highlights; fixed introduction/list arrangement. |
 | `textAccordionSection` | Introduction and expandable list | Heading, introduction and expandable items; fixed introduction-left/list-right arrangement on larger screens. Shares native disclosure rendering with `accordionSection`. |
-| `peopleSection` | People | Heading, optional introduction and selected people; standard responsive portrait cards. Does not replace the custom team directory. |
+| `peopleSection` | People | Heading, optional introduction and people with name, role, optional organisation and photo; standard responsive portrait cards with a fallback when there is no photo. Does not replace the custom team directory. |
 | `referralSection` | Referral information | Explanation, eligibility list, referral document/action and contact details; a fixed layout for this recurring service-page pattern. |
-| `locationsSection` | Locations | Heading, optional introduction and selected locations with addresses and map destinations. |
+| `locationsSection` | Locations | Optional title/introduction alongside location columns with vertical dividers on desktop, matching the ultrasound page. Without a title, the whole introduction and its divider are omitted; locations use the full content width. Names, multiline addresses and map links stack on mobile; there are no cards, photos or icons. |
 | `noticeSection` | Notice | Heading (optional), message and meaningful status such as information or warning. Status determines the visual treatment. |
 
-An `imageComparison` child block (two images and captions) can support the
-ultrasound incision comparison inside an approved disclosure. It should not be
-another general-purpose page layout block.
+`highlightsSection` renders its optional `imageComparison` child inline inside
+a native disclosure. The comparison has a label, two images and optional
+captions; it does not contain another section. `textAccordionSection` maps the
+existing `accordionItem` children inline, with independent native groups per
+section. Referral eligibility also uses a native disclosure; an untouched empty
+rich-text field does not create an empty disclosure.
 
-People and locations should become shared records when reused across pages.
-Optional navigation labels on sections can generate service-page jump links;
-editors should not have to maintain matching anchor IDs and URLs manually.
+The new child types are `highlightItem`, `imageComparison`, `personItem`,
+`locationItem` and `contactItem`. Cards, people, addresses and contacts are
+rendered inline in their parent section. Contacts store an email/phone kind,
+label and value; the adapter supplies the appropriate mailto/tel destination.
+People and locations are inline child records in this first implementation.
+Shared reference records and generated jump-link navigation are future additions.
+
+### Make the full library available in Storyblok
+
+The schema definitions live in `scripts/storyblok/section-library-schemas.mjs`.
+The original new-patients migration definitions are unchanged, so saved migration
+plans retain their existing schema contracts.
+
+Preview missing schemas and additions to the section-page picker:
+
+```sh
+pnpm storyblok:sections
+```
+
+After reviewing the preview, install them:
+
+```sh
+pnpm storyblok:sections --apply
+```
+
+This command requires Components permission on the management token. It saves
+a private backup, creates missing children before their parents, and appends the
+implemented section names to `sectionPage.sections`. Existing stories, custom
+home/team schemas, picker entries and other schema fields are preserved. It
+refuses incompatible existing field definitions instead of overwriting them.
+If creation fails partway through, rerun the preview and apply the remainder.
+Installing schemas does not publish content or deploy the frontend.
+
+The section-page hero remains the only h1. Every normal section title is an h2;
+people, highlights and resource titles use h3. The root page still supplies the
+SEO title and description. Astro renders the new sections as HTML with editing
+markers and accessible heading IDs, without `client:*`. All content images have
+alt attributes, dimensions and lazy loading; ordinary links and disclosures
+continue to work without JavaScript.
+
+In Storybook, the new sections appear under **Storyblok sections**. Each has
+populated examples, omitted optional fields and relevant long-content variants.
+Additional examples cover both notice statuses, missing photos, image comparison,
+inline links and independent disclosure groups. Story destinations using
+`example.com` are illustrative and should be replaced with real editor content.
 
 ## Page model and implementation boundaries
 

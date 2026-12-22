@@ -7,6 +7,9 @@ const protectedNames = new Set([
   'teamcategory', 'teammembercard', 'sectionpage', 'pagehero',
   'cardgridsection', 'accordionsection', 'resourcessection',
   'action', 'actioncard', 'accordionitem', 'resourceitem',
+  'textsection', 'textimagesection', 'highlightssection', 'textaccordionsection',
+  'peoplesection', 'referralsection', 'locationssection', 'noticesection',
+  'highlightitem', 'imagecomparison', 'personitem', 'locationitem', 'contactitem',
 ]);
 
 async function main() {

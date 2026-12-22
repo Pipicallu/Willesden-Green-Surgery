@@ -1,0 +1,29 @@
+---
+import { storyblokEditable, type SbBlokData } from "@storyblok/astro";
+import PeopleSection from "@/components/organisms/PeopleSection";
+import { imageProps, type StoryblokAsset } from "@/lib/storyblok-content";
+
+interface PersonBlok extends SbBlokData {
+  name: string;
+  role: string;
+  organisation?: string;
+  image?: StoryblokAsset;
+}
+const { blok } = Astro.props;
+const people = (blok.people ?? []).map((person: PersonBlok) => ({
+  id: person._uid,
+  name: person.name,
+  role: person.role,
+  organisation: person.organisation,
+  image: imageProps(person.image),
+  editorAttributes: storyblokEditable(person),
+}));
+---
+
+<PeopleSection
+  editorAttributes={storyblokEditable(blok)}
+  eyebrow={blok.eyebrow}
+  title={blok.title}
+  subtitle={blok.subtitle}
+  people={people}
+/>

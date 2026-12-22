@@ -1,0 +1,34 @@
+---
+import { storyblokEditable, type SbBlokData } from "@storyblok/astro";
+import ReferralSection, { type ReferralContact } from "@/components/organisms/ReferralSection";
+import { actionProps, contactHref, richTextContent } from "@/lib/storyblok-content";
+
+interface ContactBlok extends SbBlokData {
+  label: string;
+  value: string;
+  kind: ReferralContact["kind"];
+}
+const { blok } = Astro.props;
+const contacts = (blok.contacts ?? []).map((contact: ContactBlok) => ({
+  id: contact._uid,
+  label: contact.label,
+  value: contact.value,
+  kind: contact.kind,
+  link: contactHref(contact.value, contact.kind),
+  editorAttributes: storyblokEditable(contact),
+}));
+---
+
+<ReferralSection
+  editorAttributes={storyblokEditable(blok)}
+  eyebrow={blok.eyebrow}
+  title={blok.title}
+  subtitle={blok.subtitle}
+  body={richTextContent(blok.body)}
+  eligibilityTitle={blok.eligibilityTitle}
+  eligibility={richTextContent(blok.eligibility)}
+  resourceTitle={blok.resourceTitle}
+  resourceDescription={blok.resourceDescription}
+  action={actionProps(blok.action)}
+  contacts={contacts}
+/>

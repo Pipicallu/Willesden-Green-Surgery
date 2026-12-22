@@ -34,7 +34,7 @@ export default function CardGridSection({
   return (
     <section
       {...editorAttributes}
-      className="rounded-xl bg-accent px-6 py-8 sm:px-8 sm:py-10"
+      className="rounded-xl bg-accent px-6 py-8 sm:px-8 sm:py-10 md:rounded-none"
       aria-labelledby={title ? titleId : undefined}
     >
       <div className="mx-auto max-w-6xl">

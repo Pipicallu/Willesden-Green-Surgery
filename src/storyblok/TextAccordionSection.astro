@@ -1,0 +1,26 @@
+---
+import { storyblokEditable, type SbBlokData, type StoryblokRichTextNode } from "@storyblok/astro";
+import TextAccordionSection from "@/components/organisms/TextAccordionSection";
+import { richTextContent } from "@/lib/storyblok-content";
+
+interface ItemBlok extends SbBlokData {
+  title: string;
+  body: StoryblokRichTextNode;
+}
+const { blok } = Astro.props;
+const items = (blok.items ?? []).map((item: ItemBlok) => ({
+  id: item._uid,
+  title: item.title,
+  body: richTextContent(item.body),
+  editorAttributes: storyblokEditable(item),
+}));
+---
+
+<TextAccordionSection
+  editorAttributes={storyblokEditable(blok)}
+  eyebrow={blok.eyebrow}
+  title={blok.title}
+  subtitle={blok.subtitle}
+  body={richTextContent(blok.body)}
+  items={items}
+/>

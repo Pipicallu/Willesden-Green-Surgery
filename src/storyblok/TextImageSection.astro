@@ -1,0 +1,17 @@
+---
+import { storyblokEditable } from "@storyblok/astro";
+import TextImageSection from "@/components/organisms/TextImageSection";
+import { actionProps, imageProps, richTextContent } from "@/lib/storyblok-content";
+
+const { blok } = Astro.props;
+---
+
+<TextImageSection
+  editorAttributes={storyblokEditable(blok)}
+  eyebrow={blok.eyebrow}
+  title={blok.title}
+  subtitle={blok.subtitle}
+  body={richTextContent(blok.body)}
+  image={imageProps(blok.image, blok.caption)}
+  action={actionProps(blok.action)}
+/>

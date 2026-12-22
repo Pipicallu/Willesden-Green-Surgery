@@ -1,0 +1,15 @@
+---
+import { storyblokEditable } from "@storyblok/astro";
+import TextSection from "@/components/organisms/TextSection";
+import { richTextContent } from "@/lib/storyblok-content";
+
+const { blok } = Astro.props;
+---
+
+<TextSection
+  editorAttributes={storyblokEditable(blok)}
+  eyebrow={blok.eyebrow}
+  title={blok.title}
+  subtitle={blok.subtitle}
+  body={richTextContent(blok.body)}
+/>

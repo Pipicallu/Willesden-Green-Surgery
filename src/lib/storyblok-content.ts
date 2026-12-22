@@ -20,6 +20,30 @@ export interface ActionBlok extends SbBlokData {
   link: StoryblokLink;
 }
 
+export interface StoryblokAsset {
+  filename?: string;
+  alt?: string;
+}
+
+export function imageProps(image?: StoryblokAsset, caption?: string) {
+  const dimensions = image?.filename?.match(/\/(\d+)x(\d+)\//);
+  const width = Number(dimensions?.[1]);
+  const height = Number(dimensions?.[2]);
+  return image?.filename
+    ? {
+        src: image.filename, description: image.alt || "", caption,
+        ...(width > 0 && height > 0 ? { width, height } : {}),
+      }
+    : undefined;
+}
+
+export function contactHref(value: string = "", kind: "email" | "phone") {
+  if (!value.trim()) return "";
+  return kind === "phone"
+    ? `tel:${value.replace(/[^\d+]/g, "")}`
+    : `mailto:${value.trim()}`;
+}
+
 export function linkHref(link?: StoryblokLink) {
   if (!link) return "";
   const destination = link.url || link.cached_url || "";
@@ -41,6 +65,11 @@ export function actionProps(actions?: ActionBlok[]) {
 
 export function richTextContent(value?: StoryblokRichTextNode | string) {
   if (!value || typeof value === "string") return value || "";
+  // Storyblok can store an untouched optional field as an empty paragraph.
+  const hasContent = (node: StoryblokRichTextNode): boolean =>
+    Boolean(node.text?.trim()) || ["image", "blok", "horizontal_rule"].includes(node.type) ||
+    Boolean(node.content?.some(hasContent));
+  if (!hasContent(value)) return "";
   return createElement("div", {
     dangerouslySetInnerHTML: { __html: renderRichText(value) || "" },
   });

@@ -33,7 +33,7 @@ export default function ResourcesSection({
   const titleId = useId();
 
   return (
-    <section {...editorAttributes} className="px-6 py-8 sm:px-8 sm:py-10" aria-labelledby={titleId}>
+    <section {...editorAttributes} className="rounded-xl bg-white px-6 py-8 sm:px-8 sm:py-10 md:rounded-none" aria-labelledby={titleId}>
       <div className="mx-auto max-w-6xl">
         <div className="mb-6 flex flex-col gap-3 text-center sm:text-left">
           {eyebrow && (

@@ -1,0 +1,27 @@
+---
+import { storyblokEditable, type SbBlokData } from "@storyblok/astro";
+import LocationsSection from "@/components/organisms/LocationsSection";
+import { linkHref, type StoryblokLink } from "@/lib/storyblok-content";
+
+interface LocationBlok extends SbBlokData {
+  name: string;
+  address: string;
+  mapLink: StoryblokLink;
+}
+const { blok } = Astro.props;
+const locations = (blok.locations ?? []).map((location: LocationBlok) => ({
+  id: location._uid,
+  name: location.name,
+  address: location.address,
+  mapLink: linkHref(location.mapLink),
+  editorAttributes: storyblokEditable(location),
+}));
+---
+
+<LocationsSection
+  editorAttributes={storyblokEditable(blok)}
+  eyebrow={blok.eyebrow}
+  title={blok.title}
+  subtitle={blok.subtitle}
+  locations={locations}
+/>
