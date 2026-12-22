@@ -2,12 +2,14 @@ import { useId, type ReactNode } from "react";
 import { Minus, Plus } from "lucide-react";
 
 export interface AccordionItem {
+  editorAttributes?: Record<string, string | undefined>;
   id: string;
   title: string;
   body: ReactNode;
 }
 
 export interface AccordionSectionProps {
+  editorAttributes?: Record<string, string | undefined>;
   eyebrow?: string;
   title: string;
   subtitle?: string;
@@ -19,12 +21,13 @@ export default function AccordionSection({
   title,
   subtitle,
   items,
+  editorAttributes,
 }: AccordionSectionProps) {
   const sectionId = useId();
   const titleId = `${sectionId}-title`;
 
   return (
-    <section className="px-6 py-10 sm:px-8 sm:py-16" aria-labelledby={titleId}>
+    <section {...editorAttributes} className="px-6 py-10 sm:px-8 sm:py-16" aria-labelledby={titleId}>
       <div className="mx-auto max-w-3xl">
         <div className="mb-8 flex flex-col gap-4 text-center sm:text-left">
           {eyebrow && (
@@ -41,6 +44,7 @@ export default function AccordionSection({
         <div className="border-t">
           {items.map((item) => (
             <details
+              {...item.editorAttributes}
               key={item.id}
               name={`accordion-${sectionId}`}
               className="group border-b"

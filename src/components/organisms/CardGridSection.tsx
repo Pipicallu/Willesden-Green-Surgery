@@ -2,17 +2,20 @@ import { useId, type ReactNode } from "react";
 import { SquareArrowUpRight, type LucideIcon } from "lucide-react";
 
 export interface ActionCard {
+  editorAttributes?: Record<string, string | undefined>;
   id: string;
   title: string;
   description: ReactNode;
   icon?: LucideIcon;
   action?: {
+    editorAttributes?: Record<string, string | undefined>;
     link: string;
     label: string;
   };
 }
 
 export interface CardGridSectionProps {
+  editorAttributes?: Record<string, string | undefined>;
   eyebrow?: string;
   title?: string;
   subtitle?: string;
@@ -24,11 +27,13 @@ export default function CardGridSection({
   title,
   subtitle,
   cards,
+  editorAttributes,
 }: CardGridSectionProps) {
   const titleId = useId();
 
   return (
     <section
+      {...editorAttributes}
       className="rounded-xl bg-accent px-6 py-10 sm:px-8 sm:py-16"
       aria-labelledby={title ? titleId : undefined}
     >
@@ -54,6 +59,7 @@ export default function CardGridSection({
         >
           {cards.map((card) => (
             <article
+              {...card.editorAttributes}
               key={card.id}
               className="flex min-w-0 flex-col items-start gap-5 rounded-2xl border bg-card p-6 text-left shadow-sm sm:p-8"
             >
@@ -76,6 +82,7 @@ export default function CardGridSection({
               </div>
               {card.action && (
                 <a
+                  {...card.action.editorAttributes}
                   href={card.action.link}
                   className="mt-auto inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-primary px-6 py-3 font-semibold leading-snug text-white transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:w-fit"
                 >

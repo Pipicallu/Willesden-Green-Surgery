@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 
 export interface ResourceItem {
+  editorAttributes?: Record<string, string | undefined>;
   id: string;
   title: string;
   description?: string;
@@ -15,6 +16,7 @@ export interface ResourceItem {
 }
 
 export interface ResourcesSectionProps {
+  editorAttributes?: Record<string, string | undefined>;
   eyebrow?: string;
   title: string;
   subtitle?: string;
@@ -26,11 +28,12 @@ export default function ResourcesSection({
   title,
   subtitle,
   items,
+  editorAttributes,
 }: ResourcesSectionProps) {
   const titleId = useId();
 
   return (
-    <section className="px-6 py-10 sm:px-8 sm:py-16" aria-labelledby={titleId}>
+    <section {...editorAttributes} className="px-6 py-10 sm:px-8 sm:py-16" aria-labelledby={titleId}>
       <div className="mx-auto max-w-3xl">
         <div className="mb-8 flex flex-col gap-4 text-center sm:text-left">
           {eyebrow && (
@@ -54,7 +57,7 @@ export default function ResourcesSection({
                   : LinkIcon;
 
             return (
-              <li key={item.id} className="border-b">
+              <li {...item.editorAttributes} key={item.id} className="border-b">
                 <a
                   href={item.link}
                   className="flex min-h-20 items-center gap-4 py-6 text-left transition-colors hover:bg-accent/40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:gap-6"

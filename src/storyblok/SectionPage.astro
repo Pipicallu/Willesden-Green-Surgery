@@ -1,0 +1,14 @@
+---
+import { storyblokEditable, type SbBlokData } from "@storyblok/astro";
+import StoryblokComponent from "@storyblok/astro/StoryblokComponent.astro";
+import Layout from "@/layouts/Layout.astro";
+
+const { blok } = Astro.props;
+---
+
+<Layout title={blok.seoTitle || blok.hero?.[0]?.title} description={blok.seoDescription}>
+  <main {...storyblokEditable(blok)} class="space-y-8 pb-12 sm:space-y-12">
+    {blok.hero?.map((section: SbBlokData) => <StoryblokComponent blok={section} />)}
+    {blok.sections?.map((section: SbBlokData) => <StoryblokComponent blok={section} />)}
+  </main>
+</Layout>

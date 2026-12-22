@@ -31,3 +31,4 @@ storybook-static
 
 # local Storyblok schema backups
 /.storyblok/backups/
+/.storyblok/migrations/

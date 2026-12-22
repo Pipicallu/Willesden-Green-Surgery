@@ -1,10 +1,10 @@
-import AppearOnScrollWrapper from "../atoms/AppearOnScrollWrapper";
 import SvgBlobBg from "../atoms/SvgBlobBg";
 import SvgBlobMask from "../atoms/SvgBlobMask";
 import { SquareArrowUpRight } from "lucide-react";
 import { useId } from "react";
 
 export interface PageHeroProps {
+  editorAttributes?: Record<string, string | undefined>;
   eyebrow?: string;
   title: string;
   tagline?: string;
@@ -14,6 +14,7 @@ export interface PageHeroProps {
     description: string;
   };
   action?: {
+    editorAttributes?: Record<string, string | undefined>;
     link: string;
     label: string;
   };
@@ -26,11 +27,13 @@ export default function PageHero({
   subtitle,
   image,
   action,
+  editorAttributes,
 }: PageHeroProps) {
   const titleId = useId();
 
   return (
     <section
+      {...editorAttributes}
       className="hero-section pt-10 sm:pt-14 md:pt-20"
       aria-labelledby={titleId}
     >
@@ -59,6 +62,7 @@ export default function PageHero({
           </p>
           {action && (
             <a
+              {...action.editorAttributes}
               href={action?.link}
               target="_blank"
               rel="noopener noreferrer"
@@ -70,23 +74,21 @@ export default function PageHero({
           )}
         </div>
         {image && (
-          <AppearOnScrollWrapper className="min-w-0">
-            <figure>
-              <SvgBlobBg>
-                <SvgBlobMask>
-                  <img
-                    src={image?.src}
-                    alt={image?.description}
-                    width="1714"
-                    height="878"
-                    loading="eager"
-                    fetchPriority="high"
-                    className="object-fit"
-                  />
-                </SvgBlobMask>
-              </SvgBlobBg>
-            </figure>
-          </AppearOnScrollWrapper>
+          <figure className="min-w-0">
+            <SvgBlobBg>
+              <SvgBlobMask>
+                <img
+                  src={image?.src}
+                  alt={image?.description}
+                  width="1714"
+                  height="878"
+                  loading="eager"
+                  fetchPriority="high"
+                  className="object-fit"
+                />
+              </SvgBlobMask>
+            </SvgBlobBg>
+          </figure>
         )}
       </div>
     </section>

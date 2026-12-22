@@ -1,0 +1,17 @@
+---
+import { storyblokEditable } from "@storyblok/astro";
+import PageHero from "@/components/organisms/PageHero";
+import { actionProps } from "@/lib/storyblok-content";
+
+const { blok } = Astro.props;
+---
+
+<PageHero
+  editorAttributes={storyblokEditable(blok)}
+  eyebrow={blok.eyebrow}
+  title={blok.title}
+  tagline={blok.tagline}
+  subtitle={blok.subtitle}
+  image={blok.image?.filename ? { src: blok.image.filename, description: blok.image.alt || "" } : undefined}
+  action={actionProps(blok.action)}
+/>

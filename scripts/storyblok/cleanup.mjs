@@ -1,29 +1,30 @@
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { loadEnv } from 'vite';
+import { resolve } from 'node:path';
+import { createStoryblokClient, projectRoot as root, verifySpace } from './client.mjs';
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const protectedNames = new Set([
   'page', 'hero', 'herocard', 'team', 'teamcard', 'teamsection',
-  'teamcategory', 'teammembercard', 'faqsection', 'faq',
-  'registrationoptions', 'registrationcard', 'downloadicon',
+  'teamcategory', 'teammembercard', 'sectionpage', 'pagehero',
+  'cardgridsection', 'accordionsection', 'resourcessection',
+  'action', 'actioncard', 'accordionitem', 'resourceitem',
 ]);
 
 async function main() {
   const args = process.argv.slice(2);
-  if (args.some(arg => !['--apply', '--help'].includes(arg))) {
-    throw new Error('Supported options: --apply, --help. Default: preview only.');
+  if (args.some(arg => !['--apply', '--help', '--migrate-new-patients'].includes(arg))) {
+    throw new Error('Supported options: --apply, --help, --migrate-new-patients. Default: preview only.');
   }
   if (args.includes('--help')) {
-    console.log('pnpm storyblok:cleanup          Preview retired CMS schemas.\npnpm storyblok:cleanup --apply  Back up schemas, then delete unused candidates.\nRequires STORYBLOK_SPACE_ID, STORYBLOK_MANAGEMENT_TOKEN and STORYBLOK_ACCESS_TOKEN in .env.');
+    console.log('pnpm storyblok:cleanup          Preview retired CMS schemas.\npnpm storyblok:cleanup --apply  Back up schemas, then delete unused candidates.\npnpm storyblok:cleanup --migrate-new-patients          Preview the populated replacement.\npnpm storyblok:cleanup --migrate-new-patients --apply  Create schemas and save the reviewed draft.\nRequires STORYBLOK_SPACE_ID, STORYBLOK_MANAGEMENT_TOKEN and STORYBLOK_ACCESS_TOKEN in .env.');
     return;
   }
-  const env = loadEnv('development', root, 'STORYBLOK_');
-  const spaceId = env.STORYBLOK_SPACE_ID;
-  if (!/^\d+$/.test(spaceId ?? '') || !env.STORYBLOK_MANAGEMENT_TOKEN || !env.STORYBLOK_ACCESS_TOKEN) {
-    throw new Error('Set STORYBLOK_SPACE_ID, STORYBLOK_MANAGEMENT_TOKEN and the existing draft STORYBLOK_ACCESS_TOKEN in .env.');
+  if (args.includes('--migrate-new-patients')) {
+    const { migrate } = await import('./migrate-new-patients.mjs');
+    await migrate({ apply: args.includes('--apply') });
+    return;
   }
+  const client = createStoryblokClient();
+  const { request, spaceId } = client;
   const retired = JSON.parse(await readFile(new URL('./retired-components.json', import.meta.url), 'utf8'));
   if (!Array.isArray(retired) || retired.some(name => typeof name !== 'string' || !name.trim())) {
     throw new Error('retired-components.json must be an array of component names.');
@@ -32,28 +33,7 @@ async function main() {
   if ([...names].some(name => protectedNames.has(name))) {
     throw new Error('The deletion list contains a protected component used by an existing page.');
   }
-  // This project uses Storyblok's EU region. Credentials never enter logs.
-  async function request(path, { management = false, method = 'GET', query = {} } = {}) {
-    const url = new URL(path, management ? 'https://mapi.storyblok.com/v1/' : 'https://api.storyblok.com/v2/cdn/');
-    if (!management) url.searchParams.set('token', env.STORYBLOK_ACCESS_TOKEN);
-    for (const [key, value] of Object.entries(query)) url.searchParams.set(key, value);
-    let response;
-    try {
-      response = await fetch(url, {
-        method,
-        headers: management ? { Authorization: env.STORYBLOK_MANAGEMENT_TOKEN } : {},
-        signal: AbortSignal.timeout(30_000),
-      });
-    } catch {
-      throw new Error(`Storyblok ${method} request failed for ${path}.`);
-    }
-    if (!response.ok) throw new Error(`Storyblok returned HTTP ${response.status} for ${method} ${path}.`);
-    return response.status === 204 ? null : response.json();
-  }
-  const { space } = await request('spaces/me');
-  if (String(space?.id) !== spaceId) {
-    throw new Error('The delivery token and management space ID refer to different spaces.');
-  }
+  const space = await verifySpace(client);
   const { components } = await request(`spaces/${spaceId}/components`, { management: true });
   if (!Array.isArray(components)) throw new Error('Storyblok did not return a component inventory.');
   const candidates = components.filter(component => names.has(component.name.toLowerCase()));
@@ -73,7 +53,6 @@ async function main() {
       for (let page = 1; ; page++) {
         const { stories } = await request('stories', { query: {
           version, language, per_page: '100', page: String(page),
-          ...(space.version ? { cv: String(space.version) } : {}),
         } });
         if (!Array.isArray(stories)) throw new Error('Storyblok did not return a story inventory.');
         for (const story of stories) collect(story.content, `${version}/${language}: ${story.full_slug}`);

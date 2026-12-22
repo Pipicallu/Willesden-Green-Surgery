@@ -12,5 +12,11 @@
   "richTextBlok",
   "table",
   "teaser",
-  "wrapper"
+  "wrapper",
+  "FaqSection",
+  "faq",
+  "downloadIcon",
+  "registrationOptions",
+  "registrationCard",
+  "Regisration Options"
 ]

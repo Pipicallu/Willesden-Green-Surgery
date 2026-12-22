@@ -56,7 +56,9 @@ STORYBLOK_MANAGEMENT_TOKEN=your_personal_access_token
 
 Keep the existing `STORYBLOK_ACCESS_TOKEN` (a draft/preview delivery token).
 Generate a Management API personal access token in Storyblok's account settings,
-limited to this space with permission to read and delete component schemas.
+limited to this space with Components permission. The page migration below also
+requires Stories permission. If an existing token lacks that scope, create a new
+one with both scopes and replace `STORYBLOK_MANAGEMENT_TOKEN` locally.
 Neither token needs a `PUBLIC_` prefix; do not paste tokens into chat.
 
 Preview the proposed deletion list:
@@ -76,16 +78,15 @@ The apply command repeats the checks and saves a schema backup under the ignored
 the JSON list are left alone. Deletion is sequential, so an API failure can leave
 a partially completed cleanup; rerunning previews the remaining candidates.
 It does not edit stories or update other blocks' allowed-component lists.
-No live deletions have been run as part of preparing this script.
 
 References: [Delete a component](https://www.storyblok.com/docs/api/management/components/delete-a-component)
 and [Management API access tokens](https://www.storyblok.com/docs/concepts/access-tokens).
 
 ## First sections: new patients trial
 
-The presentation components and Storybook examples for these four sections now
-exist. Storyblok schema creation, adapters and the live new-patients migration
-remain separate steps; the existing route still renders its legacy CMS content.
+The presentation components, Storybook examples and Astro adapters for these
+four sections now exist. The route supports both the legacy content and the new
+`sectionPage` content type during migration.
 
 | Block name | Editor label | Content fields | Layout owned by the section |
 | --- | --- | --- | --- |
@@ -110,10 +111,9 @@ there are no nested section renderers or editor-controlled layout props.
 - **Storyblok sections / AvailableIcons / All Icons** lists every icon in the
   installed Lucide library. Its labelled search input filters names regardless of
   case, spaces or hyphens. Hover a tile for its full name. Only this reference
-  story imports the entire collection.
-  The forthcoming CMS icon field should store a name such as `Laptop` (text or
-  single option), which its adapter resolves to a component. It is no longer an
-  image asset field.
+  story sends the entire collection to the browser. The CMS icon field is a
+  single option containing the installed Lucide names. Its Astro adapter resolves
+  the selected name on the server; only that icon's SVG is sent to the browser.
 - `AccordionSection.items` accepts `id`, `title` and `body`. Native disclosures
   allow one answer open per section; independent sections have independent groups.
 - `ResourcesSection.items` accepts `id`, `title`, optional `description`, `link`
@@ -121,14 +121,13 @@ there are no nested section renderers or editor-controlled layout props.
 - Map a child block's Storyblok `_uid` to its frontend `id`; editors do not need
   another ID field. Card descriptions and accordion bodies accept plain strings
   or formatted React content. They do not parse raw HTML or Storyblok rich-text
-  JSON themselves; rich-text conversion belongs in the forthcoming CMS adapter.
+  JSON themselves; rich-text conversion belongs in the CMS adapter.
 - The new sections need no client hydration when rendered by Astro. `useId`
   supplies accessible heading IDs and native disclosure group names during SSR.
 
-In Storybook, open **Storyblok sections / NewPatients / Assembled Page** to see
-all four sections as siblings. The individual section stories cover omitted
-optional fields, formatted content, long labels and independent FAQ groups.
-Example destinations using `example.com` must be replaced during CMS integration.
+The individual section stories cover omitted optional fields, formatted content,
+long labels and independent FAQ groups. Storybook example destinations use
+`example.com`; the migration takes actual destinations from the existing story.
 
 An action is a reusable **child block** with a label and Storyblok link field. It
 is only available in the action slots of sections/cards, not in the page's section
@@ -149,6 +148,59 @@ The trial page can be assembled as:
 
 Editors can reorder the body sections. The page introduction remains the single
 hero slot so that a page cannot accidentally contain several main headings.
+
+### Migrate the populated new-patients page
+
+Generate a local preview from the current Storyblok draft:
+
+```sh
+pnpm storyblok:cleanup --migrate-new-patients
+```
+
+This reads Storyblok without changing it. It saves the proposed schemas and
+populated content to `.storyblok/migrations/new-patients-SPACE_ID.json`, which is
+git-ignored. The replacement contains one hero, registration cards, a native
+accordion and a resources section as siblings. Existing copy, form URLs and FAQ
+links are retained. Hidden duplicate registration options are not copied twice.
+
+After reviewing that JSON, apply the saved plan:
+
+```sh
+pnpm storyblok:cleanup --migrate-new-patients --apply
+```
+
+The apply command checks that the page still matches the preview, checks Stories
+permission and editing locks, backs up the current story and schemas, creates
+the nine new schemas, and saves the replacement **as a draft**. It does not
+publish, delete schemas, change the shared `page` schema or modify home/team.
+The first version targets the default language; it stops for configured
+translations or an unexpected legacy section rather than dropping that content.
+
+Existing schema names are never overwritten. A failed apply can be retried with
+the same plan; it records IDs of schemas it successfully created. If editors
+change the source page, stop and review before generating another plan. Running
+the migration again after the page already uses `sectionPage` refuses to replace
+the editor's new content.
+
+Deploy this frontend before publishing the migrated draft. Review it on localhost
+or in the Storyblok preview, then publish it in Storyblok. Production continues
+using the published legacy page until publication.
+
+Once the published page also uses the new sections, retire the old schemas:
+
+```sh
+pnpm storyblok:cleanup
+pnpm storyblok:cleanup --apply
+```
+
+The retired list now includes `FaqSection`, `faq`, `registrationOptions`,
+`registrationCard`, `downloadIcon` and the unused `Regisration Options` content
+type. Cleanup blocks all deletions while any candidate remains in any current
+draft or published story. The shared home/team types remain protected. Legacy
+local adapters are kept until publication so deploying before migration works.
+
+Run `pnpm test:storyblok` to check content mapping, previews, draft-only updates,
+backups, collisions, changed content, permissions and recovery from API failures.
 
 ## Later sections: broader service pages
 
@@ -203,4 +255,5 @@ should not expose developer controls for layout, spacing, size or animation.
 Run `pnpm storybook` locally. For hosting, `pnpm build-storybook` produces the
 static `storybook-static` directory. Publish it in a separate hosting project so
 the catalogue has its own URL and does not change the production website's build
-settings. No catalogue deployment or new CMS schemas are part of this cleanup.
+settings. The migration command creates CMS schemas only with its explicit
+`--apply` flag; catalogue deployment is a separate step.

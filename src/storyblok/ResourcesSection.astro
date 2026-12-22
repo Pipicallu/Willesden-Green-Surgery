@@ -1,0 +1,29 @@
+---
+import { storyblokEditable, type SbBlokData } from "@storyblok/astro";
+import ResourcesSection, { type ResourceItem } from "@/components/organisms/ResourcesSection";
+import { linkHref, type StoryblokLink } from "@/lib/storyblok-content";
+
+interface ResourceBlok extends SbBlokData {
+  title: string;
+  description?: string;
+  link: StoryblokLink;
+  kind: ResourceItem["kind"];
+}
+const { blok } = Astro.props;
+const items = (blok.items ?? []).map((item: ResourceBlok) => ({
+  id: item._uid,
+  title: item.title,
+  description: item.description,
+  link: linkHref(item.link),
+  kind: item.kind,
+  editorAttributes: storyblokEditable(item),
+}));
+---
+
+<ResourcesSection
+  editorAttributes={storyblokEditable(blok)}
+  eyebrow={blok.eyebrow}
+  title={blok.title}
+  subtitle={blok.subtitle}
+  items={items}
+/>

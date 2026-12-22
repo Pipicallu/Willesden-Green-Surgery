@@ -1,0 +1,29 @@
+---
+import { storyblokEditable, type SbBlokData, type StoryblokRichTextNode } from "@storyblok/astro";
+import CardGridSection from "@/components/organisms/CardGridSection";
+import { actionProps, lucideIcon, richTextContent, type ActionBlok } from "@/lib/storyblok-content";
+
+interface CardBlok extends SbBlokData {
+  title: string;
+  description: StoryblokRichTextNode;
+  icon?: string;
+  action?: ActionBlok[];
+}
+const { blok } = Astro.props;
+const cards = (blok.cards ?? []).map((card: CardBlok) => ({
+  id: card._uid,
+  title: card.title,
+  description: richTextContent(card.description),
+  icon: lucideIcon(card.icon),
+  action: actionProps(card.action),
+  editorAttributes: storyblokEditable(card),
+}));
+---
+
+<CardGridSection
+  editorAttributes={storyblokEditable(blok)}
+  eyebrow={blok.eyebrow}
+  title={blok.title}
+  subtitle={blok.subtitle}
+  cards={cards}
+/>

@@ -7,10 +7,12 @@ const story = await getStory('new-patients')
 
 ---
 
-<Layout>
-  {
-    story.content.body?.map((blok: SbBlokData) => (
+{story.content.component === "sectionPage" ? (
+  <StoryblokComponent blok={story.content} />
+) : (
+  <Layout>
+    {story.content.body?.map((blok: SbBlokData) => (
       <StoryblokComponent blok={blok} />
-    ))
-  }
-</Layout>
+    ))}
+  </Layout>
+)}
