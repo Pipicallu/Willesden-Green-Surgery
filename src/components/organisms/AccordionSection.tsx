@@ -60,7 +60,7 @@ export default function AccordionSection({
                   aria-hidden="true"
                 />
               </summary>
-              <div className="max-w-prose pb-5 text-primary/80 [&_a]:text-link [&_a]:underline [&_a]:underline-offset-4 [&_ol]:list-decimal [&_ol]:pl-5 [&_p+p]:mt-4 [&_ul]:list-disc [&_ul]:pl-5">
+              <div className="pb-5 text-primary/80 [&_a]:text-link [&_a]:underline [&_a]:underline-offset-4 [&_ol]:list-decimal [&_ol]:pl-5 [&_p+p]:mt-4 [&_ul]:list-disc [&_ul]:pl-5">
                 {typeof item.body === "string" ? <p>{item.body}</p> : item.body}
               </div>
             </details>
