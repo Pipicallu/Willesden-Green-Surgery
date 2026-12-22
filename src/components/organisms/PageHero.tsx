@@ -34,7 +34,7 @@ export default function PageHero({
   return (
     <section
       {...editorAttributes}
-      className="hero-section px-6 pb-6 pt-10 sm:px-8 sm:pb-8 sm:pt-14"
+      className="hero-section px-6 py-8 sm:px-8 sm:py-12"
       aria-labelledby={titleId}
     >
       <div

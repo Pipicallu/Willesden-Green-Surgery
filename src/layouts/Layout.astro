@@ -7,7 +7,7 @@ import FloatingActionButton from "@/components/organisms/FloatingActionButton";
 import { useStoryblokApi } from "@storyblok/astro";
 import { dynamicNavLinkSorter } from "@/lib/dynamicNavLinks/dynamicNavLinkSorter";
 
-const { title = "Willesden Green Surgery", description } = Astro.props;
+const { title = "Willesden Green Surgery", description, sectionPage = false } = Astro.props;
 
 // Fetch navigation links.
 const storyblokApi = useStoryblokApi();
@@ -38,12 +38,12 @@ const pages = dynamicNavLinkSorter(links);
       <Navbar client:load pages={pages} />
     </header>
     <slot name="banner" />
-    <section class="py-20 pt-20 pb-4">
+    <section class={sectionPage ? "pt-18 pb-0 xl:pt-32" : "pt-20 pb-4"}>
       <div class="max-w-7xl mx-auto px-4 sm:px-6 overflow-y-hidden md:overflow-y-visible">
         <slot />
       </div>
     </section>
-    <Footer client:load pages={pages} />
+    <Footer client:load pages={pages} className={sectionPage ? "mt-0 lg:mt-0" : undefined} />
     <FloatingActionButton client:load />
   </body>
 </html>

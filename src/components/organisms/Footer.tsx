@@ -7,10 +7,11 @@ import {
 } from "../molecules/dropdown-menu";
 import { ChevronDown } from "lucide-react";
 import { type sortedLinksProps } from "@/lib/dynamicNavLinks/dynamicNavLinkSorter";
+import { cn } from "@/lib/utils";
 
-export default function Footer({ pages = [] }: { pages?: sortedLinksProps[] }) {
+export default function Footer({ pages = [], className }: { pages?: sortedLinksProps[]; className?: string }) {
   return (
-    <footer className="bg-muted border-t rounded-xl mt-10 lg:mt-20 shadow-sm">
+    <footer className={cn("bg-muted border-t rounded-xl mt-10 lg:mt-20 shadow-sm", className)}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <nav className="grid grid-cols-1  p-4 lg:grid-cols-3 gap-12 lg:gap-16">
           {/* CTAs Section */}
