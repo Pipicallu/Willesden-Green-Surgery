@@ -2,6 +2,7 @@ import AppearOnScrollWrapper from "../atoms/AppearOnScrollWrapper";
 import SvgBlobBg from "../atoms/SvgBlobBg";
 import SvgBlobMask from "../atoms/SvgBlobMask";
 import { SquareArrowUpRight } from "lucide-react";
+import { useId } from "react";
 
 export interface PageHeroProps {
   eyebrow?: string;
@@ -26,10 +27,12 @@ export default function PageHero({
   image,
   action,
 }: PageHeroProps) {
+  const titleId = useId();
+
   return (
     <section
       className="hero-section pt-10 sm:pt-14 md:pt-20"
-      aria-labelledby={title}
+      aria-labelledby={titleId}
     >
       <div
         className={`grid items-center gap-10 ${image ? "lg:grid-cols-[1fr_1.25fr]" : "grid-cols-1 mx-auto max-w-3xl"} lg:gap-12`}
@@ -40,7 +43,10 @@ export default function PageHero({
               {eyebrow}
             </p>
           )}
-          <h1 className="text-4xl leading-[1.1] tracking-hero sm:text-5xl lg:text-6xl">
+          <h1
+            id={titleId}
+            className="text-4xl leading-[1.1] tracking-hero sm:text-5xl lg:text-6xl"
+          >
             {title}
           </h1>
           {tagline && (

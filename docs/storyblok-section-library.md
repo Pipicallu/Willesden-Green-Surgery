@@ -83,8 +83,9 @@ and [Management API access tokens](https://www.storyblok.com/docs/concepts/acces
 
 ## First sections: new patients trial
 
-These are proposed block names and field contracts, not components already
-implemented or schemas already created in Storyblok.
+The presentation components and Storybook examples for these four sections now
+exist. Storyblok schema creation, adapters and the live new-patients migration
+remain separate steps; the existing route still renders its legacy CMS content.
 
 | Block name | Editor label | Content fields | Layout owned by the section |
 | --- | --- | --- | --- |
@@ -92,6 +93,42 @@ implemented or schemas already created in Storyblok.
 | `accordionSection` | Expandable list | Heading, introduction (optional), items with title and rich-text body | Full-width native details/summary list; matching plus/minus indicators; independent grouping per section. Suitable for FAQs. |
 | `cardGridSection` | Action cards | Heading (optional), introduction (optional), cards with title, description, optional icon and action | Cards stack on mobile and use a responsive grid on larger screens; button appearance and placement are fixed. Suitable for registration options. |
 | `resourcesSection` | Documents and links | Heading, introduction (optional), resources with title, optional description, resource kind and destination | Consistent document/video/link rows, readable labels and fixed responsive spacing. |
+
+### Current frontend components
+
+`PageHero`, `CardGridSection`, `AccordionSection` and `ResourcesSection` live in
+`src/components/organisms/`. Each owns its markup and renders child items inline;
+there are no nested section renderers or editor-controlled layout props.
+
+- The new sections use `eyebrow`, `title` and `subtitle` for their headings,
+  matching the naming style of `PageHero`. The CMS adapters can map the schema's
+  heading/introduction fields to those props.
+- `CardGridSection.cards` accepts objects with `id`, `title`, `description`, an
+  optional `icon: LucideIcon`, and optional `action: { label, link }`. Import the
+  component normally and pass it directly, for example `icon: Laptop`. Icons are
+  decorative inline SVGs with the section's fixed colour and size.
+- **Storyblok sections / AvailableIcons / All Icons** lists every icon in the
+  installed Lucide library. Its labelled search input filters names regardless of
+  case, spaces or hyphens. Hover a tile for its full name. Only this reference
+  story imports the entire collection.
+  The forthcoming CMS icon field should store a name such as `Laptop` (text or
+  single option), which its adapter resolves to a component. It is no longer an
+  image asset field.
+- `AccordionSection.items` accepts `id`, `title` and `body`. Native disclosures
+  allow one answer open per section; independent sections have independent groups.
+- `ResourcesSection.items` accepts `id`, `title`, optional `description`, `link`
+  and `kind` (`document`, `video`, `link`). Each complete resource row is a link.
+- Map a child block's Storyblok `_uid` to its frontend `id`; editors do not need
+  another ID field. Card descriptions and accordion bodies accept plain strings
+  or formatted React content. They do not parse raw HTML or Storyblok rich-text
+  JSON themselves; rich-text conversion belongs in the forthcoming CMS adapter.
+- The new sections need no client hydration when rendered by Astro. `useId`
+  supplies accessible heading IDs and native disclosure group names during SSR.
+
+In Storybook, open **Storyblok sections / NewPatients / Assembled Page** to see
+all four sections as siblings. The individual section stories cover omitted
+optional fields, formatted content, long labels and independent FAQ groups.
+Example destinations using `example.com` must be replaced during CMS integration.
 
 An action is a reusable **child block** with a label and Storyblok link field. It
 is only available in the action slots of sections/cards, not in the page's section
