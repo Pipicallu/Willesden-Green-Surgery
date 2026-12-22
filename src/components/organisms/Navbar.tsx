@@ -10,11 +10,12 @@ type NavbarProps = {
 };
 
 const navigationOrder = ["new-patients", "team"];
+const heroCardPages = new Set(["appointments", "prescriptions", "results"]);
 
 export default function Navbar({ pages = [] }: NavbarProps) {
   const navigationPages: sortedLinksProps[] = [
     ...pages
-      .filter((page) => page.slug !== "health-centre")
+      .filter((page) => page.slug !== "health-centre" && !heroCardPages.has(page.slug))
       .sort((a, b) => {
         const rank = (slug: string) => {
           const index = navigationOrder.indexOf(slug);

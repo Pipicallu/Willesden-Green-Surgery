@@ -47,7 +47,7 @@ export default function Footer({ pages = [], className }: { pages?: sortedLinksP
                 variant="default"
                 className="w-full sm:w-auto"
               >
-                <a href="/new-patients">Book Now</a>
+                <a href="/appointments">Book Now</a>
               </Button>
             </div>
           </div>

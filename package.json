@@ -11,6 +11,7 @@
     "build-storybook": "storybook build",
     "storyblok:cleanup": "node scripts/storyblok/cleanup.mjs",
     "storyblok:sections": "node scripts/storyblok/install-sections.mjs",
+    "storyblok:care-pages": "node scripts/storyblok/seed-care-pages.mjs",
     "test:storyblok": "node --test scripts/storyblok/*.test.mjs",
     "test": "vitest run --project unit",
     "test:watch": "vitest --project unit",

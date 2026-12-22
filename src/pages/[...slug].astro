@@ -8,7 +8,9 @@ export async function getStaticPaths() {
   const EXCLUDED_SLUGS = ["feedback", "new-patients", "team"];
 
   const storyblokApi = useStoryblokApi();
-  const { data } = await storyblokApi.get("cdn/links/");
+  const { data } = await storyblokApi.get("cdn/links/", {
+    version: import.meta.env.DEV ? "draft" : "published",
+  });
   const links = data.links;
 
   const paths = Object.keys(links)
