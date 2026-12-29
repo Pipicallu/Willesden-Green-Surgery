@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Interactive map showing all practice locations together. Hover over a pin for its address and opening hours, or tap on touch devices to reveal details and a Google Maps link. Desktop pin clicks open Google Maps directly. Uses the site colour palette.",
+          "Interactive map showing both practice locations. The branch switch sits above the address details and map. Details stack above the map on mobile; desktop uses two columns with the map 1.5 times as wide as the details. Click a branch or pin to select it; hover previews details and the explicit Google Maps link opens the place. The details never cover the map.",
       },
     },
   },
