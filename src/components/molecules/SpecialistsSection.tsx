@@ -126,7 +126,7 @@ export default function SpecialistsSection() {
   return (
     <section
       id="services"
-      className="mx-auto w-full max-w-6xl rounded-2xl bg-muted px-4 py-6 text-left sm:py-6 md:p-6 lg:p-8"
+      className="w-full rounded-lg bg-muted px-4 py-6 text-left sm:py-6 md:p-6 lg:px-8 lg:py-6"
       aria-labelledby="services-title"
     >
       <div className="font-serif text-2xl font-normal tracking-section leading-[1.1] md:text-section">

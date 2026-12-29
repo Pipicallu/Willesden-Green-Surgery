@@ -39,6 +39,8 @@ export default defineConfig({
         referralSection: "storyblok/ReferralSection",
         locationsSection: "storyblok/LocationsSection",
         noticeSection: "storyblok/NoticeSection",
+        ppgSection: "storyblok/PpgSection",
+        ppgMeetingSection: "storyblok/PpgMeetingSection",
       },
     }),
   ],

@@ -1,0 +1,12 @@
+---
+import { storyblokEditable } from "@storyblok/astro";
+import PpgSection from "@/components/organisms/PpgSection";
+
+const { blok } = Astro.props;
+---
+
+<PpgSection
+  client:visible={{ rootMargin: "200px" }}
+  editorAttributes={storyblokEditable(blok)}
+  nextMeeting={blok.nextMeeting}
+/>

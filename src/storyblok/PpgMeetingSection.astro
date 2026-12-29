@@ -1,0 +1,40 @@
+---
+import { createElement } from "react";
+import { storyblokEditable, type SbBlokData } from "@storyblok/astro";
+import NoticeSection from "@/components/organisms/NoticeSection";
+import { getStory } from "@/lib/storyblok";
+import { formatPpgMeeting } from "@/lib/ppg-meeting";
+import ppg from "@/data/ppg.json";
+
+const { blok } = Astro.props;
+const home = await getStory("home");
+const homeSection = home.content.body?.find(
+  (section: SbBlokData) => section.component === "ppgSection",
+);
+const meeting = formatPpgMeeting(homeSection?.nextMeeting);
+const body = createElement(
+  "div",
+  null,
+  createElement(
+    "p",
+    null,
+    meeting.dateTime
+      ? createElement("time", { dateTime: meeting.dateTime }, meeting.label)
+      : meeting.label,
+  ),
+  createElement(
+    "p",
+    null,
+    "To attend or find out more, ",
+    createElement("a", { href: `mailto:${ppg.email}` }, "email the PPG committee"),
+    ".",
+  ),
+);
+---
+
+<NoticeSection
+  editorAttributes={storyblokEditable(blok)}
+  title="Next PPG meeting"
+  body={body}
+  status="information"
+/>

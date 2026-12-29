@@ -10,12 +10,12 @@ type NavbarProps = {
 };
 
 const navigationOrder = ["new-patients", "team"];
-const heroCardPages = new Set(["appointments", "prescriptions", "results"]);
+const homeLinkedPages = new Set(["appointments", "prescriptions", "results", "ppg"]);
 
 export default function Navbar({ pages = [] }: NavbarProps) {
   const navigationPages: sortedLinksProps[] = [
     ...pages
-      .filter((page) => page.slug !== "health-centre" && !heroCardPages.has(page.slug))
+      .filter((page) => page.slug !== "health-centre" && !homeLinkedPages.has(page.slug))
       .sort((a, b) => {
         const rank = (slug: string) => {
           const index = navigationOrder.indexOf(slug);
@@ -68,7 +68,7 @@ export default function Navbar({ pages = [] }: NavbarProps) {
   };
 
   return (
-    <div className="pointer-events-none relative mx-auto flex w-full flex-col items-center justify-center max-xl:rounded-b-2xl max-xl:bg-white max-xl:shadow-md max-xl:shadow-primary/20 xl:w-auto">
+    <div className="pointer-events-none relative mx-auto flex w-full flex-col items-center justify-center max-xl:rounded-b-2xl max-xl:shadow-md max-xl:shadow-primary/20 xl:w-auto">
       {/* Contact details drop below the mobile nav and sit above it on desktop. */}
       <div className="pointer-events-auto order-2 w-full xl:order-1">
         <div
@@ -88,8 +88,8 @@ export default function Navbar({ pages = [] }: NavbarProps) {
                 max-xl:[contain:inline-size]
                 flex flex-col xl:flex-row w-full xl:items-center justify-between
                 gap-2 xl:gap-6 rounded-b-2xl xl:rounded-b-none xl:rounded-t-2xl
-                bg-white px-6 pb-6 pt-3 xl:bg-muted xl:py-2
-                small-label backdrop-blur-md
+                bg-white/60 px-6 pb-6 pt-3 xl:bg-muted/60 xl:py-2
+                small-label backdrop-blur-xl
               "
             >
               {/* Address */}
@@ -209,9 +209,9 @@ export default function Navbar({ pages = [] }: NavbarProps) {
     pointer-events-auto
     w-full xl:w-fit xl:max-w-[calc(100vw-2rem)]
     rounded-b-2xl ${isInformationExpanded ? "" : "xl:rounded-t-2xl"}
-    bg-card
+    bg-card/60
     xl:shadow-md xl:shadow-primary/20
-    backdrop-blur-md
+    backdrop-blur-xl
         `}
       >
         <div

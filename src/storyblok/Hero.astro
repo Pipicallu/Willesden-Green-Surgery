@@ -14,7 +14,7 @@ const doctorPhoto = "/smiling_doctor.png";
 const blobGradientId = `hero-blob-${blok._uid || "doctor"}`;
 const titleParts = String(blok.title || "").split(/(\bgreen\b)/i);
 const practiceHighlights = [
-  "NHS GP services",
+  "Multi award winning GP practice",
   "Online consultations 24/7",
   "Open on Saturdays",
 ];
@@ -22,12 +22,12 @@ const cardDescriptions: Record<string, string> = {
   "Book an appointment": "Arrange a consultation with our practice team.",
   "Order prescription":
     "Request a repeat prescription for your regular medication.",
-  "Check results": "Find out how to access your latest test results.",
+  "Check your results": "Find out how to access your latest test results.",
 };
 const cardIcons: Record<string, LucideIcon> = {
   "Book an appointment": Stethoscope,
   "Order prescription": Pill,
-  "Check results": FileCheck2,
+  "Check your results": FileCheck2,
 };
 type Card = {
   heading?: string;
@@ -37,10 +37,10 @@ type Card = {
 ---
 
 <section
-  class="hero relative isolate px-4 pb-10 pt-8 md:pt-12 lg:pb-20"
+  class="hero relative isolate pb-10 pt-8 md:pt-12 lg:pb-15"
   {...storyblokEditable(blok)}
 >
-  <div class="mx-auto max-w-6xl space-y-6">
+  <div class="w-full space-y-6">
     <div class="grid grid-cols-1 items-center gap-8 md:min-h-[520px] md:grid-cols-2 md:gap-12">
       <div class="relative z-10 min-w-0 space-y-6 text-left">
         <h1 class="text-center text-5xl leading-[1.1] sm:text-left md:text-7xl">
@@ -73,10 +73,10 @@ type Card = {
         )}
         <ul
           aria-label="Practice highlights"
-          class="flex flex-wrap lg:flex-row gap-3 overflow-x-auto pt-2 text-base"
+          class="flex flex-wrap lg:flex-row gap-3 pt-2 text-base"
         >
           {practiceHighlights.map((highlight) => (
-            <li class="flex shrink-0 items-center gap-2 whitespace-nowrap">
+            <li class="flex max-w-full items-start gap-2 sm:items-center">
               <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-icon-background text-icon">
                 <Check
                   className="size-4"
@@ -84,7 +84,7 @@ type Card = {
                   aria-hidden="true"
                 />
               </span>
-              <span>{highlight}</span>
+              <span class="min-w-0">{highlight}</span>
             </li>
           ))}
         </ul>
@@ -125,25 +125,29 @@ type Card = {
 
     <div class="relative z-10 grid gap-6 md:grid-cols-3">
       {blok.cards?.map((card: Card) => {
+        const heading =
+          card.heading?.trim().toLowerCase() === "check results"
+            ? "Check your results"
+            : card.heading;
         const description =
-          card.description || cardDescriptions[card.heading || ""];
-        const Icon = cardIcons[card.heading || ""] || Stethoscope;
+          card.description || cardDescriptions[heading || ""];
+        const Icon = cardIcons[heading || ""] || Stethoscope;
         return (
           <a
             href={card.link || "#"}
             data-slot="link"
-            class="group flex flex-col items-start gap-3 rounded-2xl border bg-card p-4 md:p-6 text-left shadow-lg transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            class="group flex items-center gap-3 rounded-lg border bg-card p-4 md:flex-col md:items-start md:p-6 text-left shadow-lg transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
           >
-            <div class="flex flex-row gap-3 md:flex-col">
+            <div class="flex min-w-0 flex-1 items-center gap-3 md:w-full md:flex-none md:flex-col md:items-start">
               <Icon
                 className="size-6 md:size-8 shrink-0 text-icon"
                 aria-hidden="true"
               />
-              <h2 class="card-title">{card.heading}</h2>
+              <h2 class="font-sans text-base font-normal leading-snug tracking-normal md:text-card-title md:font-semibold">{heading}</h2>
             </div>
-            <div class="flex w-full items-end gap-4">
+            <div class="flex shrink-0 items-end justify-end gap-4 md:w-full">
               {description && (
-                <p class="min-w-0 flex-1 leading-[1.5] md:leading-[2] text-muted-foreground">
+                <p class="hidden min-w-0 flex-1 leading-[1.5] md:block md:leading-[2] text-muted-foreground">
                   {description}
                 </p>
               )}

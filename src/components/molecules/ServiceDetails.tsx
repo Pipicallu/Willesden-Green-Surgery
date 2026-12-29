@@ -20,7 +20,7 @@ export default function ServiceDetails({
       role="region"
       aria-labelledby={triggerId ?? "service-details-heading"}
       tabIndex={-1}
-      className="mt-6 scroll-mt-40 rounded-2xl border border-primary/10 bg-card p-4 font-sans text-base font-normal leading-normal tracking-normal sm:p-6"
+      className="mt-6 scroll-mt-40 rounded-lg border border-primary/10 bg-card p-4 font-sans text-base font-normal leading-normal tracking-normal sm:p-6"
     >
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 space-y-2">
@@ -67,13 +67,13 @@ export default function ServiceDetails({
                   alt={clinician.name}
                   ratio="portrait"
                   fit="cover"
-                  radius="xl"
+                  radius="lg"
                   shadow="none"
                   style={{ aspectRatio: "4 / 5" }}
                   className="max-w-48 border-0 bg-muted [&_img]:object-top sm:max-w-none"
                 />
               ) : (
-                <div className="flex aspect-[4/5] max-w-48 flex-col items-center justify-center gap-3 rounded-xl bg-muted p-4 text-center sm:max-w-none">
+                <div className="flex aspect-[4/5] max-w-48 flex-col items-center justify-center gap-3 rounded-lg bg-muted p-4 text-center sm:max-w-none">
                   <UserRound className="size-12 text-icon" aria-hidden="true" />
                   <span className="text-sm text-muted-foreground">
                     Photo to be confirmed
@@ -93,7 +93,7 @@ export default function ServiceDetails({
           ))}
         </div>
       ) : (
-        <div className="mt-5 space-y-2 rounded-xl bg-muted p-5">
+        <div className="mt-5 space-y-2 rounded-lg bg-muted p-5">
           <p className="font-semibold text-foreground">Details to be confirmed.</p>
           <p className="text-base leading-relaxed text-muted-foreground">
             Please contact the practice for more information about this service.
@@ -108,7 +108,7 @@ export default function ServiceDetails({
           size="lg"
           className="h-auto min-h-11 px-5 py-2.5"
         >
-          Contact the practice
+          Request an appointment
         </Button>
       </div>
     </section>

@@ -11,6 +11,9 @@ import NumberCounter from "@/components/atoms/NumberCounter";
 import MapSection from "@/components/organisms/MapSection";
 import SpecialistsSection from "@/components/molecules/SpecialistsSection";
 const story = await getStory("home");
+const ppgSection = story.content.body?.find(
+  (blok: SbBlokData) => blok.component === "ppgSection",
+);
 ---
 
 <script>
@@ -19,205 +22,265 @@ const story = await getStory("home");
   gsap.registerPlugin(ScrollTrigger);
   const matchMedia = gsap.matchMedia();
   const teamVid = document.querySelectorAll(".team-vid")[0];
-  matchMedia.add("(max-width: 639px)", () => {
-    gsap.to(teamVid, {
-      scrollTrigger: {
-        trigger: teamVid,
-        toggleActions: "play reverse play reverse",
-      },
-      scale: 1.1,
-      overflowY: "hidden",
-      marginTop: "16px",
-      marginBottom: "16px",
-    });
-  });
+  matchMedia.add(
+    "(max-width: 639px) and (prefers-reduced-motion: no-preference)",
+    () => {
+      gsap.to(teamVid, {
+        scrollTrigger: {
+          trigger: teamVid,
+          toggleActions: "play reverse play reverse",
+        },
+        scale: 1.1,
+        duration: 0.425,
+        overflowY: "hidden",
+        marginTop: "16px",
+        marginBottom: "16px",
+      });
+    },
+  );
 </script>
 
 <Layout>
-  <!-- Hero Section - From Storyblok -->
-  {story.content.body
-    ?.filter((blok: SbBlokData) => blok.component === "Hero")
-    .map((blok: SbBlokData) => (
-      <StoryblokComponent blok={blok} />
-    ))}
+  <main class="w-full">
+    <!-- Hero Section - From Storyblok -->
+    {story.content.body
+      ?.filter((blok: SbBlokData) => blok.component === "Hero")
+      .map((blok: SbBlokData) => (
+        <StoryblokComponent blok={blok} />
+      ))}
 
-  <!-- Accurx Section -->
-  <section
-    class="relative z-10 px-4 pt-0 py-10 md:px-0 md:py-10 lg:py-20"
-    aria-labelledby="contact-online-title"
-  >
-    <div class="bg-accent mx-auto rounded-2xl p-6 shadow-md sm:p-8 lg:p-10">
-      <div class="flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
-        <div class="max-w-2xl space-y-3 text-center sm:text-left">
-          <h2 id="contact-online-title" class="sr-only">
-            Contact us online
+    <!-- Accurx Section -->
+    <section
+      class="relative z-10 pt-0 py-10 md:py-10 lg:py-15"
+      aria-labelledby="contact-online-title"
+    >
+      <div class="bg-accent mx-auto rounded-lg p-6 shadow-md sm:p-8 lg:p-10">
+        <div class="flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+          <div class="max-w-2xl space-y-3 text-center sm:text-left">
+            <h2 id="contact-online-title" class="sr-only">
+              Contact us online
+            </h2>
+            <p class="small-label uppercase tracking-[0.18em] text-foreground">
+              Contact the practice
+            </p>
+            <h3 class="card-title leading-snug text-foreground">
+              Submit an online consultation
+            </h3>
+            <p class="text-muted-foreground">
+              Available 24 hours, 7 days a week for appointments, sick notes and
+              administrative issues
+            </p>
+          </div>
+
+          <Button
+            href="https://accurx.nhs.uk/patient-initiated/E84702"
+            size="lg"
+            variant="outline"
+            className="h-auto min-h-14 w-full flex-col gap-1 border-secondary bg-card px-5 py-3 text-link hover:bg-muted hover:text-foreground sm:w-fit sm:flex-row sm:gap-3 lg:shrink-0"
+          >
+            <span>Start an online request</span>
+            <img src="/accurx-logo.png" alt="Accurx" class="h-5 w-auto" />
+          </Button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section
+      class="rounded-lg bg-muted px-4 py-6 sm:py-10 md:px-10 lg:py-15"
+      aria-labelledby="statistics-title"
+    >
+      <div class="w-full">
+        <div class="mb-4 space-y-2 text-center sm:mb-12 sm:space-y-2 sm:text-left md:text-center">
+          <h2 id="statistics-title" class="text-section">
+            Our impact in numbers
           </h2>
-          <p class="small-label uppercase tracking-[0.18em] text-foreground">
-            Contact the practice
-          </p>
-          <h3 class="card-title leading-snug text-foreground">
-            Submit an online consultation
-          </h3>
-          <p class="text-muted-foreground">
-            Available 27h 7d for appointments, sick notes and administrative
-            issues
-          </p>
-        </div>
-
-        <Button
-          href="https://accurx.nhs.uk/patient-initiated/E84702"
-          size="lg"
-          variant="outline"
-          className="h-auto min-h-14 w-full flex-col gap-1 border-secondary bg-card px-5 py-3 text-link hover:bg-muted hover:text-foreground sm:w-fit sm:flex-row sm:gap-3 lg:shrink-0"
-        >
-          <span>Start an online request</span>
-          <img src="/accurx-logo.png" alt="Accurx" class="h-5 w-auto" />
-        </Button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Statistics Section -->
-  <section
-    class="rounded-lg bg-muted px-4 py-6 sm:py-10 md:px-10 lg:py-20"
-    aria-labelledby="statistics-title"
-  >
-    <div class="max-w-6xl mx-auto">
-      <div class="mb-4 space-y-2 text-center sm:mb-12 sm:space-y-4 sm:text-left md:text-center">
-        <h2 id="statistics-title" class="text-section">
-          Our impact in numbers
-        </h2>
-        <p class="hidden text-muted-foreground sm:block">
-          Committed to doing our best for the local Willesden Green community.
-        </p>
-      </div>
-      <div class="grid grid-cols-2 gap-2 sm:gap-8 lg:grid-cols-3">
-        <div class="flex flex-col items-start gap-1.5 rounded-lg border border-border bg-card p-3 text-left shadow-sm sm:block sm:space-y-4 sm:p-8">
-          <NumberCounter
-            client:visible
-            target={24}
-            suffix="/7"
-            className="text-3xl font-bold leading-none tabular-nums text-foreground sm:text-5xl"
-          />
-          <h3 class="font-sans text-sm font-semibold leading-snug tracking-normal sm:text-card-title sm:leading-[1.3]">
-            Online Consultation Access
-          </h3>
           <p class="hidden text-muted-foreground sm:block">
-            That we never switch off
+            Committed to doing our best for the local Willesden Green community.
           </p>
         </div>
-        <div class="flex flex-col items-start gap-1.5 rounded-lg border border-border bg-card p-3 text-left shadow-sm sm:block sm:space-y-4 sm:p-8">
-          <NumberCounter
-            client:visible
-            duration={2000}
-            target={80}
-            suffix="%"
-            className="text-3xl font-bold leading-none tabular-nums text-foreground sm:text-5xl"
-          />
-          <h3 class="font-sans text-sm font-semibold leading-snug tracking-normal sm:text-card-title sm:leading-[1.3]">
-            More GP Appointments
-          </h3>
-          <p class="hidden text-muted-foreground sm:block">
-            Per patient compared to the national average
-          </p>
-        </div>
-        <div class="flex flex-col items-start gap-1.5 rounded-lg border border-border bg-card p-3 text-left shadow-sm sm:block sm:space-y-4 sm:p-8">
-          <NumberCounter
-            client:visible
-            target={90}
-            suffix="%"
-            className="text-3xl font-bold leading-none tabular-nums text-foreground sm:text-5xl"
-          />
-          <h3 class="font-sans text-sm font-semibold leading-snug tracking-normal sm:text-card-title sm:leading-[1.3]">
-            Good Patient Rating
-          </h3>
-          <p class="hidden text-muted-foreground sm:block">
-            In the national GP patient survey. One of the highest in England.
-          </p>
-        </div>
-        <div class="flex flex-col items-start gap-1.5 rounded-lg border border-border bg-card p-3 text-left shadow-sm sm:block sm:space-y-4 sm:p-8">
-          <NumberCounter
-            client:visible
-            reverse
-            target={2}
-            suffix=" min"
-            className="text-3xl font-bold leading-none tabular-nums text-foreground sm:text-5xl"
-          />
-          <h3 class="font-sans text-sm font-semibold leading-snug tracking-normal sm:text-card-title sm:leading-[1.3]">
-            Average Call Wait
-          </h3>
-          <p class="hidden text-muted-foreground sm:block">
-            With callback options
-          </p>
-        </div>
-        <div class="flex flex-col items-start gap-1.5 rounded-lg border border-border bg-card p-3 text-left shadow-sm sm:block sm:space-y-4 sm:p-8">
-          <NumberCounter
-            client:visible
-            reverse
-            target={1}
-            suffix="st"
-            className="text-3xl font-bold leading-none tabular-nums text-foreground sm:text-5xl"
-          />
-          <h3 class="font-sans text-sm font-semibold leading-snug tracking-normal sm:text-card-title sm:leading-[1.3]">
-            Ultrasound Guided Surgery
-          </h3>
-          <p class="hidden text-muted-foreground sm:block">
-            First GP practice in the UK to provide this service
-          </p>
-        </div>
-        <div class="flex flex-col items-start gap-1.5 rounded-lg border border-border bg-card p-3 text-left shadow-sm sm:block sm:space-y-4 sm:p-8">
-          <NumberCounter
-            client:visible
-            target={65}
-            suffix="%"
-            className="text-3xl font-bold leading-none tabular-nums text-foreground sm:text-5xl"
-          />
-          <h3 class="font-sans text-sm font-semibold leading-snug tracking-normal sm:text-card-title sm:leading-[1.3]">
-            Early Cancer Detection
-          </h3>
-          <p class="hidden text-muted-foreground sm:block">
-            5 year rolling rate, one of the highest in London.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!--Team video section-->
-  <section class="py-10 lg:py-20">
-    <div class="max-w-6xl mx-auto">
-      <div class="team-vid relative group rounded-lg shadow-lg cursor-pointer transition-all duration-500 ease-in-out lg:hover:scale-150 lg:hover:my-24">
-        <video autoplay loop muted playsinline class="w-full rounded-lg">
-          <source src="/team.mp4" type="video/mp4" />
-        </video>
-        <div class="absolute inset-0 bg-primary/25 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-lg">
-          <div class="absolute inset-0 flex items-center justify-center opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-500">
-            <Button
-              client:load
-              size="lg"
-              className="pointer-events-auto text-primary-foreground text-base px-8"
+        <div class="grid grid-cols-2 gap-2 sm:gap-8 lg:grid-cols-3">
+          <div class="flex flex-col items-start gap-1.5 rounded-lg border border-border bg-card p-3 text-left shadow-sm sm:gap-4 sm:p-8">
+            <NumberCounter
+              client:visible
+              target={24}
+              suffix="/7"
+              className="text-3xl font-bold leading-none tabular-nums text-foreground sm:text-5xl"
+            />
+            <h3 class="font-sans text-sm font-semibold leading-snug tracking-normal sm:text-card-title sm:leading-[1.3]">
+              Online Consultation Access
+            </h3>
+            <p class="hidden text-muted-foreground sm:block">
+              That we never switch off
+            </p>
+            <a
+              href="https://accurx.nhs.uk/patient-initiated/E84702"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="See more about online consultation access"
+              class="mt-auto inline-flex min-h-11 items-center text-sm font-semibold text-link underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:text-base"
             >
-              <a href="/team">Meet the Team</a>
-            </Button>
+              See more
+            </a>
+          </div>
+          <div class="flex flex-col items-start gap-1.5 rounded-lg border border-border bg-card p-3 text-left shadow-sm sm:gap-4 sm:p-8">
+            <NumberCounter
+              client:visible
+              duration={2000}
+              target={80}
+              suffix="%"
+              className="text-3xl font-bold leading-none tabular-nums text-foreground sm:text-5xl"
+            />
+            <h3 class="font-sans text-sm font-semibold leading-snug tracking-normal sm:text-card-title sm:leading-[1.3]">
+              More GP Appointments
+            </h3>
+            <p class="hidden text-muted-foreground sm:block">
+              Per patient compared to the national average
+            </p>
+            <a
+              href="https://localgps.co.uk/london/willesden-green-surgery"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="See more about GP appointment availability"
+              class="mt-auto inline-flex min-h-11 items-center text-sm font-semibold text-link underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:text-base"
+            >
+              See more
+            </a>
+          </div>
+          <div class="flex flex-col items-start gap-1.5 rounded-lg border border-border bg-card p-3 text-left shadow-sm sm:gap-4 sm:p-8">
+            <NumberCounter
+              client:visible
+              target={90}
+              suffix="%"
+              className="text-3xl font-bold leading-none tabular-nums text-foreground sm:text-5xl"
+            />
+            <h3 class="font-sans text-sm font-semibold leading-snug tracking-normal sm:text-card-title sm:leading-[1.3]">
+              Good Patient Rating
+            </h3>
+            <p class="hidden text-muted-foreground sm:block">
+              In the national GP patient survey. One of the highest in England.
+            </p>
+            <a
+              href="https://www.gp-patient.co.uk/patientexperience/results?code=E84702"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="See more about the patient survey rating"
+              class="mt-auto inline-flex min-h-11 items-center text-sm font-semibold text-link underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:text-base"
+            >
+              See more
+            </a>
+          </div>
+          <div class="flex flex-col items-start gap-1.5 rounded-lg border border-border bg-card p-3 text-left shadow-sm sm:gap-4 sm:p-8">
+            <NumberCounter
+              client:visible
+              reverse
+              target={2}
+              suffix=" min"
+              className="text-3xl font-bold leading-none tabular-nums text-foreground sm:text-5xl"
+            />
+            <h3 class="font-sans text-sm font-semibold leading-snug tracking-normal sm:text-card-title sm:leading-[1.3]">
+              Average Call Wait
+            </h3>
+            <p class="hidden text-muted-foreground sm:block">
+              With callback options
+            </p>
+          </div>
+          <div class="flex flex-col items-start gap-1.5 rounded-lg border border-border bg-card p-3 text-left shadow-sm sm:gap-4 sm:p-8">
+            <span class="text-3xl font-bold leading-none tabular-nums text-foreground sm:text-5xl">
+              1st
+            </span>
+            <h3 class="font-sans text-sm font-semibold leading-snug tracking-normal sm:text-card-title sm:leading-[1.3]">
+              GP Practice in the UK
+            </h3>
+            <p class="hidden text-muted-foreground sm:block">
+              To be awarded GP of the Year at both the GP Awards and HSJ Awards
+              2026
+            </p>
+            <a
+              href="https://www.kilburntimes.co.uk/news/26761163.brent-gp-surgery-wins-2026-hsj-primary-care-provider-award/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="See more about the GP of the Year awards in 2026"
+              class="mt-auto inline-flex min-h-11 items-center text-sm font-semibold text-link underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:text-base"
+            >
+              See more
+            </a>
+          </div>
+          <div class="flex flex-col items-start gap-1.5 rounded-lg border border-border bg-card p-3 text-left shadow-sm sm:gap-4 sm:p-8">
+            <NumberCounter
+              client:visible
+              target={65}
+              suffix="%"
+              className="text-3xl font-bold leading-none tabular-nums text-foreground sm:text-5xl"
+            />
+            <h3 class="font-sans text-sm font-semibold leading-snug tracking-normal sm:text-card-title sm:leading-[1.3]">
+              Early Cancer Detection
+            </h3>
+            <p class="hidden text-muted-foreground sm:block">
+              5 year rolling rate, one of the highest in London.
+            </p>
+            <a
+              href="https://edgehealth.shinyapps.io/RMP_pop_health/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="See more about early cancer detection"
+              class="mt-auto inline-flex min-h-11 items-center text-sm font-semibold text-link underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:text-base"
+            >
+              See more
+            </a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-  <!-- Specialists section -->
-  <SpecialistsSection client:load />
-  <!-- Map Section -->
-  <MapSection client:load />
-  <!-- Carousel Section -->
-  <section class="bg-muted py-10 lg:py-20 overflow-hidden border-rounded rounded-lg">
-    <div class="max-w-6xl mx-auto">
-      <div class="px-4 text-center sm:text-left md:px-0 md:text-center space-y-4 mb-12">
-        <h2 class="text-section">Our accreditations and awards</h2>
-        <p class="text-muted-foreground">
-          The commitments and recognition behind our practice
-        </p>
+    </section>
+
+    <!--Team video section-->
+    <section class="py-10 lg:py-15">
+      <div class="w-full">
+        <a
+          href="/team"
+          aria-label="Meet the team"
+          class="team-vid relative group block rounded-lg shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring lg:transition-[transform,scale,margin] lg:duration-[425ms] lg:ease-in-out lg:hover:scale-150 lg:hover:my-18 motion-reduce:transition-none"
+        >
+          <video
+            autoplay
+            loop
+            muted
+            playsinline
+            aria-hidden="true"
+            class="pointer-events-none w-full rounded-lg"
+          >
+            <source src="/team.mp4" type="video/mp4" />
+          </video>
+          <div
+            aria-hidden="true"
+            class="absolute inset-0 bg-primary/25 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100 transition-opacity duration-[425ms] pointer-events-none rounded-lg"
+          >
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="rounded-full bg-primary px-8 py-3 text-base font-semibold text-primary-foreground">
+                Meet the Team
+              </span>
+            </div>
+          </div>
+        </a>
       </div>
-      <AutoCarousel client:load />
-    </div>
-  </section>
+    </section>
+    <!-- Specialists section -->
+    <SpecialistsSection client:load />
+    <!-- Map Section -->
+    <MapSection client:load />
+    <!-- Patient Participation Group -->
+    {ppgSection && <StoryblokComponent blok={ppgSection} />}
+    <!-- Carousel Section -->
+    <section class="bg-muted py-10 lg:py-15 overflow-hidden border-rounded rounded-lg">
+      <div class="w-full">
+        <div class="px-4 text-center sm:text-left md:px-0 md:text-center space-y-4 mb-12">
+          <h2 class="text-section">Our accreditations and awards</h2>
+          <p class="text-muted-foreground">
+            The commitments and recognition behind our practice
+          </p>
+        </div>
+        <AutoCarousel client:load />
+      </div>
+    </section>
+  </main>
 </Layout>

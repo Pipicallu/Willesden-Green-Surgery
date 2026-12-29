@@ -84,22 +84,6 @@ const serviceDefinitions: Omit<Service, "href">[] = [
     ],
   },
   {
-    id: "dietitian",
-    label: "Dietitian",
-    name: "Personal dietitian",
-    title: "a dietitian?",
-    description: "Meet the practice’s dietitian.",
-    sourceUrl: "https://www.willesdengreensurgery.nhs.uk/dietitian",
-    clinicians: [
-      {
-        name: "Amelia Lye",
-        role: "Dietitian",
-        bio: "Amelia Lye supports patients with weight management, diabetes, eating disorders and general nutrition. As the practice’s dietitian, she helps people explore dietary approaches and make informed choices about their food and nutritional needs.",
-        sourceUrl: "https://www.willesdengreensurgery.nhs.uk/dietitian",
-      },
-    ],
-  },
-  {
     id: "minor-skin-surgery",
     label: "Minor skin surgery",
     name: "Minor skin surgery",
@@ -114,6 +98,30 @@ const serviceDefinitions: Omit<Service, "href">[] = [
     title: "diabetes advice?",
     description: "Clinician details and service information to be confirmed.",
     clinicians: [],
+  },
+  {
+    id: "gynaecology",
+    label: "Gynaecology",
+    name: "Gynaecology",
+    title: "gynaecology advice?",
+    description: "Contact the practice for information about gynaecology appointments.",
+    clinicians: [],
+  },
+  {
+    id: "dietitian",
+    label: "Dietitian",
+    name: "Personal dietitian",
+    title: "a dietitian?",
+    description: "Meet the practice’s dietitian.",
+    sourceUrl: "https://www.willesdengreensurgery.nhs.uk/dietitian",
+    clinicians: [
+      {
+        name: "Amelia Lye",
+        role: "Dietitian",
+        bio: "Amelia Lye supports patients with weight management, diabetes, eating disorders and general nutrition. As the practice’s dietitian, she helps people explore dietary approaches and make informed choices about their food and nutritional needs.",
+        sourceUrl: "https://www.willesdengreensurgery.nhs.uk/dietitian",
+      },
+    ],
   },
 ];
 
