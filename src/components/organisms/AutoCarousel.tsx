@@ -7,6 +7,20 @@ import {
 
 const images = [
   {
+    src: "/GPA-Winner-tiles.png",
+    alt: "General Practice Awards 2026 winner: Willesden Green Surgery, General Practice Team of the Year",
+    caption: "Winner: General Practice Team of the Year 2026.",
+    width: 2400,
+    height: 2400,
+  },
+  {
+    src: "/hsj-awards-2026_winners.png",
+    alt: "HSJ Awards 2026 winner: Primary Care Provider of the Year",
+    caption: "Winner: Primary Care Provider of the Year, HSJ Awards 2026.",
+    width: 1200,
+    height: 627,
+  },
+  {
     src: "/living-wage-employer.png",
     alt: "Living Wage Employer logo",
     caption: "Proud to be a Living Wage Employer.",
