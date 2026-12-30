@@ -1,0 +1,40 @@
+---
+import { ArrowLeft } from "lucide-react";
+import { renderRichText, storyblokEditable } from "@storyblok/astro";
+import Layout from "@/layouts/Layout.astro";
+import { normalizeNewsStory } from "@/lib/news";
+import { newsImageUrl } from "@/lib/news-image";
+
+const { blok, storyMeta } = Astro.props;
+const article = normalizeNewsStory({
+  id: storyMeta?.id || blok._uid,
+  full_slug: storyMeta?.full_slug || Astro.params.slug || "",
+  first_published_at: storyMeta?.first_published_at,
+  created_at: storyMeta?.created_at,
+  content: blok,
+});
+const body = blok.body && typeof blok.body === "object" ? renderRichText(blok.body) : "";
+const description = blok.seoDescription || blok.summary;
+const date = article?.publishedAt && new Intl.DateTimeFormat("en-GB", {
+  day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London",
+}).format(new Date(article.publishedAt));
+---
+
+<Layout sectionPage title={blok.seoTitle || `${blok.title} | Willesden Green Surgery`} description={description}>
+  <main class="px-6 py-8 sm:px-8 sm:py-12">
+    <article {...storyblokEditable(blok)} class="mx-auto max-w-4xl">
+      <a href="/news" class="mb-6 inline-flex min-h-11 items-center gap-2 rounded-sm font-semibold text-link underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"><ArrowLeft className="size-5" aria-hidden="true" /> All practice news</a>
+      <header class="space-y-4 text-center sm:text-left">
+        {date && <time datetime={article?.publishedAt} class="text-subtle text-primary/80">{date}</time>}
+        <h1>{blok.title}</h1>
+        <p class="text-primary/80">{blok.summary}</p>
+      </header>
+      {article?.image && (
+        <img src={newsImageUrl(article.image.src, 1400)} alt={article.image.alt} width={article.image.width || 1200} height={article.image.height || 800} fetchpriority="high" class="my-8 max-h-[32rem] w-full rounded-lg bg-muted object-contain" />
+      )}
+      <div class="mt-8 text-primary/90 [overflow-wrap:anywhere] [&_a]:text-link [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mb-4 [&_h2]:mt-8 [&_h3]:mb-3 [&_h3]:mt-6 [&_li+li]:mt-2 [&_ol]:my-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_p+p]:mt-4 [&_ul]:my-4 [&_ul]:list-disc [&_ul]:pl-6">
+        {body ? <div set:html={body} /> : typeof blok.body === "string" && <p>{blok.body}</p>}
+      </div>
+    </article>
+  </main>
+</Layout>

@@ -41,6 +41,7 @@ export default defineConfig({
         noticeSection: "storyblok/NoticeSection",
         ppgSection: "storyblok/PpgSection",
         ppgMeetingSection: "storyblok/PpgMeetingSection",
+        newsArticle: "storyblok/NewsArticle",
       },
     }),
   ],

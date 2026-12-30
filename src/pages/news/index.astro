@@ -1,0 +1,44 @@
+---
+import { ArrowRight, Newspaper } from "lucide-react";
+import Layout from "@/layouts/Layout.astro";
+import PageHero from "@/components/organisms/PageHero";
+import { getNewsPreviews } from "@/lib/news";
+import { newsImageUrl } from "@/lib/news-image";
+
+const articles = await getNewsPreviews();
+const description = "The latest news, achievements and updates from Willesden Green Surgery.";
+const displayDate = (date: string) => new Intl.DateTimeFormat("en-GB", {
+  day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London",
+}).format(new Date(date));
+---
+
+<Layout sectionPage title="Practice news | Willesden Green Surgery" description={description}>
+  <main>
+    <PageHero title="Practice news" subtitle={description} />
+    <section aria-label="News articles" class="rounded-lg bg-muted px-6 py-8 sm:px-8 sm:py-10">
+      {articles.length ? (
+        <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {articles.map((article) => (
+            <li class="min-w-0">
+              <article class="h-full">
+                <a href={article.href} class="group flex h-full flex-col overflow-hidden rounded-lg bg-card text-foreground transition-colors hover:bg-accent/40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
+                  {article.image ? (
+                    <img src={newsImageUrl(article.image.src, 640)} alt={article.image.alt} width="640" height="400" loading="lazy" decoding="async" class="aspect-[8/5] w-full bg-muted object-contain" />
+                  ) : (
+                    <div class="flex aspect-[8/5] items-center justify-center bg-accent" aria-hidden="true"><Newspaper className="size-12 text-icon" strokeWidth={1.5} /></div>
+                  )}
+                  <div class="flex flex-1 flex-col gap-3 p-6">
+                    {article.publishedAt && <time datetime={article.publishedAt} class="text-subtle text-primary/80">{displayDate(article.publishedAt)}</time>}
+                    <h2 class="card-title [overflow-wrap:anywhere]">{article.title}</h2>
+                    <p class="text-primary/80">{article.summary}</p>
+                    <span class="mt-auto inline-flex min-h-11 items-center gap-2 font-semibold text-link">Read article <ArrowRight className="size-5" aria-hidden="true" /></span>
+                  </div>
+                </a>
+              </article>
+            </li>
+          ))}
+        </ul>
+      ) : <p class="rounded-lg bg-card p-6">Practice updates will appear here.</p>}
+    </section>
+  </main>
+</Layout>

@@ -23,6 +23,7 @@ export type sortedLinksProps = {
 
 const formatSlugToName = (slug: string) => {
   return slug
+    .replace(/\/+$/, "")
     .split("/")
     .slice(-1)[0]
     .split("-")

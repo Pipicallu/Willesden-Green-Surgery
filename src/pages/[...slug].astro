@@ -21,6 +21,8 @@ export async function getStaticPaths() {
       if (link.is_folder) return false;
       // Exclude the home page
       if (link.slug === "home" || link.slug === "") return false;
+      // The news archive has its own page; article routes still use this renderer.
+      if (link.slug.replace(/\/+$/, "") === "news") return false;
       // Exclude dedicated static pages (check top-level segment only)
       const topSegment = link.slug.split("/")[0];
       if (EXCLUDED_SLUGS.includes(topSegment)) return false;
@@ -48,4 +50,4 @@ const { data } = await storyblokApi.get(`cdn/stories/${slug}`, {
 const story = data.story;
 ---
 
-<StoryblokComponent blok={story.content} />
+<StoryblokComponent blok={story.content} storyMeta={{ id: story.id, full_slug: story.full_slug, first_published_at: story.first_published_at, created_at: story.created_at }} />

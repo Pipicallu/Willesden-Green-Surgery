@@ -1,16 +1,20 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Dialog } from "radix-ui";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { logo } from "@/assets/logo";
 import { Button } from "@/components/atoms/button";
 import { type sortedLinksProps } from "@/lib/dynamicNavLinks/dynamicNavLinkSorter";
+import NewsPreviewList from "@/components/molecules/NewsPreviewList";
+import type { NewsPreview } from "@/lib/news";
 
 type MobileNavigationProps = {
   pages: sortedLinksProps[];
+  newsArticles?: NewsPreview[];
 };
 
-export default function MobileNavigation({ pages }: MobileNavigationProps) {
+export default function MobileNavigation({ pages, newsArticles = [] }: MobileNavigationProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const newsTitleId = useId();
 
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 1280px)");
@@ -156,6 +160,18 @@ export default function MobileNavigation({ pages }: MobileNavigationProps) {
                 Register New Patient
               </a>
             </Button>
+            <section aria-labelledby={newsTitleId} className="mt-8 space-y-4">
+              <h2 id={newsTitleId} className="text-subsection tracking-subsection">Practice news</h2>
+              {newsArticles.length > 0 && <NewsPreviewList articles={newsArticles.slice(0, 2)} onNavigate={closeMenu} />}
+              <a
+                href="/news"
+                onClick={closeMenu}
+                className="inline-flex min-h-11 items-center gap-2 rounded-sm text-link underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+              >
+                <span>All practice news</span>
+                <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+              </a>
+            </section>
           </nav>
         </Dialog.Content>
       </Dialog.Portal>

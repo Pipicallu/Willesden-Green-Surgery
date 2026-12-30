@@ -85,6 +85,13 @@ const mockLinks = {
 };
 
 describe("dynamicNavLinkSorter", () => {
+  it("keeps folder labels when Storyblok returns a trailing slash", () => {
+    const folder = { ...Object.values(mockLinks.links)[0], id: 90, uuid: "news", slug: "news/", parent_id: null, is_folder: true };
+    const article = { ...folder, id: 91, uuid: "article", slug: "news/practice-update", parent_id: 90, is_folder: false };
+    const result = dynamicNavLinkSorter({ news: folder, article });
+    expect(result[0].name).toBe("News");
+    expect(result[0].childLinks?.[0].name).toBe("Practice Update");
+  });
   it("nests child links under their parent", () => {
     const result = dynamicNavLinkSorter(mockLinks.links);
     console.log(result);

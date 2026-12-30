@@ -4,10 +4,13 @@ import "../styles/global.css";
 import Navbar from "@/components/organisms/Navbar";
 import Footer from "@/components/organisms/Footer";
 import FloatingActionButton from "@/components/organisms/FloatingActionButton";
+import PracticeNewsDrawer from "@/components/organisms/PracticeNewsDrawer";
+import { getNewsPreviews } from "@/lib/news";
 import { useStoryblokApi } from "@storyblok/astro";
 import { dynamicNavLinkSorter } from "@/lib/dynamicNavLinks/dynamicNavLinkSorter";
 
-const { title = "Willesden Green Surgery", description, sectionPage = false } = Astro.props;
+const { title = "Willesden Green Surgery", description, sectionPage = false, showPracticeNews = false } = Astro.props;
+const newsArticles = await getNewsPreviews({ pinnedOnly: true, limit: 3 });
 
 // Fetch navigation links.
 const storyblokApi = useStoryblokApi();
@@ -35,7 +38,7 @@ const pages = dynamicNavLinkSorter(links);
   </head>
   <body class="overflow-x-clip">
     <header class="fixed inset-x-0 top-0 z-50 flex justify-center pointer-events-none xl:top-4">
-      <Navbar client:load pages={pages} />
+      <Navbar client:load pages={pages} newsArticles={newsArticles} />
     </header>
     <slot name="banner" />
     <section class={sectionPage ? "pt-18 pb-0 xl:pt-32" : "pt-20 pb-4"}>
@@ -45,5 +48,6 @@ const pages = dynamicNavLinkSorter(links);
     </section>
     <Footer client:load pages={pages} className={sectionPage ? "mt-0 lg:mt-0" : undefined} />
     <FloatingActionButton client:load />
+    {showPracticeNews && <PracticeNewsDrawer client:load articles={newsArticles} />}
   </body>
 </html>

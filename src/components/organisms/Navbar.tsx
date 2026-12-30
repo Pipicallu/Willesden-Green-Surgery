@@ -4,18 +4,20 @@ import { logo } from "@/assets/logo";
 import { Button } from "@/components/atoms/button";
 import MobileNavigation from "@/components/organisms/MobileNavigation";
 import { type sortedLinksProps } from "@/lib/dynamicNavLinks/dynamicNavLinkSorter";
+import type { NewsPreview } from "@/lib/news";
 
 type NavbarProps = {
   pages?: sortedLinksProps[];
+  newsArticles?: NewsPreview[];
 };
 
 const navigationOrder = ["new-patients", "team"];
-const homeLinkedPages = new Set(["appointments", "prescriptions", "results", "ppg"]);
+const homeLinkedPages = new Set(["appointments", "prescriptions", "results", "ppg", "news"]);
 
-export default function Navbar({ pages = [] }: NavbarProps) {
+export default function Navbar({ pages = [], newsArticles = [] }: NavbarProps) {
   const navigationPages: sortedLinksProps[] = [
     ...pages
-      .filter((page) => page.slug !== "health-centre" && !homeLinkedPages.has(page.slug))
+      .filter((page) => page.slug !== "health-centre" && !homeLinkedPages.has(page.slug.split("/")[0]))
       .sort((a, b) => {
         const rank = (slug: string) => {
           const index = navigationOrder.indexOf(slug);
@@ -311,7 +313,7 @@ export default function Navbar({ pages = [] }: NavbarProps) {
             </div>
 
             {/* MOBILE ACTIONS */}
-            <MobileNavigation pages={navigationPages} />
+            <MobileNavigation pages={navigationPages} newsArticles={newsArticles} />
           </div>
         </div>
 
