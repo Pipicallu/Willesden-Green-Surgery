@@ -37,7 +37,8 @@ pnpm storyblok:care-pages
 
 This makes read-only CMS requests and saves a reviewable plan at
 `.storyblok/migrations/care-pages-SPACE_ID.json`. The plan includes populated
-content, source URLs, review notes and proposed home-card links. It is git-ignored.
+content, source URLs, review notes, proposed home-card links and the updated
+“Check your results” label. It is git-ignored.
 
 After reviewing the plan:
 
@@ -47,8 +48,9 @@ pnpm storyblok:care-pages --apply
 
 The apply command backs up the home draft and any existing target stories,
 creates missing root-level **draft** pages, and updates the three home hero-card
-links to `/appointments`, `/prescriptions` and `/results`. It preserves the card
-IDs and other home content. Existing page content is not replaced. Edited plans,
+links to `/appointments`, `/prescriptions` and `/results`, and renames the results
+card to “Check your results”. It preserves the card IDs and other home content.
+Existing page content is not replaced. Edited plans,
 source changes, locks and conflicting routes stop the import; failed partial
 creation can be retried safely with the same plan.
 

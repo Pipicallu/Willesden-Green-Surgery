@@ -32,3 +32,6 @@ storybook-static
 # local Storyblok schema backups
 /.storyblok/backups/
 /.storyblok/migrations/
+
+# local setup, migration and development scripts
+/scripts/**/*.mjs
